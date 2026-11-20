@@ -45,12 +45,13 @@ the whole path and where everyone is, or is the road view the only view?
 
 ## Seasons
 
-**Spec.** Scenery transitions through the game: summer → fall → winter → spring,
-ending in spring with retirement.
+**Settled — cosmetic only.** Scenery transitions through the game: summer →
+fall → winter → spring, ending in spring with retirement. Season has **no
+gameplay effect** (it does not pick cards or change rules). Each region on
+the board carries a season tag for art.
 
 **Proposal.** Each season changes the skybox, lighting, ground and foliage color,
-and prop set, over the four seasonal quarters in
-[doc 03](03-board-and-tiles.md#seasons):
+and prop set:
 
 | Season | Palette | Props / feel |
 | --- | --- | --- |
@@ -62,7 +63,7 @@ and prop set, over the four seasonal quarters in
 Transitions should **blend over 2–3 tiles** at each boundary rather than cutting,
 so the world reads as drifting rather than switching. The emotional arc matters
 more than the calendar: winter should feel like the hardest stretch, landing with
-the mid-life crisis at tile 50, and spring should feel like relief.
+the mid-life crisis, and spring should feel like relief.
 
 ## Mobile constraints
 

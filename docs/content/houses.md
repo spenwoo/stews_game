@@ -30,12 +30,37 @@ There are **four** housing tiles on the board (House I–IV). On each:
 | You currently… | The tile offers |
 | --- | --- |
 | Own no house | Draw **3** remaining houses. Pick one and **pay cash** or **mortgage**, or decline and pick a **rental** |
-| Already own a house | Stay, or **move**: draw 3 houses whose list price is **greater** than your current list price |
+| Already own a house | **Stay**, **move** the primary, or **buy another** |
+
+**Stay.** Keep what you own. If you own more than one house, you may switch
+which is the **primary residence** (that is the only house whose perk is
+active).
+
+**Move.** Same as before: draw 3 houses whose list price is **greater** than
+the primary's list price. The old primary returns to the pool. Investment
+properties you already hold stay.
+
+**Buy another.** Draw 3 remaining houses (any list price). Pay **cash** or
+take **another mortgage** (same 20% interest down + full list over 20
+paydays). Then choose which owned house is primary. Every house you do
+**not** live in is an investment property:
+
+- It still ticks with the shared housing market.
+- It does **not** grant its perk (titles, RV +1, stat buffs, etc.).
+- Each time **you** spin, it pays **3% of its purchase (list) price** from
+  the bank. Other players' spins do not pay you.
+- Each mortgage is its own 20-draft, 2-grace loan. Miss both graces on that
+  loan and **that** house is foreclosed; other houses you own stay.
+
+Worked example: second house is the Ranch at $260k. Rent is
+`$260k × 3% = $7,800` every time you spin. Tune the 3% if that overshoots.
 
 You may also **sell at any time** from the lives sheet (not only on a housing
 tile). Sale pays current value, remaining mortgage is paid off from proceeds,
-leftover cash is yours, the card returns to the pool, and you must immediately
-pick a rental.
+leftover cash is yours, the card returns to the pool. If that was your last
+owned house, you must immediately pick a rental. If you still own another,
+pick a new primary if you just sold the old one — you do not go back to
+renting.
 
 ---
 
@@ -76,7 +101,8 @@ still cannot cover it, **foreclosure is automatic**:
 - The house returns to the exclusive pool.
 - Remaining mortgage is wiped (the bank takes the house). You do not keep
   equity.
-- You must immediately pick a rental.
+- If it was your last house, you must immediately pick a rental. If you
+  still own another, choose a primary from what remains.
 
 Grace periods reset if you pay the mortgage off, sell, or take a new mortgage
 on a move.
@@ -86,8 +112,9 @@ on a move.
 Allowed at any time. Price = **current value** (purchase price + appreciation
 to date). Mortgage remainder (whatever of the **full list** is still unpaid)
 comes out of the proceeds first. The 20% down is already gone — it was never
-equity. Then you must choose a rental. You may buy again at a later housing
-tile if you still own none.
+equity. If that was the last house, you must choose a rental. You may buy
+again at a later housing tile. Selling an investment property does not
+force you into a rental.
 
 Sell the ranch the day you close, value still $260k, remaining mortgage $260k:
 proceeds wipe the loan, leftover **$0**. The $52k down is the interest you
@@ -104,11 +131,11 @@ than the one you have.
 | Move cost | Flat **$10k** from the bank (**Starter Home** waives this) |
 | New mortgage | `remaining mortgage + (new list price − old list price)`. Then **reset** that balance across the **next 20 paydays**, payments recalculated. No second 20% interest fee — that fee is only on a financed purchase |
 | Cash owners | Remaining mortgage is $0, so the value gap *becomes* the new 20-payment mortgage (face value, no extra 20%). Still pay the $10k |
-| Perk | Old house perk ends. New house perk is revealed on purchase, still hidden at draw |
-| Old card | Returns to the exclusive pool |
+| Perk | Old primary perk ends. New house perk is revealed on purchase, still hidden at draw. Investment properties keep paying rent, still no perk |
+| Old card | The house you moved out of returns to the exclusive pool |
 
 You cannot move *down* in list price on these tiles. To leave a house without
-upgrading, sell and rent.
+upgrading, sell it (rent only if it was the last one).
 
 ---
 

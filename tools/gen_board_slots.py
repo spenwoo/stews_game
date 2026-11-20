@@ -1,19 +1,65 @@
-"""Generate docs/content/tiles/board-slots.csv from the map sketch.
+"""Generate board-slots.csv and derived sections of board.md from the layout table.
 
-Run: py tools/gen_board_slots.py
+Edit the Layout source table in docs/content/tiles/board.md, then:
+
+    py tools/gen_board_slots.py
+
+Also pads outcomes.csv with blank rows so each region has at least as many
+outcome cards as outcome slots.
 """
 
+from __future__ import annotations
+
+import csv
+import io
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+BOARD_MD = ROOT / "docs" / "content" / "tiles" / "board.md"
 OUT = ROOT / "docs" / "content" / "tiles" / "board-slots.csv"
+OUTCOMES = ROOT / "docs" / "content" / "tiles" / "outcomes.csv"
 
 TYPE = {"A": "action", "O": "outcome", "P": "payday"}
+BEGIN = "<!-- BEGIN DERIVED -->"
+END = "<!-- END DERIVED -->"
+LAYOUT_HEADING = "## Layout source"
+UNEVEN_GROUPS = {"edu", "grad_fork"}
+REGION_RENAME = {"career_track": "early_career"}
+OUTCOME_PREFIX = {
+    "youth": "su-o",
+    "college": "co-o",
+    "work": "wk-o",
+    "grad": "gr-o",
+    "early_career": "ec-o",
+    "to_marriage": "tm-o",
+    "lone": "ln-o",
+    "open_lone": "ol-o",
+    "to_house1": "h1-o",
+    "to_brawn": "tb-o",
+    "brawn": "br-o",
+    "open_brawn": "ob-o",
+    "to_child1": "k1-o",
+    "scholar": "sc-o",
+    "open_scholar": "oh-o",
+    "to_house2": "h2-o",
+    "to_child2": "k2-o",
+    "to_house3": "h3-o",
+    "to_social": "ts-o",
+    "social": "so-o",
+    "open_social": "os-o",
+    "to_child3": "k3-o",
+    "to_midlife": "ml-o",
+    "to_house4": "h4-o",
+    "to_retire": "rt-o",
+}
 
 
 def mix(n: int, p: int = 0) -> list[str]:
     """n tiles, p of them payday; remaining split ~half action / half outcome."""
-    assert 0 <= p <= n
+    assert 0 <= p <= n, (n, p)
+    if n == 0:
+        return []
     rest = n - p
     n_a = (rest + 1) // 2
     n_o = rest - n_a
@@ -33,176 +79,571 @@ def mix(n: int, p: int = 0) -> list[str]:
     return seq
 
 
-def rows_for_strip(region, branch, pattern, season, gate=""):
-    rows = []
-    for i, ch in enumerate(pattern, 1):
-        rows.append(
-            {
-                "slot_id": f"{branch}-{i:02d}",
-                "region": region,
-                "branch": branch,
-                "seq": i,
-                "type": TYPE[ch],
-                "season": season,
-                "draw_pool": branch,
-                "stop_event": "",
-                "gate": gate,
-                "notes": "",
-            }
+def split_row(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def parse_layout(md: str) -> list[dict]:
+    start = md.find(LAYOUT_HEADING)
+    if start < 0:
+        raise SystemExit(f"missing {LAYOUT_HEADING} in {BOARD_MD}")
+    chunk = md[start:]
+    end = chunk.find("\n## ", len(LAYOUT_HEADING))
+    if end >= 0:
+        chunk = chunk[:end]
+    lines = [ln for ln in chunk.splitlines() if ln.strip().startswith("|")]
+    if len(lines) < 3:
+        raise SystemExit("layout table is empty")
+    header = [h.strip() for h in split_row(lines[0])]
+    body = []
+    for ln in lines[1:]:
+        if re.match(r"^\s*\|?\s*:?-{3,}", ln):
+            continue
+        cells = split_row(ln)
+        if len(cells) < len(header):
+            cells += [""] * (len(header) - len(cells))
+        row = dict(zip(header, cells[: len(header)]))
+        if not row.get("region_id") or row["region_id"] == "region_id":
+            continue
+        row["tiles"] = int(row.get("tiles") or 0)
+        row["paydays"] = int(row.get("paydays") or 0)
+        row["typical"] = (row.get("typical") or "").strip().lower() in (
+            "yes", "y", "true", "1",
         )
-    return rows
+        row["join"] = (row.get("join") or "").strip()
+        row["group"] = (row.get("group") or "").strip()
+        body.append(row)
+    ids = [r["region_id"] for r in body]
+    if len(ids) != len(set(ids)):
+        raise SystemExit(f"duplicate region_id in layout: {ids}")
+    return body
 
 
-def stop(slot_id, region, event, season, notes=""):
+def groups(rows: list[dict]) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for r in rows:
+        g = r.get("group") or ""
+        if r["kind"] == "strip" and g:
+            out.setdefault(g, []).append(r)
+    return out
+
+
+def by_id(layout: list[dict]) -> dict[str, dict]:
+    return {r["region_id"]: r for r in layout}
+
+
+def slot_row(slot_id, region, seq, typ, season, event, gate, notes=""):
     return {
         "slot_id": slot_id,
         "region": region,
-        "branch": "spine",
-        "seq": 0,
-        "type": "stop",
+        "seq": seq,
+        "type": typ,
         "season": season,
-        "draw_pool": "",
         "stop_event": event,
-        "gate": "",
+        "gate": gate,
         "notes": notes,
     }
 
 
-def fork_tile(slot_id, region, event, season, notes):
-    return {
-        "slot_id": slot_id,
-        "region": region,
-        "branch": "spine",
-        "seq": 0,
-        "type": "fork",
-        "season": season,
-        "draw_pool": "",
-        "stop_event": event,
-        "gate": "",
-        "notes": notes,
+def build_slots(layout: list[dict]) -> list[dict]:
+    fork_sides = groups(layout)
+    for g, sides in fork_sides.items():
+        if len(sides) != 2:
+            raise SystemExit(f"fork group {g} should have exactly 2 strips, got {len(sides)}")
+        lengths = {s["tiles"] for s in sides}
+        if len(lengths) != 1 and g not in UNEVEN_GROUPS:
+            raise SystemExit(f"fork group {g} sides have different lengths: {sides}")
+    slots = []
+    for r in layout:
+        kind = r["kind"]
+        rid = r["region_id"]
+        season = r.get("cosmetic") or ""
+        gate = r.get("gate") or ""
+        event = r.get("event") or ""
+        if kind in ("stop", "fork"):
+            slots.append(slot_row(
+                rid, rid, 0, kind, season, event or rid, "",
+                r.get("label") or "",
+            ))
+            continue
+        if kind != "strip":
+            raise SystemExit(f"unknown kind {kind!r} on {rid}")
+        if r["tiles"] == 0:
+            continue
+        if r["paydays"] > r["tiles"]:
+            raise SystemExit(f"{rid}: paydays {r['paydays']} > tiles {r['tiles']}")
+        pattern = mix(r["tiles"], r["paydays"])
+        for i, ch in enumerate(pattern, 1):
+            slots.append(slot_row(
+                f"{rid}-{i:02d}", rid, i, TYPE[ch], season, "", gate, "",
+            ))
+    return slots
+
+
+def sequential_next(layout: list[dict], i: int) -> str:
+    for nxt in layout[i + 1:]:
+        if nxt["kind"] == "strip" and nxt.get("group"):
+            continue
+        if nxt["kind"] == "strip" and nxt["tiles"] == 0:
+            continue
+        return nxt["region_id"]
+    return ""
+
+
+def resolve(layout: list[dict], rid: str) -> str:
+    lookup = by_id(layout)
+    seen = set()
+    while rid and rid not in seen:
+        seen.add(rid)
+        r = lookup.get(rid)
+        if not r:
+            return rid
+        if r["kind"] == "strip" and r["tiles"] == 0:
+            rid = r.get("join") or ""
+            continue
+        return rid
+    return rid
+
+
+def outgoing(layout: list[dict], r: dict, i: int) -> list[tuple[str, str]]:
+    """List of (dest_id, edge_label)."""
+    lookup = by_id(layout)
+    if r["kind"] == "fork":
+        pair = groups(layout)[r["group"]]
+        gated = next((s for s in pair if not s["typical"]), pair[0])
+        open_side = next((s for s in pair if s is not gated), pair[1])
+        if any((s.get("gate") or "") in ("", "none") for s in pair):
+            labels = ("yes: choose", "no, or decline")
+        else:
+            labels = (gated.get("label") or "", open_side.get("label") or "")
+        edges = []
+        for side, lab in ((gated, labels[0]), (open_side, labels[1])):
+            dest = side["region_id"]
+            if side["tiles"] == 0:
+                dest = side.get("join") or sequential_next(layout, i)
+            edges.append((resolve(layout, dest), lab))
+        return edges
+    if r.get("join"):
+        return [(resolve(layout, r["join"]), "")]
+    if r["kind"] == "strip" and r.get("group"):
+        dest = r.get("join") or sequential_next(layout, i)
+        return [(resolve(layout, dest), "")] if dest else []
+    dest = sequential_next(layout, i)
+    return [(resolve(layout, dest), "")] if dest else []
+
+
+def typical_path(layout: list[dict]) -> list[dict]:
+    lookup = by_id(layout)
+    path = []
+    current = lookup.get("start")
+    seen = set()
+    idx = {r["region_id"]: i for i, r in enumerate(layout)}
+    while current and current["region_id"] not in seen:
+        seen.add(current["region_id"])
+        if not (current["kind"] == "strip" and current["tiles"] == 0):
+            path.append(current)
+        i = idx[current["region_id"]]
+        if current["kind"] == "fork":
+            pair = groups(layout)[current["group"]]
+            side = next((s for s in pair if s["typical"]), pair[-1])
+            if side["tiles"] == 0:
+                rid = resolve(layout, side.get("join") or sequential_next(layout, i))
+            else:
+                rid = side["region_id"]
+            current = lookup.get(rid)
+            continue
+        dests = outgoing(layout, current, i)
+        rid = dests[0][0] if dests else ""
+        current = lookup.get(rid)
+    return path
+
+
+def ptag(r: dict) -> str:
+    if r["kind"] != "strip":
+        return ""
+    return f" ({r['paydays']}P)"
+
+
+def node_text(r: dict) -> str:
+    rid = r["region_id"]
+    label = r.get("label") or rid
+    if r["kind"] == "stop":
+        return f"{rid}[{label} STOP]"
+    if r["kind"] == "fork":
+        return f"{rid}{{{label}?}}"
+    return f"{rid}[{label} {r['tiles']}{ptag(r)}]"
+
+
+def mermaid(layout: list[dict]) -> str:
+    lines = ["```mermaid", "flowchart TD"]
+    declared = set()
+    for r in layout:
+        if r["kind"] == "strip" and r["tiles"] == 0:
+            continue
+        if r["region_id"] not in declared:
+            lines.append(f"  {node_text(r)}")
+            declared.add(r["region_id"])
+    for i, r in enumerate(layout):
+        if r["kind"] == "strip" and r["tiles"] == 0:
+            continue
+        for dest, lab in outgoing(layout, r, i):
+            if not dest or dest == r["region_id"]:
+                continue
+            if lab:
+                lines.append(f"  {r['region_id']} -->|{lab}| {dest}")
+            else:
+                lines.append(f"  {r['region_id']} --> {dest}")
+    lines.append("```")
+    return "\n".join(lines)
+
+
+def derived_markdown(layout: list[dict], slots: list[dict]) -> str:
+    path = typical_path(layout)
+    path_regions = {r["region_id"] for r in path}
+    path_slots = [s for s in slots if s["region"] in path_regions]
+    fork_ids = {
+        r["region_id"]
+        for r in layout
+        if r["kind"] == "strip" and r.get("group") and r["tiles"] > 0
     }
+    spine_tiles = sum(
+        r["tiles"] for r in path
+        if r["kind"] == "strip" and not r.get("group")
+    )
+    spine_between = sum(
+        r["tiles"] for r in path
+        if r["kind"] == "strip" and not r.get("group") and r["region_id"] != "youth"
+    )
+    fork_tiles = sum(
+        r["tiles"] for r in path
+        if r["kind"] == "strip" and r.get("group")
+    )
+    stops = sum(1 for r in path if r["kind"] in ("stop", "fork"))
+    walked = spine_tiles + fork_tiles + stops
+    actions = sum(1 for s in path_slots if s["type"] == "action")
+    paydays = sum(1 for s in path_slots if s["type"] == "payday")
+    all_fork = sum(r["tiles"] for r in layout if r["kind"] == "strip" and r.get("group"))
+    share = fork_tiles / (spine_tiles + fork_tiles) if (spine_tiles + fork_tiles) else 0
+
+    fork_rows = []
+    for r in layout:
+        if r["kind"] != "fork":
+            continue
+        pair = groups(layout)[r["group"]]
+        gated = next((s for s in pair if not s["typical"]), pair[0])
+        open_side = next((s for s in pair if s is not gated), pair[1])
+        if gated["tiles"] == open_side["tiles"]:
+            length = str(gated["tiles"])
+        else:
+            length = f"{gated['tiles']} / {open_side['tiles']}"
+        gp = gated["paydays"]
+        op = open_side["paydays"]
+        pay = str(gp) if gp == op else f"{gp} / {op}"
+        fork_rows.append(
+            f"| {r.get('label') or r['region_id']} | {length} | {pay} | "
+            f"`{gated['region_id']}` | `{gated.get('gate') or ''}` | "
+            f"`{open_side['region_id']}` |"
+        )
+
+    seq = ["| After | Tiles | Paydays | Then |", "| --- | --- | --- | --- |"]
+    last = "Start"
+    i = 0
+    while i < len(layout):
+        r = layout[i]
+        if r["kind"] == "stop" and r["region_id"] == "start":
+            i += 1
+            continue
+        if r["kind"] == "fork":
+            pair = groups(layout)[r["group"]]
+            names = " **or** ".join(
+                f"{p.get('label')} **{p['tiles']}** ({p['paydays']}P)"
+                if p["tiles"] else (p.get("label") or "skip")
+                for p in pair
+            )
+            i += 1
+            while i < len(layout) and layout[i].get("group") == r.get("group"):
+                i += 1
+            then = "—"
+            joins = {(p.get("join") or "") for p in pair}
+            if len(joins) == 1 and i < len(layout) and layout[i]["kind"] in ("stop", "fork"):
+                kind = "STOP" if layout[i]["kind"] == "stop" else "fork"
+                then = f"{layout[i].get('label')} {kind}"
+            last = r.get("label") or r["region_id"]
+            pays = " / ".join(str(p["paydays"]) for p in pair)
+            seq.append(f"| {last} | {names} | {pays} | {then} |")
+            continue
+        if r["kind"] == "strip" and not r.get("group") and r["tiles"] > 0:
+            then = "—"
+            if i + 1 < len(layout) and layout[i + 1]["kind"] in ("stop", "fork"):
+                nxt = layout[i + 1]
+                kind = "STOP" if nxt["kind"] == "stop" else "fork"
+                then = f"{nxt.get('label')} {kind}"
+            seq.append(
+                f"| {last} | **{r['tiles']}** {r.get('label') or ''} "
+                f"| **{r['paydays']}** | {then} |"
+            )
+            last = r.get("label") or r["region_id"]
+            i += 1
+            continue
+        if r["kind"] == "stop":
+            last = r.get("label") or r["region_id"]
+        i += 1
+
+    stop_rows = ["| region_id | Event | Who |", "| --- | --- | --- |"]
+    for r in layout:
+        if r["kind"] in ("stop", "fork"):
+            who = "typical path" if r["typical"] else "college path only"
+            stop_rows.append(
+                f"| `{r['region_id']}` | {r.get('label') or r['region_id']} | {who} |"
+            )
+
+    fill = ["1. Write cards against a `region_id` from the layout table."]
+    n = 2
+    for r in layout:
+        if r["kind"] == "strip" and r["tiles"] > 0:
+            fill.append(
+                f"{n}. `{r['region_id']}` — {r['tiles']} tiles, "
+                f"**{r['paydays']}P** ({r.get('label') or ''})"
+            )
+            n += 1
+
+    lines = [
+        "## Walked length",
+        "",
+        "You only walk **one** side of each fork. Numbers below follow the "
+        "open / typical (no-school) path. **P** = payday tiles in that strip.",
+        "",
+        "| Strip | Tiles | Paydays |",
+        "| --- | --- | --- |",
+    ]
+    for r in path:
+        if r["kind"] != "strip":
+            continue
+        if r.get("group"):
+            other = next(
+                (s for s in groups(layout)[r["group"]] if s["region_id"] != r["region_id"]),
+                None,
+            )
+            if other and other["tiles"] != r["tiles"]:
+                lines.append(
+                    f"| {other.get('label')} **{other['tiles']}** ({other['paydays']}P) "
+                    f"**or** {r.get('label')} **{r['tiles']}** | — | "
+                    f"{other['paydays']} / {r['paydays']} |"
+                )
+            elif other:
+                lines.append(
+                    f"| {other.get('label')} **or** {r.get('label')} | {r['tiles']} | {r['paydays']} |"
+                )
+            else:
+                lines.append(
+                    f"| {r.get('label') or r['region_id']} | {r['tiles']} | {r['paydays']} |"
+                )
+        elif r["region_id"].startswith("to_") or "spine" in (r.get("label") or "").lower():
+            continue
+        else:
+            lines.append(
+                f"| {r.get('label') or r['region_id']} | {r['tiles']} | {r['paydays']} |"
+            )
+    lines += [
+        f"| Spine between events | {spine_between} | "
+        f"{sum(r['paydays'] for r in path if r['kind']=='strip' and not r.get('group') and r['region_id']!='youth')} |",
+        f"| Stops / fork tiles | {stops} | 0 |",
+        f"| **Typical path** | **~{walked} squares** | **{paydays}** |",
+        "",
+        f"Forks are **{fork_tiles} tiles** of a ~{spine_tiles + fork_tiles}-tile "
+        f"walked path (**~{share:.0%}** of non-stop tiles; "
+        f"{all_fork} tiles exist across both sides). "
+        f"**{paydays} payday tiles** on the typical (no-school) path. "
+        "College has **0** paydays until after the Career stop. Grad is a "
+        "college-only spur near the end of `college`. Stat-gated forks add no paydays.",
+        "",
+        f"~{actions} action slots × 30% land rate ≈ "
+        f"**~{round(actions * 0.30)} action landings** on a 1–6 spinner.",
+        "",
+        "Spinner 1–6, land-only on action/outcome, paydays pay on pass, stops "
+        "always halt — unchanged. Seasons are **cosmetic only**.",
+        "",
+        "## Sequence",
+        "",
+        "Tiles listed are the **shared spine** unless marked as a split. "
+        "Paydays are the count on that stretch.",
+        "",
+        *seq,
+        "",
+        "## Topology",
+        "",
+        mermaid(layout),
+        "",
+        "Strip labels show tile count and payday count `(nP)`. Seasons on the "
+        "layout table are scenery tags for the UI. They do not choose cards.",
+        "",
+        "## Forks",
+        "",
+        "Qualify → choose gated or open. Fail → open only. Stat-gated forks "
+        "are the same length, **no extra paydays**, **roughly equal money**. "
+        "College vs no-school: no-school is shorter, takes a job at University, "
+        "and has **2 paydays**; college is longer with none, then a **college-only** "
+        "Career stop. Grad splits near the end of college — skip it or walk the "
+        "short `grad` spur, then Career, then merge into **early career** with "
+        "no-school. The gated side leans its actions at the required stat.",
+        "",
+        "| Fork | Length | Paydays | Gated side | Gate | Open side |",
+        "| --- | --- | --- | --- | --- | --- |",
+        *fork_rows,
+        "",
+        "No-school players never see `fork_grad` or the Career stop. They join "
+        "`early_career` after `work`.",
+        "",
+        "## Stops, in order",
+        "",
+        *stop_rows,
+        "",
+        "Scripts: [doc 04](../../04-life-events.md).",
+        "",
+        "## Region fill order",
+        "",
+        "Each strip wants at least as many action/outcome cards as slots of that "
+        "type. 2× is better so games don't repeat. Pin a card with `slot_id` if "
+        "that square should always say the same thing. `py tools/gen_board_slots.py` "
+        "pads `outcomes.csv` with blank rows up to the outcome-slot count.",
+        "",
+        *fill,
+    ]
+    return "\n".join(lines)
 
 
-def main():
-    youth = mix(19)
-    edu = mix(18)  # no payday — career has not started
-    grad = mix(9)
-    brawn = mix(16)
-    lone = mix(16)  # Buds <= -25, early (after marriage)
-    scholar = mix(16)  # Brains >= +75, after Children I
-    social = mix(14)
+def replace_derived(md: str, body: str) -> str:
+    if BEGIN not in md or END not in md:
+        raise SystemExit(f"board.md needs {BEGIN} … {END} markers")
+    start = md.index(BEGIN)
+    end = md.index(END) + len(END)
+    return md[:start] + BEGIN + "\n\n" + body.rstrip() + "\n\n" + END + md[end:]
 
-    # 12 paydays on post-career *spine* only, so forks don't change salary count.
-    to_marriage = mix(36, 2)
-    to_house1 = mix(25, 1)
-    to_brawn = mix(8, 0)
-    to_child1 = mix(31, 2)
-    to_house2 = mix(13, 1)
-    to_child2 = mix(15, 1)
-    to_house3 = mix(11, 0)
-    to_social = mix(9, 0)
-    to_child3 = mix(26, 1)
-    to_midlife = mix(12, 1)
-    to_house4 = mix(20, 1)
-    to_retire = mix(38, 2)
 
-    rows = []
-    rows.append(stop("start", "youth", "start", "summer", "Character is on the board"))
-    rows.extend(rows_for_strip("youth", "youth", youth, "summer"))
-    rows.append(fork_tile(
-        "uni", "university", "university", "summer",
-        "STOP. Choose college or no-school, then enter fork_edu",
-    ))
-    rows.extend(rows_for_strip("fork_edu", "college", edu, "summer", "chose_college"))
-    rows.extend(rows_for_strip("fork_edu", "work", edu, "summer", "chose_nocollege"))
-    rows.append(fork_tile(
-        "career", "career", "career", "fall",
-        "STOP. Draw career. If undergrad, may take grad; else career_track",
-    ))
-    rows.extend(rows_for_strip("fork_grad", "grad", grad, "fall", "has_undergrad"))
-    rows.extend(rows_for_strip("fork_grad", "career_track", grad, "fall", "none"))
-    rows.extend(rows_for_strip("spine_to_marriage", "spine_to_marriage", to_marriage, "fall"))
-    rows.append(stop("marriage", "marriage", "marriage", "fall"))
-    rows.append(fork_tile(
-        "fork-lone", "fork_lone", "fork_lone", "fall",
-        "If Buds <= -25, choose lone or open_lone; else open_lone",
-    ))
-    rows.extend(rows_for_strip("fork_lone", "lone", lone, "fall", "buds_lte_neg25"))
-    rows.extend(rows_for_strip("fork_lone", "open_lone", lone, "fall", "none"))
-    rows.extend(rows_for_strip("spine_to_house1", "spine_to_house1", to_house1, "fall"))
-    rows.append(stop("house1", "house", "house_1", "fall", "First buy / rent"))
-    rows.extend(rows_for_strip("spine_to_brawn", "spine_to_brawn", to_brawn, "fall"))
-    rows.append(fork_tile(
-        "fork-brawn", "fork_brawn", "fork_brawn", "fall",
-        "If Brawn >= +25, choose brawn or open_brawn; else open_brawn",
-    ))
-    rows.extend(rows_for_strip("fork_brawn", "brawn", brawn, "fall", "brawn_gte_25"))
-    rows.extend(rows_for_strip("fork_brawn", "open_brawn", brawn, "fall", "none"))
-    rows.extend(rows_for_strip("spine_to_child1", "spine_to_child1", to_child1, "winter"))
-    rows.append(stop("child1", "children", "children_1", "winter", "Moved up — first children event"))
-    rows.append(fork_tile(
-        "fork-scholar", "fork_scholar", "fork_scholar", "winter",
-        "If Brains >= +75, choose scholar or open_scholar; else open_scholar",
-    ))
-    rows.extend(rows_for_strip("fork_scholar", "scholar", scholar, "winter", "brains_gte_75"))
-    rows.extend(rows_for_strip("fork_scholar", "open_scholar", scholar, "winter", "none"))
-    rows.extend(rows_for_strip("spine_to_house2", "spine_to_house2", to_house2, "winter"))
-    rows.append(stop("house2", "house", "house_2", "winter", "Buy if none / move if owned"))
-    rows.extend(rows_for_strip("spine_to_child2", "spine_to_child2", to_child2, "winter"))
-    rows.append(stop("child2", "children", "children_2", "winter"))
-    rows.extend(rows_for_strip("spine_to_house3", "spine_to_house3", to_house3, "winter"))
-    rows.append(stop("house3", "house", "house_3", "winter", "Buy if none / move if owned"))
-    rows.extend(rows_for_strip("spine_to_social", "spine_to_social", to_social, "winter"))
-    rows.append(fork_tile(
-        "fork-social", "fork_social", "fork_social", "winter",
-        "If Buds >= +50, choose social or open_social; else open_social",
-    ))
-    rows.extend(rows_for_strip("fork_social", "social", social, "winter", "buds_gte_50"))
-    rows.extend(rows_for_strip("fork_social", "open_social", social, "winter", "none"))
-    rows.extend(rows_for_strip("spine_to_child3", "spine_to_child3", to_child3, "winter"))
-    rows.append(stop("child3", "children", "children_3", "winter", "Third children event"))
-    rows.extend(rows_for_strip("spine_to_midlife", "spine_to_midlife", to_midlife, "winter"))
-    rows.append(stop("midlife", "midlife", "midlife", "winter"))
-    rows.extend(rows_for_strip("spine_to_house4", "spine_to_house4", to_house4, "spring"))
-    rows.append(stop("house4", "house", "house_4", "spring", "Buy if none / move if owned"))
-    rows.extend(rows_for_strip("spine_to_retire", "spine_to_retire", to_retire, "spring"))
-    rows.append(stop("retire", "retirement", "retirement", "spring"))
-
+def write_slots(slots: list[dict]) -> None:
     fields = [
-        "slot_id", "region", "branch", "seq", "type", "season",
-        "draw_pool", "stop_event", "gate", "notes",
+        "slot_id", "region", "seq", "type", "season",
+        "stop_event", "gate", "notes",
     ]
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    lines = [",".join(fields)]
-    for r in rows:
-        lines.append(",".join(str(r[f]) for f in fields))
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with OUT.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(slots)
 
-    path_branches = {
-        "youth", "college", "career_track",
-        "spine_to_marriage", "open_lone", "spine_to_house1", "spine_to_brawn",
-        "open_brawn", "spine_to_child1", "open_scholar", "spine_to_house2",
-        "spine_to_child2", "spine_to_house3", "spine_to_social", "open_social",
-        "spine_to_child3", "spine_to_midlife", "spine_to_house4", "spine_to_retire",
+
+def next_id(prefix: str, used: set[str]) -> str:
+    n = 1
+    while True:
+        cand = f"{prefix}{n:02d}"
+        if cand not in used:
+            return cand
+        n += 1
+
+
+def prefix_for(region: str, existing_ids: list[str]) -> str:
+    known = OUTCOME_PREFIX.get(region)
+    for oid in existing_ids:
+        m = re.match(r"^([a-z0-9]+-o)\d+$", oid)
+        if m:
+            return m.group(1)
+    if known:
+        return known
+    slug = re.sub(r"[^a-z0-9]", "", region)[:4] or "x"
+    return f"{slug}-o"
+
+
+def pad_outcomes(slots: list[dict]) -> None:
+    needed: dict[str, int] = {}
+    for s in slots:
+        if s["type"] == "outcome":
+            needed[s["region"]] = needed.get(s["region"], 0) + 1
+    if not OUTCOMES.exists():
+        return
+    raw = OUTCOMES.read_bytes()
+    text = None
+    for enc in ("utf-8-sig", "utf-8", "cp1252"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    if text is None:
+        raise SystemExit(f"could not decode {OUTCOMES}")
+    reader = csv.DictReader(io.StringIO(text))
+    fields = list(reader.fieldnames or [])
+    rows = []
+    for row in reader:
+        if not (row.get("id") or "").strip() and not (row.get("region") or "").strip():
+            continue
+        region = (row.get("region") or "").strip()
+        row["region"] = REGION_RENAME.get(region, region)
+        rows.append(row)
+    if "id" not in fields:
+        fields = [
+            "id", "region", "slot_id", "money", "karma",
+            "text", "gates", "tags", "notes",
+        ]
+    by_region: dict[str, list[dict]] = {}
+    used_ids: set[str] = set()
+    for row in rows:
+        by_region.setdefault(row["region"], []).append(row)
+        if row.get("id"):
+            used_ids.add(row["id"])
+    added = []
+    for region, count in sorted(needed.items()):
+        have = by_region.get(region, [])
+        missing = count - len(have)
+        if missing <= 0:
+            continue
+        prefix = prefix_for(region, [r.get("id") or "" for r in have])
+        for _ in range(missing):
+            oid = next_id(prefix, used_ids)
+            used_ids.add(oid)
+            blank = {k: "" for k in fields}
+            blank["id"] = oid
+            blank["region"] = region
+            rows.append(blank)
+            added.append(oid)
+    with OUTCOMES.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"outcomes.csv {len(rows)} rows; added {len(added)} blanks")
+
+
+def main() -> None:
+    md = BOARD_MD.read_text(encoding="utf-8")
+    layout = parse_layout(md)
+    slots = build_slots(layout)
+    write_slots(slots)
+    pad_outcomes(slots)
+    body = derived_markdown(layout, slots)
+    BOARD_MD.write_text(replace_derived(md, body), encoding="utf-8")
+
+    path = typical_path(layout)
+    path_ids = {r["region_id"] for r in path}
+    path_slots = [s for s in slots if s["region"] in path_ids]
+    fork_ids = {
+        r["region_id"] for r in layout
+        if r["kind"] == "strip" and r.get("group")
     }
-    fork_names = (
-        "college", "career_track", "open_lone", "open_brawn",
-        "open_scholar", "open_social",
+    spine = sum(
+        1 for s in path_slots
+        if s["type"] not in ("stop", "fork") and s["region"] not in fork_ids
     )
-    path = [r for r in rows if r["branch"] in path_branches or r["type"] in ("stop", "fork")]
-    fork_walked = sum(1 for r in path if r["branch"] in fork_names)
-    spine_walked = sum(
-        1 for r in path
-        if r["type"] not in ("stop", "fork") and r["branch"] not in fork_names
+    fork = sum(1 for s in path_slots if s["region"] in fork_ids)
+    print(f"wrote {len(slots)} slots to {OUT}")
+    print(f"open-path squares {len(path_slots)}")
+    print(
+        f"  spine tiles {spine}  fork tiles {fork}  "
+        f"stops {sum(1 for s in path_slots if s['type'] in ('stop','fork'))}"
     )
-    paydays = sum(1 for r in path if r["type"] == "payday")
-    actions = sum(1 for r in path if r["type"] == "action")
-    print(f"wrote {len(rows)} slots to {OUT}")
-    print(f"open-path squares {len(path)}")
-    print(f"  spine tiles {spine_walked}  fork tiles {fork_walked}  "
-          f"stops {sum(1 for r in path if r['type'] in ('stop','fork'))}")
-    print(f"  actions {actions}  paydays {paydays}  "
-          f"fork share {fork_walked / (spine_walked + fork_walked):.0%}")
+    print(
+        f"  actions {sum(1 for s in path_slots if s['type']=='action')}  "
+        f"paydays {sum(1 for s in path_slots if s['type']=='payday')}  "
+        f"fork share {fork / (spine + fork) if (spine + fork) else 0:.0%}"
+    )
 
 
 if __name__ == "__main__":

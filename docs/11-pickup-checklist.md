@@ -13,15 +13,18 @@ Legend: `[x]` settled in the docs · `[ ]` still open or unwritten.
       live in `docs/content/`)
 - [x] Perks / careers / houses / schools copied from that sheet
 - [x] Housing: cash vs mortgage (20% interest down + full list over 20
-      paydays), 2 grace then foreclosure, sell-to-rent, **four** buy/move
-      tiles, hidden house/rental perks
+      paydays), 2 grace then foreclosure, **four** housing tiles (buy /
+      move primary / buy another), extra houses rent at 3% of list per
+      your spin, hidden house/rental perks
 - [ ] Review the copied lists for name/effect tweaks before bulk-writing tiles
 - [ ] Confirm leftover [doc 12](12-karma-health-housing-start.md) items:
       Alzheimer's infliction rate, karma $/pt
 - [x] Branched map sketched (six short forks, majority spine) and tile CSV
       database started
 - [ ] Fill [actions.csv](content/tiles/actions.csv) / [outcomes.csv](content/tiles/outcomes.csv)
-      strip by strip, starting with `youth` then `college` / `work`
+      region by region, starting with `youth` then `college` / `work`. Layout
+      lengths live in [board.md](content/tiles/board.md) — change a `tiles`
+      number and run `py tools/gen_board_slots.py`
 
 ---
 
@@ -48,7 +51,8 @@ Legend: `[x]` settled in the docs · `[ ]` still open or unwritten.
 - [x] Outcome tiles: no choice, money and/or karma
 - [x] Salary tiles pay on **land or pass**
 - [x] Life events are **mandatory stops**
-- [x] Seasons: summer → fall → winter → spring (retire in spring)
+- [x] Seasons: summer → fall → winter → spring (retire in spring). **Cosmetic
+      only** — no effect on cards or rules. Cards are authored per **region**
 - [x] Board is **intentionally long** so a committed player can max a tree
       (~30 action resolutions at X=10)
 - [x] Character creation: body, hair/shirt/pants cosmetics, then an **opening
@@ -64,14 +68,19 @@ Legend: `[x]` settled in the docs · `[ ]` still open or unwritten.
       married, kids. **Hide** cash, salary, investments, karma, exact stats
 - [x] Other players visible on the road only within **10 tiles** (render rule,
       not an info rule)
-- [x] Education: no school / undergrad / undergrad+grad → career tiers 1 / 2 / 3
+- [x] Education: no school (job at University, shorter `work` track, 2
+      paydays, skip Career, merge at `early_career`) / undergrad (18 tiles,
+      0P, college-only Career stop) / undergrad+grad (spur near end of
+      college) → career tiers 1 / 2 / 3
 - [x] Careers have Base / Promo 1 / Promo 2; promotions after 4 and 8 paydays
       in the current job; salary is a five-band roll around that stage's mid
 - [x] Housing: cash (100% of list) or mortgage (20% interest down that does
       not reduce principal, then full list over 20 paydays = 120% total).
-      Two grace periods then foreclosure (no equity kept). Sell anytime →
-      must rent. Later tiles: buy if none owned, or move up ($10k + value
-      gap onto a fresh 20-payment mortgage). Perks hidden until purchased
+      Two grace periods then foreclosure (no equity kept). Sell anytime;
+      rent only if that was the last house. Later tiles: buy if none, move
+      the primary, or **buy another** (cash or a second mortgage). Primary
+      gets the perk; extras rent at **3% of list price per your spin**.
+      Perks hidden until purchased
 - [x] Layoff chance at payday, affected by Brains + Buds; reroll career at base
 - [x] Investments: deposit anytime, withdraw takes **one turn**, shortfall →
       bank loan + karma hit. **Shared spin market:** any player's roll ticks
@@ -97,7 +106,7 @@ Legend: `[x]` settled in the docs · `[ ]` still open or unwritten.
 - [x] Three stops: birth (cheap) / adoption (expensive + karma) / none
 - [x] Later stops can still say no. Cap 3 from these events
 - [x] Payday **upkeep** ~$4k per child (doubled if married)
-- [x] Parent-only tiles in fall / winter / spring
+- [x] Parent-only tiles in later regions (`gates=parent`)
 - [x] Optional **college-for-kid** stop (pay now, karma + score later)
 - [x] Legacy bonus at retirement, scaled by karma and Buds
 - [x] "Your kid became X" at the recap, weighted by your stats
@@ -125,7 +134,7 @@ Full writeups: [08-open-questions.md](08-open-questions.md).
 - [x] **Q8 —** six short forks that rejoin; most tiles on the spine
 - [ ] **Q9 leftover —** do perk *names* show on the lives sheet?
 - [x] **Q10 —** proximity is camera + Welcomer / Bully / Networker
-- [x] Housing decline / rent / sell / upgrade-only move (doc 12)
+- [x] Housing: rent / sell / move primary / buy another (doc 12)
 - [x] Ahead vs behind: exclusive careers/houses vs. more action landings
 
 Smaller, not blocking content:
@@ -158,15 +167,17 @@ Fill order:
 3b. [x] **Schools** — named campuses and tuition tiers.
       [content/schools.md](content/schools.md)
 4. [ ] **Action tiles** — 60 seeded in [content/tiles/actions.csv](content/tiles/actions.csv);
-      fill to ≥12 per fork side. Voice rules in [content/action-tiles.md](content/action-tiles.md)
+      fill per `region` (≥ slots of that type; 2× better). Voice rules in
+      [content/action-tiles.md](content/action-tiles.md)
 5. [ ] **Outcome tiles** — 40 seeded in [content/tiles/outcomes.csv](content/tiles/outcomes.csv);
-      fill to ≥8 per fork side.
-5b. [x] **Board map** — [content/tiles/board.md](content/tiles/board.md)
+      fill per `region` the same way.
+5b. [x] **Board map** — edit lengths in [content/tiles/board.md](content/tiles/board.md);
+      regenerate slots with `py tools/gen_board_slots.py`
 6. [ ] **Mid-life crises** — 8–12. [content/midlife-crises.md](content/midlife-crises.md)
 7. [ ] **Gated family cards** — quotas in [content/family.md](content/family.md)
       (`married` ~12+6, `parent` ~16+8, `no_children` ~8+4, `divorced` ~4+2)
-8. [ ] **Board sequence** — salary / action / outcome / STOP layout, once Q4
-      is picked. Lives in [03-board-and-tiles.md](03-board-and-tiles.md)
+8. [x] **Board sequence** — layout table in [content/tiles/board.md](content/tiles/board.md).
+      Cards shuffle inside a region or pin to a `slot_id`
 9. [ ] **Life event UI copy** — university, marriage, house picker, children,
       college-for-kid, retirement scoring screen
 10. [ ] Character cosmetics list (wait for art)

@@ -9,7 +9,7 @@ docs), so the spreadsheet can stay the thing you change by hand.
 
 | File | Contents | Source |
 | --- | --- | --- |
-| [tiles/](tiles/README.md) | Board slots, action/outcome CSVs, map | authored here |
+| [tiles/](tiles/README.md) | Board layout, slots, action/outcome CSVs (per region) | authored here |
 | [action-tiles.md](action-tiles.md) | Action voice rules (list is the CSV) | authored here |
 | [outcome-tiles.md](outcome-tiles.md) | Outcome voice rules (list is the CSV) | authored here |
 | [careers.md](careers.md) | Titles, education flags, stage mids, special perks | `data_files/Life Data File.xlsx` Careers |

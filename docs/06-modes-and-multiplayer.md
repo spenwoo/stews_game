@@ -235,9 +235,9 @@ Async play settles some of these by force:
 - **Online, server-authoritative.** Not a choice any more: state has to persist
   for two weeks across six devices. Pass-and-play is off the table for the async
   mode (though it would work fine for solo).
-- **Board layout and season decks are fixed at game creation** and shared by the
-  lobby, so everyone plays the same board. With async play they also have to be
-  *stored*, not generated per device.
+- **Board layout and region card shuffles are fixed at game creation** and
+  shared by the lobby, so everyone plays the same board. With async play they
+  also have to be *stored*, not generated per device.
 - **Abandonment is handled by the 24h auto-play timeout** rather than by
   detecting disconnects — there's no connection to lose.
 

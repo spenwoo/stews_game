@@ -54,8 +54,8 @@ The open question is the *mechanism*, not the ambition:
 | C. Pass-and-resolve on action tiles | Passing counts, like salary | Dense; easy to overshoot |
 
 **Lean, from ahead-vs-behind:** action/outcome tiles resolve **on land only**.
-That knocks out B and C. The working map is ~369 squares with ~174 action
-slots on a typical path — about **52 action landings** on a 1–6 spinner, so
+That knocks out B and C. The working map is ~362 squares with ~170 action
+slots on a typical (no-school) path — about **51 action landings** on a 1–6 spinner, so
 the long board is doing the job. Spinner 1–3 vs 1–6 is now a *feel* choice,
 not a landing-count emergency. Speedster's 7 makes the skip harsher on
 purpose. Map: [content/tiles/board.md](content/tiles/board.md).
@@ -131,16 +131,18 @@ softening layoffs will shift the parity numbers in
 
 ## Q8 — Are there branches after university?
 
-**Settled.** Six short forks (18 / 9 / 16 / 16 / 16 / 14) that rejoin;
-**~75%** of the walked path is spine. Education plus Buds −25 (early, after
-marriage), Brawn +25, Brains +75 (after Children I), and Buds +50. Paydays
-live on the spine so the route doesn't change salary count. Map:
+**Settled.** Short forks that rejoin; **~75%** of the walked path is spine.
+Education (college 18 with no paydays vs no-school 12 with 2 paydays and a
+job at University). Grad is a **college-only** spur near the end of
+college; the Career stop is college-only; both merge into **early career**.
+Then Buds −25 (after marriage), Brawn +25, Brains +75, Buds +50.
+Stat-gated forks add no paydays. Map:
 [content/tiles/board.md](content/tiles/board.md).
 
 ## Q9 — What information is public?
 
 **Settled.** Lives sheet is openable at any time. Public: age/position, job,
-house name, married, children. Hidden until retirement: cash, salary,
+house name(s), married, children. Hidden until retirement: cash, salary,
 investments, karma, exact stats. See
 [doc 06](06-modes-and-multiplayer.md#the-shared-hud).
 
@@ -164,7 +166,8 @@ was scrapped.
 - Spinner vs. dice. Movement perks (Daredevil, RV, Speedster) change only
   that player's steps. Shared market is always a fair 1–6. Solo keeps the
   quieter per-spin curve.
-- Decline / rent / sell / upgrade-only move and **four** housing tiles are
+- Decline / rent / sell / move primary / buy another (3% rent on extras)
+  and **four** housing tiles are
   settled in [doc 12](12-karma-health-housing-start.md#3-homeownership) and
   [the map](content/tiles/board.md).
 - Does the game end when the first player retires, or does everyone finish?
@@ -215,7 +218,7 @@ Noting these now because they're cheap to design around and expensive to retrofi
 | Can a negative build get deep? | Yes — action tiles are symmetric hidden ±X, good = up, bad = down. No sacrifice tiles | [doc 03](03-board-and-tiles.md#action-tiles) |
 | What do other players see? | Lives sheet: position, job, house, family. Hide money, salary, karma, stats | [doc 06](06-modes-and-multiplayer.md#the-shared-hud) |
 | Proximity interaction? | Welcomer, Bully, Networker — not a general social system | [content/perks.md](content/perks.md) |
-| Housing? | Cash (100%) or mortgage (20% interest down + full list over 20 paydays = 120%); 2 grace then foreclosure; sell-to-rent; four buy/move tiles; hidden perks | [doc 12](12-karma-health-housing-start.md#3-homeownership) |
+| Housing? | Cash (100%) or mortgage (20% interest down + full list over 20 paydays = 120%); 2 grace then foreclosure; sell last house → rent; later tiles: move primary or buy another (extras rent 3%/your spin); hidden perks | [doc 12](12-karma-health-housing-start.md#3-homeownership) |
 | Investment / house ticks? | Any lobby spin moves every portfolio and every owned house; housing uses the calmer table; tile shocks later | [doc 05](05-economy-and-investments.md#investments) |
 | Ahead vs. behind? | Ahead: exclusive careers/houses. Behind: more action landings. Neither strictly better | [doc 03](03-board-and-tiles.md#ahead-vs-behind) |
 | How do negative perks convert to score? | They don't. Scoring is on **net** tiers | [doc 09 F3](09-balance-model.md#finding-3--positive-multipliers-leak-to-negative-builds) |

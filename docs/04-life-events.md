@@ -10,8 +10,9 @@ numbers). Full topology: [content/tiles/board.md](content/tiles/board.md).
 | Event | Where | Season |
 | --- | --- | --- |
 | Youth stretch | **19** tiles after start | Summer |
-| University | STOP, then college **or** work (**18**) | Summer |
-| Career | STOP, then grad **or** career-track (**9**), then **36** spine | Fall |
+| University | STOP, then college (**18**, 0P) **or** no-school (**12**, 2P). No-school draws a job here | Summer |
+| Grad school | College-only fork near the end of `college`. Short `grad` spur (**9**, 0P) or skip | Summer |
+| Career | College-only STOP (draw a job). Then both paths merge into **early career** (**9**, 0P) | Fall |
 | Marriage | STOP, then Buds ≤ −25 **or** open (**16**), then **25** spine | Fall |
 | House I | STOP, then **8** spine | Fall |
 | Brawn fork | Brawn ≥ +25 **or** open (**16**), then **31** spine | Fall / winter |
@@ -36,34 +37,40 @@ before the door. Brains (and Brawn/Buds class keys) then gate which schools
 are available. See
 [doc 12](12-karma-health-housing-start.md#4-youth-stretch-then-college).
 
-**Spec.** Two paths:
+**Spec.** Two paths, like the original Life — skip school and you go to work
+**now**; stay in school and you wait:
 
-- **No school** — straight to career, limited career options.
-- **Undergrad** — down the school track, costs funds, opens more career options.
-  If undergrad is chosen, the player may then also choose **graduate school**,
-  costing additional funds and opening enhanced versions of certain careers.
+- **No school** — immediately draw a job from the no-school pool (same
+  exclusive draw-3 / pick-1 as the Career stop). Salary starts. Then a
+  **shorter** `work` track with **2 payday** tiles.
+- **Undergrad** — pick a campus, pay tuition, walk the longer `college`
+  track with **no paydays**. Near the end, a **Grad school** fork (college
+  only): take the short `grad` spur or skip. Then the **Career STOP**
+  (college only) to draw a job. Merge into **early career** with no-school.
 
-**Proposal — three resulting career tiers.** Tuition is now the named-school
+**Proposal — three resulting career tiers.** Tuition is the named-school
 sticker in [content/schools.md](content/schools.md), not a flat $80k.
 
-| Path | Cost | Tiles spent | Career pool |
-| --- | --- | --- | --- |
-| No school | $0 | 18 (`work` fork) | No-school jobs only |
-| Undergrad | $70k–$240k by campus tier (loan allowed) | 18 (`college` fork) | No-school + college-gated |
-| Undergrad + grad | undergrad sticker + **$100k** | 18 + 9 (`college` then `grad`) | All jobs |
+| Path | Cost | Track | Paydays on track | Career pool |
+| --- | --- | --- | --- | --- |
+| No school | $0 | **12** (`work`) then `early_career` | **2** on `work` (job already held) | No-school jobs only, drawn at University |
+| Undergrad | $70k–$240k by campus (loan allowed) | **18** (`college`) → Career STOP → `early_career` | **0** until after Career | No-school + college-gated, drawn at Career |
+| Undergrad + grad | undergrad sticker + **$100k** | 18 + **9** (`grad`) → Career STOP → `early_career` | **0** | All jobs |
 
-College and work are the **same length** and rejoin at Career, so education is
-no longer a payday-count tax. The trade is tuition vs gig cash on those
-forks, plus the career pool. Grad is a short 9-tile loop with the same
-payday count as career-track. Map:
-[content/tiles/board.md](content/tiles/board.md). Finding 5 assumed the old
-6/12 tile spend:
-[doc 09, Finding 5](09-balance-model.md#finding-5--education-pays-by-about-the-right-amount).
+The trade is **short-term cash vs later pool**. No-school collects salary
+sooner (two paydays on `work`, and they skip unpaid college). College pays
+tuition, waits, draws a better deck at Career, then merges into
+**early career**. Grad is a college-only spur near the end of `college` —
+no-school never sees it. Map:
+[content/tiles/board.md](content/tiles/board.md).
+
+No-school players **do not land on Career**. They already have a job and
+join `early_career` after `work`.
 
 Starting a game in debt is also the first real test of the loan system
-([doc 05](05-economy-and-investments.md#loans)) — a no-school player starts clean
-and liquid, which should feel like a genuine alternative strategy, not a
-consolation prize.
+([doc 05](05-economy-and-investments.md#loans)) — a no-school player starts
+clean, liquid, and earning, which should feel like a genuine alternative
+strategy, not a consolation prize.
 
 ## Careers
 
@@ -71,11 +78,12 @@ consolation prize.
 stages. Players draw from their eligible pool.
 
 **Settled — exclusive in multiplayer.** Career titles are unique in a lobby.
-The first player to the career event picks from what's left (proposal: offered
-3 from remaining eligible, pick 1). Once held, nobody else can take that
-title until it's given up (layoff, Nepo Baby, certain crises). That's the
-payoff for being ahead. Solo uses the full list. See
-[ahead vs. behind](03-board-and-tiles.md#ahead-vs-behind).
+The first player to **draw a job** (University if they skip school, Career
+if they went to college) picks from what's left (proposal: offered 3 from
+remaining eligible, pick 1). Ahead no-school players claim no-school titles
+before college players arrive. Once held, nobody else can take that title
+until it's given up (layoff, Nepo Baby, certain crises). Solo uses the full
+list. See [ahead vs. behind](03-board-and-tiles.md#ahead-vs-behind).
 
 | Stage | Unlock | Salary |
 | --- | --- | --- |
@@ -235,7 +243,7 @@ a house:
 | You currently… | The tile offers |
 | --- | --- |
 | Own no house | Draw **3** remaining houses. **Cash** (100% of list) or **mortgage** (20% interest down that does not reduce principal, then full list in 20 payday drafts = 120% total), or decline into a **rental** |
-| Already own a house | Stay, or **move** to a higher-list-price house. Flat $10k plus the value gap added to remaining mortgage, then reset over the next 20 paydays |
+| Already own a house | **Stay** (may switch which owned house is primary), **move** the primary to a higher-list-price house ($10k + value gap onto a fresh 20-payday mortgage), or **buy another** (cash or a second mortgage). Extra houses are rented out — see [houses.md](content/houses.md) |
 
 **Settled — exclusive in multiplayer.** The house you *own* is removed from
 the lobby pool until sold or foreclosed. The two you pass on go back into the
@@ -244,10 +252,10 @@ deck. Rentals are not exclusive. Solo: full deck.
 **Settled — perks hidden until purchased** (houses and rentals). Draw shows
 name and price only.
 
-You may **sell at any time** for current value (list + appreciation), then
-must pick a rental. Later tiles still let a renter buy. Two missed mortgage
-paydays (grace periods) and you are **foreclosed** — house gone, no equity
-kept, pick a rental.
+You may **sell at any time** for current value (list + appreciation). Rent
+only if that was the last house. Two missed mortgage paydays (grace
+periods) and **that** house is **foreclosed** — no equity kept; rent only
+if you have none left.
 
 Card list, prices, hidden perks, rentals, and worked examples:
 [content/houses.md](content/houses.md). Full rules:

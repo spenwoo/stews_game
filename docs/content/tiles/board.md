@@ -4,180 +4,329 @@ A long **spine** with six short detours that split and rejoin. Most of the
 board is the shared route. If you qualify for a gated side you **choose**;
 if you don't, you take the open side.
 
-Layout source: `tools/gen_board_slots.py` → [board-slots.csv](board-slots.csv).
-Card text: [actions.csv](actions.csv), [outcomes.csv](outcomes.csv).
+**Seasons are cosmetic.** Summer → fall → winter → spring is scenery for the
+final UI. Season never picks a card and never changes a rule.
+
+Card text: [actions.csv](actions.csv), [outcomes.csv](outcomes.csv). How
+cards attach to squares: [README.md](README.md).
 
 ---
+
+## How to change the layout
+
+The table below is the source. `board-slots.csv` is generated from it.
+
+1. Change a `tiles` (or `paydays`) number. Add or remove a **strip** row
+   if a region should grow or shrink as a whole.
+2. Keep both sides of a stat-gated `group` the same length. College /
+   no-school and the grad spur may differ.
+3. `join` is where that strip goes next when it is not the next row
+   (no-school skips the Career stop and meets college at `early_career`).
+4. Run:
+
+```
+py tools/gen_board_slots.py
+```
+
+That rewrites `board-slots.csv`, pads blank outcome rows, and refreshes the
+derived map (walked length, sequence, mermaid). Do not hand-edit those, or
+`board-slots.csv`.
+
+`kind`: `stop` (always halt), `fork` (halt and pick a side), `strip`
+(walkable squares). `typical` = yes marks the open / default side used
+for length counts. `paydays` = how many payday tiles sit on that strip
+(shown as `(nP)` on the map). `cosmetic` is the UI season. `gate` is who
+may walk a strip.
+
+---
+
+## Layout source
+
+| region_id | kind | tiles | paydays | group | cosmetic | gate | typical | event | label | join |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| start | stop | 0 | 0 | | summer | | yes | start | Start | |
+| youth | strip | 19 | 0 | | summer | | yes | | Youth | |
+| uni | fork | 0 | 0 | edu | summer | | yes | university | University | |
+| college | strip | 18 | 0 | edu | summer | chose_college | no | | College | fork_grad |
+| work | strip | 12 | 2 | edu | summer | chose_nocollege | yes | | No-school | early_career |
+| fork_grad | fork | 0 | 0 | grad_fork | summer | | no | fork_grad | Grad school | |
+| grad | strip | 9 | 0 | grad_fork | summer | has_undergrad | no | | Grad | career |
+| skip_grad | strip | 0 | 0 | grad_fork | summer | none | yes | | Skip grad | career |
+| career | stop | 0 | 0 | | fall | | no | career | Career | early_career |
+| early_career | strip | 9 | 0 | | fall | | yes | | Early career | |
+| to_marriage | strip | 36 | 2 | | fall | | yes | | Spine to marriage | |
+| marriage | stop | 0 | 0 | | fall | | yes | marriage | Marriage |
+| fork_lone | fork | 0 | 0 | lone_fork | fall | | yes | fork_lone | Buds -25 |
+| lone | strip | 16 | 0 | lone_fork | fall | buds_lte_neg25 | no | | Lone |
+| open_lone | strip | 16 | 0 | lone_fork | fall | none | yes | | Open lone |
+| to_house1 | strip | 25 | 1 | | fall | | yes | | Spine to House I |
+| house1 | stop | 0 | 0 | | fall | | yes | house_1 | House I |
+| to_brawn | strip | 8 | 0 | | fall | | yes | | Spine to Brawn |
+| fork_brawn | fork | 0 | 0 | brawn_fork | fall | | yes | fork_brawn | Brawn +25 |
+| brawn | strip | 16 | 0 | brawn_fork | fall | brawn_gte_25 | no | | Brawn |
+| open_brawn | strip | 16 | 0 | brawn_fork | fall | none | yes | | Open brawn |
+| to_child1 | strip | 31 | 2 | | winter | | yes | | Spine to Children I |
+| child1 | stop | 0 | 0 | | winter | | yes | children_1 | Children I |
+| fork_scholar | fork | 0 | 0 | scholar_fork | winter | | yes | fork_scholar | Brains +75 |
+| scholar | strip | 16 | 0 | scholar_fork | winter | brains_gte_75 | no | | Scholar |
+| open_scholar | strip | 16 | 0 | scholar_fork | winter | none | yes | | Open scholar |
+| to_house2 | strip | 13 | 1 | | winter | | yes | | Spine to House II |
+| house2 | stop | 0 | 0 | | winter | | yes | house_2 | House II |
+| to_child2 | strip | 15 | 1 | | winter | | yes | | Spine to Children II |
+| child2 | stop | 0 | 0 | | winter | | yes | children_2 | Children II |
+| to_house3 | strip | 11 | 0 | | winter | | yes | | Spine to House III |
+| house3 | stop | 0 | 0 | | winter | | yes | house_3 | House III |
+| to_social | strip | 9 | 0 | | winter | | yes | | Spine to social |
+| fork_social | fork | 0 | 0 | social_fork | winter | | yes | fork_social | Buds +50 |
+| social | strip | 14 | 0 | social_fork | winter | buds_gte_50 | no | | Social |
+| open_social | strip | 14 | 0 | social_fork | winter | none | yes | | Open social |
+| to_child3 | strip | 26 | 1 | | winter | | yes | | Spine to Children III |
+| child3 | stop | 0 | 0 | | winter | | yes | children_3 | Children III |
+| to_midlife | strip | 12 | 1 | | winter | | yes | | Spine to mid-life |
+| midlife | stop | 0 | 0 | | winter | | yes | midlife | Mid-life |
+| to_house4 | strip | 20 | 1 | | spring | | yes | | Spine to House IV |
+| house4 | stop | 0 | 0 | | spring | | yes | house_4 | House IV |
+| to_retire | strip | 38 | 2 | | spring | | yes | | Spine to retirement |
+| retire | stop | 0 | 0 | | spring | | yes | retirement | Retirement |
+
+---
+
+## How cards land
+
+Every action/outcome square belongs to one `region_id`. Cards in the CSVs
+use that same id. Two ways to fill a square:
+
+| `slot_id` on the card | What happens |
+| --- | --- |
+| blank | Shuffled among leftover squares of that type **in the same region** |
+| filled (e.g. `youth-04`) | That exact square always gets this card |
+
+So tiles always match the life stage. They are never drawn from the whole
+board. Leave `slot_id` blank unless you want a classic Life-style pinned
+square ("this space is always the used-car lemon").
+
+Payday / stop / fork squares have no card text.
+
+<!-- BEGIN DERIVED -->
 
 ## Walked length
 
-You only walk **one** side of each fork.
+You only walk **one** side of each fork. Numbers below follow the open / typical (no-school) path. **P** = payday tiles in that strip.
 
-| Strip | Tiles |
-| --- | --- |
-| Youth | 19 |
-| College **or** work | 18 |
-| Grad **or** career track | 9 |
-| Buds ≤ −25 **or** open | 16 |
-| Brawn ≥ +25 **or** open | 16 |
-| Brains ≥ +75 **or** open | 16 |
-| Buds ≥ +50 **or** open | 14 |
-| Spine between events | 244 |
-| Stops / fork tiles | 17 |
-| **Typical path** | **~369 squares** |
+| Strip | Tiles | Paydays |
+| --- | --- | --- |
+| Youth | 19 | 0 |
+| College **18** (0P) **or** No-school **12** | — | 0 / 2 |
+| Early career | 9 | 0 |
+| Lone **or** Open lone | 16 | 0 |
+| Brawn **or** Open brawn | 16 | 0 |
+| Scholar **or** Open scholar | 16 | 0 |
+| Social **or** Open social | 14 | 0 |
+| Spine between events | 253 | 12 |
+| Stops / fork tiles | 16 | 0 |
+| **Typical path** | **~362 squares** | **14** |
 
-Forks are **89 tiles** of a ~333-tile walked path (**~27%**). The rest is
-spine. 12 payday tiles sit on the post-career spine only, so the route you
-pick never changes salary count. Pre-career strips have no salary — career
-starts at the Career stop. College vs work is tuition/gigs in *outcomes*.
+Forks are **74 tiles** of a ~346-tile walked path (**~21%** of non-stop tiles; 163 tiles exist across both sides). **14 payday tiles** on the typical (no-school) path. College has **0** paydays until after the Career stop. Grad is a college-only spur near the end of `college`. Stat-gated forks add no paydays.
 
-~174 action slots × 30% land rate ≈ **~52 action landings** on a 1–6 spinner.
+~170 action slots × 30% land rate ≈ **~51 action landings** on a 1–6 spinner.
 
-Spinner 1–6, land-only on action/outcome, paydays pay on pass, stops always
-halt — unchanged.
-
----
+Spinner 1–6, land-only on action/outcome, paydays pay on pass, stops always halt — unchanged. Seasons are **cosmetic only**.
 
 ## Sequence
 
-Tiles listed are the **shared spine** unless marked as a split.
+Tiles listed are the **shared spine** unless marked as a split. Paydays are the count on that stretch.
 
-| After | Tiles | Then |
-| --- | --- | --- |
-| Start | **19** youth | University STOP |
-| University | **18** college **or** 18 no-school | Career STOP |
-| Career | **9** grad **or** 9 career-track | — |
-| Those paths rejoin | **36** | Marriage STOP |
-| Marriage | Buds ≤ −25 fork (**16**), then **25** spine | House I STOP |
-| House I | **8** | Brawn ≥ +25 fork |
-| Brawn fork | **16** gated **or** 16 open | — |
-| Those paths rejoin | **31** | Children I STOP |
-| Children I | Brains ≥ +75 fork (**16**), then **13** spine | House II STOP |
-| House II | **15** | Children II STOP |
-| Children II | **11** | House III STOP |
-| House III | **9** | Buds ≥ +50 fork |
-| Buds +50 fork | **14** gated **or** 14 open | — |
-| Those paths rejoin | **26** | Children III STOP |
-| Children III | **12** | Mid-life STOP |
-| Mid-life | **20** | House IV STOP |
-| House IV | **38** | Retirement STOP |
-
----
+| After | Tiles | Paydays | Then |
+| --- | --- | --- | --- |
+| Start | **19** Youth | **0** | University fork |
+| University | College **18** (0P) **or** No-school **12** (2P) | 0 / 2 | — |
+| Grad school | Grad **9** (0P) **or** Skip grad | 0 / 0 | Career STOP |
+| Career | **9** Early career | **0** | — |
+| Early career | **36** Spine to marriage | **2** | Marriage STOP |
+| Buds -25 | Lone **16** (0P) **or** Open lone **16** (0P) | 0 / 0 | — |
+| Buds -25 | **25** Spine to House I | **1** | House I STOP |
+| House I | **8** Spine to Brawn | **0** | Brawn +25 fork |
+| Brawn +25 | Brawn **16** (0P) **or** Open brawn **16** (0P) | 0 / 0 | — |
+| Brawn +25 | **31** Spine to Children I | **2** | Children I STOP |
+| Brains +75 | Scholar **16** (0P) **or** Open scholar **16** (0P) | 0 / 0 | — |
+| Brains +75 | **13** Spine to House II | **1** | House II STOP |
+| House II | **15** Spine to Children II | **1** | Children II STOP |
+| Children II | **11** Spine to House III | **0** | House III STOP |
+| House III | **9** Spine to social | **0** | Buds +50 fork |
+| Buds +50 | Social **14** (0P) **or** Open social **14** (0P) | 0 / 0 | — |
+| Buds +50 | **26** Spine to Children III | **1** | Children III STOP |
+| Children III | **12** Spine to mid-life | **1** | Mid-life STOP |
+| Mid-life | **20** Spine to House IV | **1** | House IV STOP |
+| House IV | **38** Spine to retirement | **2** | Retirement STOP |
 
 ## Topology
 
 ```mermaid
 flowchart TD
-  start[Start] --> youth[Youth 19]
-  youth --> uni[University STOP]
-  uni --> college[College 18]
-  uni --> work[No-school 18]
-  college --> career[Career STOP]
-  work --> career
-  career --> grad[Grad 9]
-  career --> job[Career track 9]
-  grad --> rec1[Spine 36]
-  job --> rec1
-  rec1 --> m[Marriage STOP]
-  m --> loneFork{Buds -25?}
-  loneFork -->|yes: choose| lone[Lone 16]
-  loneFork -->|no, or decline| olone[Open 16]
-  lone --> s25[Spine 25]
-  olone --> s25
-  s25 --> house1[House I STOP]
-  house1 --> s8[Spine 8]
-  s8 --> brawnFork{Brawn +25?}
-  brawnFork -->|yes: choose| brawn[Brawn 16]
-  brawnFork -->|no, or decline| obrawn[Open 16]
-  brawn --> rec2[Spine 31]
-  obrawn --> rec2
-  rec2 --> kid1[Children I STOP]
-  kid1 --> scholarFork{Brains +75?}
-  scholarFork -->|yes: choose| scholar[Scholar 16]
-  scholarFork -->|no, or decline| oscholar[Open 16]
-  scholar --> s13[Spine 13]
-  oscholar --> s13
-  s13 --> house2[House II STOP]
-  house2 --> s15[Spine 15]
-  s15 --> kid2[Children II STOP]
-  kid2 --> s11[Spine 11]
-  s11 --> house3[House III STOP]
-  house3 --> s9[Spine 9]
-  s9 --> socialFork{Buds +50?}
-  socialFork -->|yes: choose| social[Social 14]
-  socialFork -->|no, or decline| osocial[Open 14]
-  social --> rec3[Spine 26]
-  osocial --> rec3
-  rec3 --> kid3[Children III STOP]
-  kid3 --> s12[Spine 12]
-  s12 --> midlife[Mid-life STOP]
-  midlife --> s20[Spine 20]
-  s20 --> house4[House IV STOP]
-  house4 --> s38[Spine 38]
-  s38 --> retire[Retirement STOP]
+  start[Start STOP]
+  youth[Youth 19 (0P)]
+  uni{University?}
+  college[College 18 (0P)]
+  work[No-school 12 (2P)]
+  fork_grad{Grad school?}
+  grad[Grad 9 (0P)]
+  career[Career STOP]
+  early_career[Early career 9 (0P)]
+  to_marriage[Spine to marriage 36 (2P)]
+  marriage[Marriage STOP]
+  fork_lone{Buds -25?}
+  lone[Lone 16 (0P)]
+  open_lone[Open lone 16 (0P)]
+  to_house1[Spine to House I 25 (1P)]
+  house1[House I STOP]
+  to_brawn[Spine to Brawn 8 (0P)]
+  fork_brawn{Brawn +25?}
+  brawn[Brawn 16 (0P)]
+  open_brawn[Open brawn 16 (0P)]
+  to_child1[Spine to Children I 31 (2P)]
+  child1[Children I STOP]
+  fork_scholar{Brains +75?}
+  scholar[Scholar 16 (0P)]
+  open_scholar[Open scholar 16 (0P)]
+  to_house2[Spine to House II 13 (1P)]
+  house2[House II STOP]
+  to_child2[Spine to Children II 15 (1P)]
+  child2[Children II STOP]
+  to_house3[Spine to House III 11 (0P)]
+  house3[House III STOP]
+  to_social[Spine to social 9 (0P)]
+  fork_social{Buds +50?}
+  social[Social 14 (0P)]
+  open_social[Open social 14 (0P)]
+  to_child3[Spine to Children III 26 (1P)]
+  child3[Children III STOP]
+  to_midlife[Spine to mid-life 12 (1P)]
+  midlife[Mid-life STOP]
+  to_house4[Spine to House IV 20 (1P)]
+  house4[House IV STOP]
+  to_retire[Spine to retirement 38 (2P)]
+  retire[Retirement STOP]
+  start --> youth
+  youth --> uni
+  uni -->|College| college
+  uni -->|No-school| work
+  college --> fork_grad
+  work --> early_career
+  fork_grad -->|yes: choose| grad
+  fork_grad -->|no, or decline| career
+  grad --> career
+  career --> early_career
+  early_career --> to_marriage
+  to_marriage --> marriage
+  marriage --> fork_lone
+  fork_lone -->|yes: choose| lone
+  fork_lone -->|no, or decline| open_lone
+  lone --> to_house1
+  open_lone --> to_house1
+  to_house1 --> house1
+  house1 --> to_brawn
+  to_brawn --> fork_brawn
+  fork_brawn -->|yes: choose| brawn
+  fork_brawn -->|no, or decline| open_brawn
+  brawn --> to_child1
+  open_brawn --> to_child1
+  to_child1 --> child1
+  child1 --> fork_scholar
+  fork_scholar -->|yes: choose| scholar
+  fork_scholar -->|no, or decline| open_scholar
+  scholar --> to_house2
+  open_scholar --> to_house2
+  to_house2 --> house2
+  house2 --> to_child2
+  to_child2 --> child2
+  child2 --> to_house3
+  to_house3 --> house3
+  house3 --> to_social
+  to_social --> fork_social
+  fork_social -->|yes: choose| social
+  fork_social -->|no, or decline| open_social
+  social --> to_child3
+  open_social --> to_child3
+  to_child3 --> child3
+  child3 --> to_midlife
+  to_midlife --> midlife
+  midlife --> to_house4
+  to_house4 --> house4
+  house4 --> to_retire
+  to_retire --> retire
 ```
 
-Seasons: youth + college/work = summer; career through House I = fall;
-Children I through mid-life = winter; House IV to retirement = spring.
-
----
+Strip labels show tile count and payday count `(nP)`. Seasons on the layout table are scenery tags for the UI. They do not choose cards.
 
 ## Forks
 
-Qualify → choose gated or open. Fail → open only. Both sides the same
-length, **no extra paydays**, **roughly equal money**. The gated side leans
-its actions at the required stat.
+Qualify → choose gated or open. Fail → open only. Stat-gated forks are the same length, **no extra paydays**, **roughly equal money**. College vs no-school: no-school is shorter, takes a job at University, and has **2 paydays**; college is longer with none, then a **college-only** Career stop. Grad splits near the end of college — skip it or walk the short `grad` spur, then Career, then merge into **early career** with no-school. The gated side leans its actions at the required stat.
 
-| Fork | Length | Gated side | Gate | Open side | Lean |
+| Fork | Length | Paydays | Gated side | Gate | Open side |
 | --- | --- | --- | --- | --- | --- |
-| Education | 18 | `college` | Chose undergrad | `work` | College: Brains / tuition. Work: Brawn / gig cash |
-| Grad | 9 | `grad` | Has undergrad (may decline) | `career_track` | Grad: Brains, tuition. Career track: job flavor |
-| Lone | 16 | `lone` | Buds ≤ **−25** | `open_lone` | Gated: isolation / Buds-down choices. Early — right after marriage |
-| Brawn | 16 | `brawn` | Brawn ≥ **+25** | `open_brawn` | Gated: Brawn same-stat actions |
-| Scholar | 16 | `scholar` | Brains ≥ **+75** | `open_scholar` | Gated: study, craft, late intellect. After Children I |
-| Social | 14 | `social` | Buds ≥ **+50** | `open_social` | Gated: people, hosting, parent tiles |
+| University | 18 / 12 | 0 / 2 | `college` | `chose_college` | `work` |
+| Grad school | 9 / 0 | 0 | `grad` | `has_undergrad` | `skip_grad` |
+| Buds -25 | 16 | 0 | `lone` | `buds_lte_neg25` | `open_lone` |
+| Brawn +25 | 16 | 0 | `brawn` | `brawn_gte_25` | `open_brawn` |
+| Brains +75 | 16 | 0 | `scholar` | `brains_gte_75` | `open_scholar` |
+| Buds +50 | 14 | 0 | `social` | `buds_gte_50` | `open_social` |
 
-No-school players cannot take `grad`. They can still take the stat forks.
-
----
+No-school players never see `fork_grad` or the Career stop. They join `early_career` after `work`.
 
 ## Stops, in order
 
-| slot_id | Event |
-| --- | --- |
-| start | On the board |
-| uni | University — college vs no-school |
-| career | Career draw — then grad vs career-track |
-| marriage | Marriage |
-| fork-lone | Buds ≤ −25? |
-| house1 | House I (first buy / rent) |
-| fork-brawn | Brawn ≥ +25? |
-| child1 | Children I |
-| fork-scholar | Brains ≥ +75? |
-| house2 | House II |
-| child2 | Children II |
-| house3 | House III |
-| fork-social | Buds ≥ +50? |
-| child3 | Children III |
-| midlife | Mid-life crisis |
-| house4 | House IV |
-| retire | Retirement |
+| region_id | Event | Who |
+| --- | --- | --- |
+| `start` | Start | typical path |
+| `uni` | University | typical path |
+| `fork_grad` | Grad school | college path only |
+| `career` | Career | college path only |
+| `marriage` | Marriage | typical path |
+| `fork_lone` | Buds -25 | typical path |
+| `house1` | House I | typical path |
+| `fork_brawn` | Brawn +25 | typical path |
+| `child1` | Children I | typical path |
+| `fork_scholar` | Brains +75 | typical path |
+| `house2` | House II | typical path |
+| `child2` | Children II | typical path |
+| `house3` | House III | typical path |
+| `fork_social` | Buds +50 | typical path |
+| `child3` | Children III | typical path |
+| `midlife` | Mid-life | typical path |
+| `house4` | House IV | typical path |
+| `retire` | Retirement | typical path |
 
-**Four** housing tiles. **Three** children tiles. Scripts:
-[doc 04](../../04-life-events.md).
+Scripts: [doc 04](../../04-life-events.md).
 
----
+## Region fill order
 
-## Branch fill order
+Each strip wants at least as many action/outcome cards as slots of that type. 2× is better so games don't repeat. Pin a card with `slot_id` if that square should always say the same thing. `py tools/gen_board_slots.py` pads `outcomes.csv` with blank rows up to the outcome-slot count.
 
-1. `youth` (19 slots)
-2. `college` / `work` (18)
-3. `grad` / `career_track` (9)
-4. `lone` / `open_lone` (16)
-5. `brawn` / `open_brawn` (16)
-6. `scholar` / `open_scholar` (16)
-7. `social` / `open_social` (14)
-8. Spine strips — still most of the cards
+1. Write cards against a `region_id` from the layout table.
+2. `youth` — 19 tiles, **0P** (Youth)
+3. `college` — 18 tiles, **0P** (College)
+4. `work` — 12 tiles, **2P** (No-school)
+5. `grad` — 9 tiles, **0P** (Grad)
+6. `early_career` — 9 tiles, **0P** (Early career)
+7. `to_marriage` — 36 tiles, **2P** (Spine to marriage)
+8. `lone` — 16 tiles, **0P** (Lone)
+9. `open_lone` — 16 tiles, **0P** (Open lone)
+10. `to_house1` — 25 tiles, **1P** (Spine to House I)
+11. `to_brawn` — 8 tiles, **0P** (Spine to Brawn)
+12. `brawn` — 16 tiles, **0P** (Brawn)
+13. `open_brawn` — 16 tiles, **0P** (Open brawn)
+14. `to_child1` — 31 tiles, **2P** (Spine to Children I)
+15. `scholar` — 16 tiles, **0P** (Scholar)
+16. `open_scholar` — 16 tiles, **0P** (Open scholar)
+17. `to_house2` — 13 tiles, **1P** (Spine to House II)
+18. `to_child2` — 15 tiles, **1P** (Spine to Children II)
+19. `to_house3` — 11 tiles, **0P** (Spine to House III)
+20. `to_social` — 9 tiles, **0P** (Spine to social)
+21. `social` — 14 tiles, **0P** (Social)
+22. `open_social` — 14 tiles, **0P** (Open social)
+23. `to_child3` — 26 tiles, **1P** (Spine to Children III)
+24. `to_midlife` — 12 tiles, **1P** (Spine to mid-life)
+25. `to_house4` — 20 tiles, **1P** (Spine to House IV)
+26. `to_retire` — 38 tiles, **2P** (Spine to retirement)
 
-Each strip wants at least as many action/outcome cards as slots of that type
-on the strip. 2× is better so games don't repeat.
+<!-- END DERIVED -->

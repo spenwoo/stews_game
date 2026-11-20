@@ -3,10 +3,10 @@
 ## Structure
 
 **Spec.** A defined path every player travels, with **six short detours**
-that split and rejoin (college / work, grad / career, Buds −25, Brawn +25,
-Brains +75, Buds +50). Most tiles sit on the shared spine. Three main tile
-types: salary, action, and outcome. Tile content correlates to how far
-along the board you are.
+that split and rejoin (college / work, a college-only grad spur, Buds −25,
+Brawn +25, Brains +75, Buds +50). Most tiles sit on the shared spine. Three main tile
+types: salary, action, and outcome. Tile content is authored per **region**,
+so it matches the life stage of that stretch of board.
 
 Map and slot list: [content/tiles/board.md](content/tiles/board.md).
 
@@ -79,9 +79,11 @@ crisis, and the structural beats of the game would be luck-dependent.
 
 **Spec intent.** The board is long — lots of life tiles — so a player who
 commits can actually max a skill tree. 72 tiles was a placeholder and is
-**too short**. The working map is ~**369** squares on a typical path
-(~52 action landings at a 1–6 spinner). Forks are 9–18 tiles; **~75%** of
-walked tiles are spine.
+**too short**. The working map is ~**362** squares on a typical (no-school)
+path (~51 action landings at a 1–6 spinner). Forks are 9–18 tiles; **~75%**
+of walked tiles are spine. College is 18 tiles with no paydays, so that
+path is a bit longer and unpaid. Grad is a college-only spur; Career is
+college-only; both merge at **early career**.
 
 With X = 10 and three stats, a fully committed "always good" player spreads
 gains across whatever stats the tiles happen to touch:
@@ -143,7 +145,7 @@ whole deck is yours, exclusivity doesn't matter.
 **Given up later** — the card returns to the pool when:
 
 - A career is lost (layoff, Nepo Baby dump, mid-life "quit to chase a dream")
-- A house is sold, foreclosed, or left behind on a move (card returns; the new house leaves the pool)
+- A house is sold, foreclosed, or left behind on a move (card returns; a newly bought house leaves the pool)
 
 Spouse careers draw from the same exclusive pool. Two players cannot hold
 "Engineer" at once; a spouse taking it also removes it.
@@ -154,51 +156,53 @@ movement perks arguing both sides of this trade.
 
 ## Seasons
 
-**Spec.** Scenery transitions through the game: summer → fall → winter → spring,
-ending in spring with retirement.
+**Settled — cosmetic only.** Scenery transitions through the game: summer →
+fall → winter → spring, ending in spring with retirement. Season never
+picks a card, never gates a rule, and never changes money or stats. It is
+a UI tag on each region (skybox, lighting, props). See
+[doc 07](07-art-and-presentation.md#seasons).
 
-**Proposal — four equal quarters** of whatever the final board length is, each
-with its own content theme:
+Ending on spring reads as rebirth rather than decline, which sets the tone
+for retirement being a payoff rather than an ending.
 
-| Season | Life stage | Tile content themes |
-| --- | --- | --- |
-| Summer | Youth, first job | School, first apartment, first car, friendships, bad habits |
-| Fall | Building | Career push, marriage, mortgage, moving, falling out of touch |
-| Winter | Midlife | Kids, aging parents, burnout, mid-life crisis, health |
-| Spring | Late career, retirement | Legacy, reconciliation, grandkids, letting go, retirement |
+## Content as region pools
 
-Ending on spring reads as rebirth rather than decline, which sets the tone for
-retirement being a payoff rather than an ending.
+**Settled.** Each square belongs to a **region** (`youth`, `college`,
+`to_marriage`, `lone`, …). Action and outcome cards are authored against
+that `region_id`. They shuffle among matching squares **in that region
+only**, or pin to one `slot_id` if a square should always say the same
+thing (classic Life).
 
-## Content as season decks
+Life stage comes from the region, not from season. Two games on the same
+map can still shuffle inside a region. New cards go into a region pool
+without touching layout.
 
-**Proposal.** Each board position gets a fixed **type** (action/outcome) and
-**season tag**. The actual text is drawn from that season's deck when the game
-starts (and, for gated cards, filtered by married / parent / education flags).
+Change region length in the layout table in
+[content/tiles/board.md](content/tiles/board.md), then run
+`py tools/gen_board_slots.py`.
 
-This keeps content matching life stage, makes two games on the same board feel
-different, and makes expansion additive: new cards go into a season deck without
-touching layout.
+Working authoring budget, sized for a long board with ~30 action landings
+and a 2× deck so repeats stay rare:
 
-Working authoring budget, sized for a long board with ~30 action landings and
-a 2× deck so repeats stay rare:
-
-| | Per season | Total |
-| --- | --- | --- |
-| Action cards | ~40 | **~160** |
-| Outcome cards | ~25 | **~100** |
+| | Total |
+| --- | --- |
+| Action cards | **~160** (fill per region, 2× that region's action slots) |
+| Outcome cards | **~100** (same, per region) |
 
 Each action card is 2 options, so ~320 authored choice lines. That is the
 largest content job in the project. Lists live in
-[docs/content/](content/README.md).
+[docs/content/tiles/](content/tiles/README.md).
 
 ## Deviations from the main path
 
 **Settled.** Six forks, **9–18 tiles**, split and rejoin. Most of the board
 is the spine. Qualify and you choose; fail the gate and you take the open
 side. Stat-gated sides are roughly equal in money to the open side and lean
-actions at the required stat. College / work is the education trade (tuition
-vs gigs, career pool), not a different payday count.
+actions at the required stat. College / no-school is the **short-term vs
+later** trade: skip school, take a job at University, walk a shorter track
+with 2 paydays, and merge into **early career**. College is longer with no
+paydays, a college-only Career stop, and an optional grad spur near the end
+of `college`.
 
 Full map, gates, and slot database:
 [content/tiles/board.md](content/tiles/board.md). Q8 is closed.

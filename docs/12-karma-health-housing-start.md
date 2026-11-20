@@ -123,8 +123,11 @@ drop the effect.
 and rentals: [content/houses.md](content/houses.md).
 
 Every player is always either a **homeowner** or a **renter**. There is no
-homeless state. Housing tiles (**four** — House I–IV) are the only places you can acquire a
-house or move up. Selling can happen at any time.
+homeless state. Housing tiles (**four** — House I–IV) are the only places
+you can acquire a house, move the primary, or **buy another**. Selling can
+happen at any time. You may own more than one house; only the **primary
+residence** grants its perk. Extra houses are rented out (3% of list price
+each time you spin).
 
 House and rental **perks are hidden until purchased**. The draw shows name
 and price only.
@@ -149,7 +152,7 @@ first.
 Married: housing costs **double** like every other cost.
 
 You may **decline the draw** and pick a rental instead. That is how a run
-starts as a renter; later housing tiles still let you buy if you own none.
+starts as a renter; later housing tiles still let you buy.
 
 ### Missed payments — two grace periods, then foreclosure
 
@@ -165,7 +168,8 @@ still cannot cover it, **foreclosure is automatic**:
 
 - House returns to the exclusive pool.
 - Remaining mortgage is wiped. You keep **no equity**.
-- You must immediately pick a rental.
+- If it was your last house, pick a rental. Otherwise choose a primary from
+  what you still own. Each mortgage has its own two grace periods.
 
 Grace periods reset when the mortgage is paid off, sold, or replaced by a
 move. Cash buyers never enter this system.
@@ -195,8 +199,8 @@ ghost rolls.
 
 Same % on every house means a $600k Mega Mansion still makes more *dollars*
 than a $60k houseboat without needing a wilder table. **Estate Minded**
-doubles whatever this table rolled for that player's house only (booms and
-crashes).
+doubles whatever this table rolled for that player's **owned** houses
+(primary and investments; booms and crashes).
 
 A house bought ~40% into a 6p game (House I) sees roughly **+10% to +29%**
 by retirement depending on board length (~$25k–$74k on a $260k ranch). That
@@ -207,10 +211,12 @@ cleaner if you can pay the sticker. Full market comparison:
 At retirement (or sale):
 
 ```
-estate housing = current value − remaining mortgage
+estate housing = sum over owned houses of (current value − remaining mortgage)
 ```
 
-Rentals contribute $0 here. They only cost their payday rent.
+Bank rentals contribute $0 here. They only cost their payday rent.
+Investment properties you own sell with the rest (they already paid 3%
+rent into cash along the way).
 
 ### Selling
 
@@ -222,24 +228,43 @@ Allowed **at any time** from the lives sheet.
 - Leftover cash is yours. Sell at close with no appreciation and leftover is
   **$0**.
 - Card returns to the exclusive pool.
-- You **must** pick a rental immediately.
-- You may buy again at a later housing tile if you still own none.
+- If that was the last house, you **must** pick a rental immediately.
+  If you still own another, pick a primary if needed — you stay a homeowner.
+- You may buy again at a later housing tile.
 
-### Moving (later housing tiles only)
+### Already own a house (later housing tiles)
 
-If you already own a house, the tile offers **stay** or **move**. Move
-draws 3 remaining houses with **greater list price** than your current one.
+The tile offers **stay**, **move** the primary, or **buy another**.
+
+**Stay.** Keep the portfolio. You may switch which owned house is primary.
+
+**Move** draws 3 remaining houses with **greater list price** than the
+primary. Investment properties you already hold stay.
 
 | | Rule |
 | --- | --- |
 | Move cost | Flat **$10k** (**Starter Home** waives this) |
 | New mortgage | `remaining mortgage + (new list − old list)`, then **reset** that balance across the **next 20 paydays**, payments recalculated. No second 20% interest fee — that fee is only on a financed purchase |
 | Cash owners | Remaining mortgage is $0, so the value gap becomes the new 20-payment mortgage at face value. Still pay the $10k |
-| Perk | Old perk ends; new perk reveals on purchase |
-| Old card | Returns to the pool |
+| Perk | Old primary perk ends; new perk reveals on purchase |
+| Old card | The house you moved out of returns to the pool |
 
 You cannot move down in list price on these tiles. To leave without
-upgrading, sell and rent.
+upgrading, sell that house.
+
+**Buy another.** Draw 3 remaining houses (any list price). Cash or a **new**
+mortgage (20% interest down + full list over 20 paydays, independent of
+any loan already running). Then pick the primary. Non-primary houses:
+
+| | Rule |
+| --- | --- |
+| Perk | Off. Only the primary's perk is active |
+| Market | Still ticks with every lobby spin |
+| Rent | **3% of purchase (list) price**, paid from the bank, each time **you** spin. Other players' spins do not pay you |
+| Foreclosure | Per mortgage. Losing one house does not take the others |
+
+Married doubles the cash price / down / drafts / $10k move, not the 3%
+rent. Tune 3% if it overshoots — a $260k ranch pays $7,800 per your spin.
 
 ### Rentals
 
@@ -279,7 +304,7 @@ Brains (and the other two) can move *before* the school door.
 | --- | --- |
 | Youth tiles | **19** (summer flavor: school-age, first job, friends, habits) |
 | Then | **University STOP** (mandatory) |
-| Then | No-school → career, or undergrad track, optional grad |
+| Then | **University STOP**: college (18 tiles, 0P, optional grad spur, college-only Career stop) or no-school (job now, 12 tiles, 2P) → both merge at **early career** |
 
 With land-only actions and a 1–6 spinner that's about **3–5 action landings**
 before the door. At X=10 that's enough to swing Brains by **±10 to ±40** on

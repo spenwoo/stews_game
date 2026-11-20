@@ -5,40 +5,65 @@ Author here, not in `data_files/` (that folder is user-owned uploads).
 
 | File | What it is |
 | --- | --- |
-| [board.md](board.md) | Human map: forks, gates, length |
-| [board-slots.csv](board-slots.csv) | Every square, in order, with type |
-| [actions.csv](actions.csv) | Action-tile text boxes (two options, hidden ±X) |
-| [outcomes.csv](outcomes.csv) | Outcome-tile text boxes (no choice) |
-| [../action-tiles.md](../action-tiles.md) | Voice rules (the CSVs are the list) |
-| [../outcome-tiles.md](../outcome-tiles.md) | Voice rules (the CSVs are the list) |
+| [board.md](board.md) | Layout source: change `tiles` here, then regenerate |
+| [board-slots.csv](board-slots.csv) | Generated square list. Do not hand-edit |
+| [actions.csv](actions.csv) | Action-tile text (two options, hidden ±X) |
+| [outcomes.csv](outcomes.csv) | Outcome-tile text (no choice) |
+| [../action-tiles.md](../action-tiles.md) | Voice rules (the CSV is the list) |
+| [../outcome-tiles.md](../outcome-tiles.md) | Voice rules (the CSV is the list) |
 
-Regenerate slots after changing the map sketch:
+---
+
+## How to add action / outcome cards
+
+You do **not** need to download these CSVs, edit a copy, and reupload.
+
+They already live in this repo. Edit them in place:
+
+1. Open `docs/content/tiles/actions.csv` or `outcomes.csv` (Cursor, Excel, or
+   Google Sheets).
+2. Add a row. Set `region` to a `region_id` from the layout table in
+   [board.md](board.md) (`youth`, `college`, `to_marriage`, `lone`, …).
+3. Leave `slot_id` blank unless this card must always sit on one square
+   (`youth-04`). Blank = shuffled inside that region only.
+4. Save the file back over the same path. Excel: **CSV UTF-8**. Keep the
+   header row. Money may be written as `2000`, `2,000`, or `(2,000)` for
+   negatives — all fine while authoring.
+
+If you prefer a spreadsheet on another machine, copy the CSV out, edit, and
+save it back on top of the same file in this folder. Do not put tile text in
+`data_files/` — that folder is for your Excel source sheets, not this list.
+
+To change **how many** squares a region has, edit the layout table in
+[board.md](board.md) and run:
 
 ```
 py tools/gen_board_slots.py
 ```
 
-Do not hand-edit `board-slots.csv` if you can change `tools/gen_board_slots.py`
-instead — the generator is the layout source.
-
 ---
 
 ## How a card gets onto the board
 
-1. The board is a list of **slots** (`board-slots.csv`). Each slot has a
-   `type` (`action`, `outcome`, `payday`, `stop`, `fork`) and a `draw_pool`
-   (the branch or spine strip it belongs to).
-2. At game start, each `action` / `outcome` slot draws a unused card from
-   `actions.csv` / `outcomes.csv` whose `branch` matches `draw_pool`, then
-   whose `season` matches, then any leftover season card. Gated cards
-   (`married`, `parent`, `no_children`, `grad`) only draw if the flag is on.
-3. **Payday** slots have no text box. Land or pass: collect salary (after
-   the Career stop). Flavor can wait.
-4. **Stop** / **fork** slots always halt. Scripts live in
+1. The board is a list of **slots** (`board-slots.csv`), generated from
+   [board.md](board.md). Each slot has a `type` (`action`, `outcome`,
+   `payday`, `stop`, `fork`) and a `region`.
+2. At game start, each action / outcome slot is filled from the matching CSV:
+   - If a card's `slot_id` equals this square, that card is pinned here.
+   - Otherwise the square draws an unused card whose `region` matches.
+   Gated cards (`married`, `parent`, `no_children`, `grad`) only draw if
+   that flag is on.
+3. Cards never jump regions. Youth squares only get `youth` cards. A
+   `to_house1` card cannot appear in `youth`.
+4. **Season does not affect draws.** The season column on slots is a scenery
+   tag for the UI (summer → fall → winter → spring).
+5. **Payday** slots have no text box. Land or pass: collect salary (after
+   the Career stop).
+6. **Stop** / **fork** slots always halt. Scripts live in
    [doc 04](../../04-life-events.md) and [family.md](../family.md).
 
-Two games on the same map shuffle differently. The *shape* is fixed; the
-sentences are not.
+Two games on the same map can shuffle differently inside a region. The
+*shape* is fixed; unpinned sentences are not.
 
 ---
 
@@ -49,8 +74,8 @@ sentences are not.
 | column | meaning |
 | --- | --- |
 | id | Stable handle. Never reuse. |
-| season | summer / fall / winter / spring |
-| branch | Draw pool: `youth`, `college`, `work`, a fork name, or a spine strip |
+| region | `region_id` from [board.md](board.md). Required. |
+| slot_id | Blank = shuffle in the region. Or pin to one square (`youth-04`). |
 | pair | `same` or `split` |
 | good_stat / bad_stat | brains / brawn / buds |
 | X | Magnitude, default 10 |
@@ -66,9 +91,10 @@ bad always lowers. See [action-tiles.md](../action-tiles.md).
 
 | column | meaning |
 | --- | --- |
+| author | `user` (yours) or `agent` (temporary fill) |
 | id | Stable handle |
-| season | summer / fall / winter / spring |
-| branch | Draw pool |
+| region | `region_id` from [board.md](board.md). Required. |
+| slot_id | Blank = shuffle in the region. Or pin to one square. |
 | money | Cash delta |
 | karma | Karma delta |
 | text | One-liner |
@@ -80,15 +106,15 @@ Money ladder: $0 / ±$2k / ±$5k / ±$10k / ±$25k / ±$40k.
 
 ### board-slots.csv
 
+Generated. Do not hand-edit.
+
 | column | meaning |
 | --- | --- |
-| slot_id | Unique square id |
-| region | Fork or spine name |
-| branch | Which side of a fork, or the spine strip |
-| seq | 1…n along that strip |
+| slot_id | Unique square id (`youth-01`, `house1`, …) |
+| region | `region_id` this square belongs to |
+| seq | 1…n along that strip (0 on stops) |
 | type | action / outcome / payday / stop / fork |
-| season | summer / fall / winter / spring |
-| draw_pool | Which CSV `branch` fills this square |
+| season | Cosmetic UI tag only |
 | stop_event | Life-event id if type is stop/fork |
 | gate | Who may walk this strip |
 | notes | |
@@ -98,14 +124,13 @@ Money ladder: $0 / ±$2k / ±$5k / ±$10k / ±$25k / ±$40k.
 ## Authoring a new card
 
 1. Add a row to `actions.csv` or `outcomes.csv`.
-2. Set `branch` to the strip you want it to appear on (see [board.md](board.md)).
+2. Set `region` to the life-stage strip you want (see [board.md](board.md)).
 3. Keep one effect. Don't put two jokes in one box.
 4. On a **stat-gated** fork, lean the *gated* side toward that stat
    (`same` pairs on the gate stat). Keep money EV close to the open side.
-5. Fill until each action pool has at least as many cards as action slots
-   on that strip. Spine strips are the bulk of the board. 2× is better so
-   games don't repeat.
+5. Fill until each region has at least as many cards as slots of that type.
+   2× is better so games don't repeat.
 
-Current seed: 60 actions / 40 outcomes. Forks still need more rows — that's
-the next fill job, strip by strip, starting with `youth` then `college` /
-`work`.
+Youth / college / work / grad already have a real outcome draft. Running
+`py tools/gen_board_slots.py` adds blank outcome rows for every other
+region up to that region's outcome-slot count — fill those in.

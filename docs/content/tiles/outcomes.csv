@@ -1,41 +1,246 @@
-id,season,branch,money,karma,text,gates,tags,notes
-su-o01,summer,youth,2000,0,Tax refund. You forgot you were owed this.,,,
-su-o02,summer,youth,-2000,0,Parking tickets you ignored caught up.,,,
-su-o03,summer,youth,5000,0,Your old couch sold for more than it deserved.,,,
-su-o04,summer,youth,0,5,You returned a wallet. They wrote you a note.,,,Pure karma
-su-o05,summer,youth,-5000,0,The used car needs a new transmission. Already.,,,
-su-o06,summer,youth,2000,3,A friend covers dinner. You were going to.,,,
-su-o07,summer,youth,-2000,-3,You forget to split the bill evenly.,,,
-su-o08,summer,youth,0,-5,You ghost a group project and it shows.,,,
-co-o01,summer,college,-10000,0,Lab fees nobody put in the brochure.,,,Tuition flavor
-co-o02,summer,college,2000,3,You find a scholarship you actually qualify for.,,,
-co-o03,summer,college,-2000,0,The campus meal plan does not include dignity.,,,
-wk-o01,summer,work,5000,0,Overtime hits the account. You feel it in your back.,,,Early cash
-wk-o02,summer,work,2000,0,Tips were good. The night was long.,,,
-wk-o03,summer,work,-2000,0,You needed new boots for the job. Already.,,,
-gr-o01,fall,grad,-10000,0,Conference you had to attend. Out of pocket.,,grad,
-gr-o02,fall,grad,5000,3,"A grant comes through. Small, but it comes through.",,grad,
-gr-o03,fall,grad,0,5,Your name is on the paper. You actually wrote it.,,grad,
-ct-o01,fall,career_track,10000,0,Side gig actually pays this month.,,,
-ct-o02,fall,career_track,-5000,0,Work trip you fronted. Reimbursement pending.,,,
-ct-o03,fall,career_track,2000,0,Credit-card points you actually redeem.,,,
-br-o01,fall,brawn,-2000,0,Physical therapy copay. You knew it was coming.,,health,
-br-o02,fall,brawn,2000,0,You sold the old bike for more than it was worth.,,,
-ob-o01,fall,open_brawn,-10000,0,HOA special assessment. Nobody is happy.,,,
-ob-o02,fall,open_brawn,5000,3,A relative leaves you a little something.,,,
-ln-o01,fall,lone,0,-5,You skip the thing. They notice.,,,
-ln-o02,fall,lone,5000,0,You didn't go out. The money is still there.,,,Cash for isolation
-ol-o01,fall,open_lone,-2000,-3,Impulse gadget. In a drawer by Friday.,,,
-ol-o02,fall,open_lone,0,5,You give a stranger a jump in the rain.,,,
-so-o01,winter,social,-5000,5,You cover a friend's shortfall quietly.,,,Money for karma
-so-o02,winter,social,2000,5,"The kid's lemonade stand, minus the sugar.",,parent,
-os-o01,winter,open_social,-10000,0,Dental work nobody budgeted for.,,health,
-os-o02,winter,open_social,25000,0,Bonus year. Don't get used to it.,,,
-sc-o01,winter,scholar,0,8,You write the recommendation that gets them the job.,,,
-sc-o02,winter,scholar,-2000,0,Another book. You already had two copies.,,,
-oh-o01,winter,open_scholar,-40000,0,Family emergency travel. Last-minute fares.,,,
-oh-o02,winter,open_scholar,5000,0,Insurance actually covers it. Shocking.,,,
-wi-o07,winter,spine_winter_c,-2000,0,Field trip money. Again.,parent,,
-sp-o01,spring,spine_spring_a,10000,0,A hobby turns into a little extra income.,,,
-sp-o02,spring,spine_spring_a,-10000,0,You finally replace the thing you've been patching.,,,
-sp-o07,spring,spine_spring_b,25000,0,Downsizing sale. The attic was a gold mine.,,,
+author,id,region,slot_id,money,karma,text,gates,tags,notes
+user,su-o01,youth,," 2,000 ", -   ,Birthday present from the grandparents,,,
+user,su-o02,youth,," (2,000)", -   ,Scratched your parents car,,,
+user,su-o03,youth,," 5,000 ", -   ,Got a part time job at the movie theater,,,
+user,su-o04,youth,, -   , 5 ,Returned a lost wallet,,,Pure karma
+user,su-o05,youth,," (5,000)", -   ,Crashed your parents car. At least you wore a seatbelt!,,,
+user,su-o06,youth,," 2,000 ", 3 ,Parents bought you dinner for good grades,,,
+user,su-o07,youth,," (2,000)", (3),You forget to split the bill evenly.,,,
+user,su-o08,youth,, -   , (5),Flaked on your school's group project,,,
+user,su-o09,youth,,, 4 ,Volunteered at a food drive,,,
+user,su-o10,youth,," 1,000 ", (3),Sold weed to a group of middle schoolers,,,
+user,su-o11,youth,,, 1 ,Scored beers for your friends party,,,
+user,su-o12,youth,,, (1),Skipped school to go to the beach,,,
+user,su-o13,youth,,, (3),TP'ed your classmates house,,,
+user,su-o14,youth,," 1,000 ", 4 ,Tutored math over the weekend,,,
+user,su-o15,youth,,, 2 ,Asked your crush to prom,,,
+user,su-o16,youth,,,,Joined the drama club,,,
+user,su-o17,youth,," (1,000)",,Tried out for the cheerleading squad,,,
+user,su-o18,youth,,, (2),Slept through first period,,,
+user,su-o19,youth,,, (4),Dined and dashed at Taco Bell,,,
+user,su-o20,youth,,, 5 ,Cooked dinner for your parents and siblings,,,
+user,su-o21,youth,,, 3 ,Threw a kegger in your parents basement,,,
+user,su-o22,youth,," 3,000 ", (5),Stole cash from your parents dresser,,,
+user,su-o23,youth,,, (3),Got too drunk at the homecoming dance,,,
+user,su-o24,youth,," 2,000 ", 1 ,Extra allowance for doing more chores,,,
+user,co-o01,college,," (6,000)", -   ,Broke the microscope in chemistry lab,,,Tuition flavor
+user,co-o02,college,," 5,000 ", 3 ,Qualified for a honors scholarship,,,
+user,co-o03,college,," (2,000)", -   ,The cost of the meal plan went up this year,,,
+user,co-o04,college,,, (2),Threw up in chemistry lab,,,
+user,co-o05,college,," 3,000 ",,Got the work study job at the library,,,
+user,co-o06,college,," 4,000 ", (1),Summer internship at your Dad's company,,,
+user,co-o07,college,,, (3),Slept with your economics TA,,,
+user,co-o08,college,,, (2),Blacked out at Sigma Chi's toga party,,,
+user,co-o09,college,,, 3 ,Tought SAT prep for free at the local high school,,,
+user,co-o10,college,," 2,000 ",,Made the track team as a walk-on,,,
+user,co-o11,college,," (2,000)",,Bought football season tickets. Go team!,,,
+user,co-o12,college,," 1,000 ", (1),Crammed for the final…..and passed!,,,
+user,co-o13,college,," 3,000 ", (3),Took your friends final for them,,,
+user,co-o14,college,,, 2 ,Made out with a stranger in the middle of the frat party….again,,,
+user,co-o15,college,," 6,000 ", (2),Sold adderall to the rest of the Greek system,,,
+user,co-o16,college,,, 3 ,Made the deans list,,,
+user,co-o17,college,," (3,000)",,Lost your scholarship for bad grades,,,
+user,co-o18,college,," (2,000)", (2),Got a noise complaint for partying,,,
+user,co-o19,college,," (1,000)",,Caught with beer in your dorm room,,,
+user,co-o20,college,,, 3 ,Streaked across campus,,,
+user,co-o21,college,," (3,000)",,Summer school,,,
+user,wk-o01,work,," 5,000 ", -   ,Pick up some overtime shifts. You feel it in your back.,,,Early cash
+user,wk-o02,work,," 2,000 ", -   ,Performance bonus. Nice work!,,,
+user,wk-o03,work,," (2,000)", -   ,You need a few new sets of work clothes,,,
+user,wk-o04,work,," (1,000)",,Go out for happy hour with coworkers,,,
+user,wk-o05,work,," 2,000 ",,Won the raffle at the company picnic,,,
+user,wk-o06,work,,, (1),Slept through your alarm and showed up 3 hours late for work,,,
+user,wk-o07,work,,, (3),Big night out last night. Threw up during your morning meeting,,,
+user,wk-o08,work,," (1,000)", 1 ,Buy coffee and bagels for the whole team,,,
+user,wk-o09,work,," (3,000)",,Splurged on a nice dinner for yourself,,,
+user,wk-o10,work,," 3,000 ",,Started walking dogs on the weekend for some extra money,,,
+user,wk-o11,work,,, 2 ,Run in your companys charity 5k,,,
+user,gr-o01,grad,," (8,000)", -   ,Attend a conference out of state,,grad,
+user,gr-o02,grad,," 5,000 ", 3 ,Small grant was awarded to you,,grad,
+user,gr-o03,grad,, -   , 5 ,Spend the weekend peer-reviewing your colleagues work,,grad,
+user,gr-o04,grad,,, 1 ,Babysit for your graduate advisors kids,,,
+user,gr-o05,grad,,, (3),Plagerize your labmate in order to get published,,,
+user,gr-o06,grad,," 1,000 ",,Win bar trivia with the faculty team,,,
+user,gr-o07,grad,," (2,000)",,Car transmission needs another repair,,,
+user,gr-o08,grad,," (4,000)",,Need new lab supplies,,,
+user,gr-o09,grad,," (3,000)",,Bought yourself a new outfit for your thesis defense,,,
+user,gr-o10,grad,,, 1 ,Youre the designated driver for the Dean and her friends,,,
+user,ct-o01,early_career,," 10,000 ", -   ,Side gig actually pays this month.,,,
+user,ct-o02,early_career,," (5,000)", -   ,Work trip you fronted. Reimbursement pending.,,,
+user,ct-o03,early_career,," 2,000 ", -   ,Credit-card points you actually redeem.,,,
+user,br-o01,brawn,," (2,000)", -   ,Physical therapy copay. You knew it was coming.,,health,
+user,br-o02,brawn,," 2,000 ", -   ,You sold the old bike for more than it was worth.,,,
+user,ob-o01,open_brawn,," (10,000)", -   ,HOA special assessment. Nobody is happy.,,,
+user,ob-o02,open_brawn,," 5,000 ", 3 ,A relative leaves you a little something.,,,
+user,ln-o01,lone,, -   , (5),You skip the thing. They notice.,,,
+user,ln-o02,lone,," 5,000 ", -   ,You didn't go out. The money is still there.,,,Cash for isolation
+user,ol-o01,open_lone,," (2,000)", (3),Impulse gadget. In a drawer by Friday.,,,
+user,ol-o02,open_lone,, -   , 5 ,You give a stranger a jump in the rain.,,,
+user,so-o01,social,," (5,000)", 5 ,You cover a friend's shortfall quietly.,,,Money for karma
+user,so-o02,social,," 2,000 ", 5 ,"The kid's lemonade stand, minus the sugar.",,parent,
+user,os-o01,open_social,," (10,000)", -   ,Dental work nobody budgeted for.,,health,
+user,os-o02,open_social,," 25,000 ", -   ,Bonus year. Don't get used to it.,,,
+user,sc-o01,scholar,, -   , 8 ,You write the recommendation that gets them the job.,,,
+user,sc-o02,scholar,," (2,000)", -   ,Another book. You already had two copies.,,,
+user,oh-o01,open_scholar,," (40,000)", -   ,Family emergency travel. Last-minute fares.,,,
+user,oh-o02,open_scholar,," 5,000 ", -   ,Insurance actually covers it. Shocking.,,,
+user,wi-o07,to_child2,," (2,000)", -   ,Field trip money. Again.,parent,,
+user,sp-o01,to_house4,," 10,000 ", -   ,A hobby turns into a little extra income.,,,
+user,sp-o02,to_house4,," (10,000)", -   ,You finally replace the thing you've been patching.,,,
+user,sp-o07,to_retire,," 25,000 ", -   ,Downsizing sale. The attic was a gold mine.,,,
+agent,br-o03,brawn,," (1,000)",,New running shoes. The old ones were a liability.,,,temp
+agent,br-o04,brawn,,, (2),You skip leg day. Again.,,,temp
+agent,br-o05,brawn,,, 3 ,You finish the hike you have been talking about for a year.,,,temp
+agent,br-o06,brawn,," (3,000)",,The gym charges you for the year you already forgot.,,,temp
+agent,br-o07,brawn,," 2,000 ",,Sold the old weights. Your floor is grateful.,,,temp
+agent,br-o08,brawn,,, (3),You tweaked something. You ice it and call it a day.,,health,temp
+agent,ct-o04,early_career,," 3,000 ",,The client actually paid on time. You take a screenshot.,,,temp
+agent,ln-o03,lone,,, (4),You leave the birthday on read. They notice.,,,temp
+agent,ln-o04,lone,," 3,000 ",,You did not go out. The money is still in the account.,,,temp
+agent,ln-o05,lone,,, (2),You eat over the sink and call it a night.,,,temp
+agent,ln-o06,lone,," (2,000)", (1),Impulse takeout for one. Twice.,,,temp
+agent,ln-o07,lone,,, 2 ,You send the one text you have owed for a month.,,,temp
+agent,ln-o08,lone,," 5,000 ",,Picked up a quiet night shift. Nobody talks. Perfect.,,,temp
+agent,ob-o03,open_brawn,," (2,000)",,The lawn guy quotes you. You pay it. You hate it.,,,temp
+agent,ob-o04,open_brawn,," 2,000 ",,Neighbor pays you back for the fence. Eventually.,,,temp
+agent,ob-o05,open_brawn,,, 3 ,You jump a stranger's car in the grocery lot.,,,temp
+agent,ob-o06,open_brawn,," (5,000)",,The dishwasher gives up. On a Sunday.,,,temp
+agent,ob-o07,open_brawn,,, (2),You skip the block party and watch from the window.,,,temp
+agent,ob-o08,open_brawn,," 10,000 ",,Side project actually invoices this month.,,,temp
+agent,ol-o03,open_lone,,, 4 ,You show up to the thing you RSVP'd. They are glad.,,,temp
+agent,ol-o04,open_lone,," (1,000)",,You bring a bottle. It is a nicer bottle than you meant.,,,temp
+agent,ol-o05,open_lone,," 2,000 ",,Friends split a vacation rental. You actually go.,,,temp
+agent,ol-o06,open_lone,,, (3),You bail an hour before. The group chat goes quiet.,,,temp
+agent,ol-o07,open_lone,," (3,000)",,Concert tickets. You lose one in the couch.,,,temp
+agent,ol-o08,open_lone,,, 2 ,You make the call instead of the calendar invite.,,,temp
+agent,oh-o03,open_scholar,," (5,000)",,Urgent care copay. It was just a cold. Expensive cold.,,health,temp
+agent,oh-o04,open_scholar,,, 3 ,You visit your parents. You stay for dinner.,,,temp
+agent,oh-o05,open_scholar,," 2,000 ",,You finally sell the treadmill. It was a coat rack.,,,temp
+agent,oh-o06,open_scholar,,, (2),You send a check instead of going. They know.,,,temp
+agent,oh-o07,open_scholar,," (2,000)",,Another gadget. In a drawer by Friday.,,,temp
+agent,oh-o08,open_scholar,," 5,000 ", 2 ,Old coworker repays a lunch you had written off.,,,temp
+agent,os-o03,open_social,," (3,000)",,The roof guys 'just need to look.' They do not just look.,,,temp
+agent,os-o04,open_social,," 10,000 ",,Bonus is real this year. You do not get used to it.,,,temp
+agent,os-o05,open_social,,, 4 ,You write the recommendation. They get the job.,,,temp
+agent,os-o06,open_social,," (2,000)",,Field trip money. You thought you were done.,,parent,temp
+agent,os-o07,open_social,,, (3),You take credit in the meeting. It was not yours.,,,temp
+agent,sc-o03,scholar,," (2,000)",,Night seminar. You already knew half of it. You stay.,,,temp
+agent,sc-o04,scholar,,, 5 ,You finish the draft you have been meaning to finish.,,,temp
+agent,sc-o05,scholar,,, (1),You buy another book. You already had two copies.,,,temp
+agent,sc-o06,scholar,," 3,000 ",,You got paid to guest-lecture. Once.,,,temp
+agent,sc-o07,scholar,,, 3 ,You mentor the kid who reminds you of you.,,,temp
+agent,sc-o08,scholar,," (1,000)",,Conference swag you did not need. You bought the tote.,,,temp
+agent,so-o03,social,," (1,500)",,You host anyway. The grocery bill notices.,,married,temp
+agent,so-o04,social,,, 4 ,You sit through the whole school play. Front row.,,parent,temp
+agent,so-o05,social,, (30),,Casserole for the neighbor. They bring the dish back full.,,,temp
+agent,so-o06,social,,, 3 ,You dance at the wedding. Your knees file a complaint.,,married,temp
+agent,so-o07,social,," (5,000)", 5 ,You cover a friend's shortfall and do not mention it.,,,temp
+agent,tb-o01,to_brawn,," (2,000)",,Paint samples. You buy all of them. You use two.,,,temp
+agent,tb-o02,to_brawn,,, 2 ,You help the new neighbors unload. They owe you pizza.,,,temp
+agent,tb-o03,to_brawn,," (4,000)",,The lawnmower dies the first Saturday you own a lawn.,,,temp
+agent,tb-o04,to_brawn,," 2,000 ",,Sold the old couch. It did not survive the move anyway.,,,temp
+agent,k1-o01,to_child1,," (2,000)",,Another wedding. Another envelope.,,,temp
+agent,k1-o02,to_child1,," 5,000 ",,Tax refund. You forgot you were owed this.,,,temp
+agent,k1-o03,to_child1,,, 3 ,You call your parents on a Sunday and actually talk.,,,temp
+agent,k1-o04,to_child1,," (10,000)",,The car needs work. The car always needs work.,,,temp
+agent,k1-o05,to_child1,," 2,000 ",,You actually redeem the credit-card points.,,,temp
+agent,k1-o06,to_child1,,, (2),You forget an anniversary-adjacent date. Flowers overnight.,,married,temp
+agent,k1-o07,to_child1,," (3,000)",,Weekend trip you did not budget. You go anyway.,,,temp
+agent,k1-o08,to_child1,,, 4 ,You show up for a friend in the hospital waiting room.,,,temp
+agent,k1-o09,to_child1,," 10,000 ",,Small raise. It disappears into the budget immediately.,,,temp
+agent,k1-o10,to_child1,," (5,000)",,The vet bill. The dog is fine. Your account is not.,,,temp
+agent,k1-o11,to_child1,,, (3),You skip the baby shower. They notice the empty chair.,,,temp
+agent,k1-o12,to_child1,," 3,000 ",,Sold the extra tickets. You were never going.,,,temp
+agent,k1-o13,to_child1,," (1,000)",,Parking tickets you ignored caught up. Again.,,,temp
+agent,k1-o14,to_child1,,, 2 ,You return a cart that was not yours in the rain.,,,temp
+agent,wi-o01,to_child2,," (2,000)",,School pictures. The package is bigger than you meant.,,parent,temp
+agent,wi-o02,to_child2,," 5,000 ",,Grandparents send a check 'for the kids.' You deposit it.,,parent,temp
+agent,wi-o03,to_child2,,, 3 ,You make it to bedtime without yelling. Mostly.,,parent,temp
+agent,wi-o04,to_child2,," (5,000)",,Urgent dental. Nobody budgeted for a molar.,,health,temp
+agent,wi-o05,to_child2,,, (2),You hide in the car for ten extra minutes. You earned it.,,parent,temp
+agent,wi-o06,to_child2,," 2,000 ",,The lemonade stand. Minus the sugar. Minus your cash.,,parent,temp
+agent,k3-o01,to_child3,," (10,000)",,Another round of sports fees. The uniforms shrink overnight.,,parent,temp
+agent,k3-o02,to_child3,,, 5 ,You sit through the recital. You clap at the right time.,,parent,temp
+agent,k3-o03,to_child3,," (3,000)",,Teen car insurance. You feel it in your soul.,,parent,temp
+agent,k3-o04,to_child3,," 5,000 ",,They got a summer job. They still eat like they live here.,,parent,temp
+agent,k3-o05,to_child3,,, (3),You miss the game. The recap is a shrug.,,parent,temp
+agent,k3-o06,to_child3,," (2,000)",,Prom. The dress. The limo. The photos. The photos.,,parent,temp
+agent,k3-o07,to_child3,,, 4 ,They tell you about their day without being asked.,,parent,temp
+agent,k3-o08,to_child3,," 10,000 ",,529 contribution you actually made this year.,,parent,temp
+agent,k3-o09,to_child3,," (5,000)",,College visits. Hotels. You 'just look.' You look a lot.,,parent,temp
+agent,k3-o10,to_child3,,, 3 ,You show up. That is the whole tile.,,parent,temp
+agent,k3-o11,to_child3,," (1,000)",,They borrowed the car. The car came back different.,,parent,temp
+agent,k3-o12,to_child3,,, (2),You send a text instead of going downstairs.,,parent,temp
+agent,h1-o01,to_house1,," (2,000)",,Application fees. You did not get the place.,,,temp
+agent,h1-o02,to_house1,," 5,000 ",,You found a cheaper apartment. The walls are thin. Fine.,,,temp
+agent,h1-o03,to_house1,," (10,000)",,First furniture that is not from a hallway.,,,temp
+agent,h1-o04,to_house1,,, 2 ,You help a friend move. They owe you pizza forever.,,,temp
+agent,h1-o05,to_house1,," (3,000)",,The landlord 'updates' the rent. Surprise.,,,temp
+agent,h1-o06,to_house1,," 2,000 ",,Security deposit actually comes back. Shocking.,,,temp
+agent,h1-o07,to_house1,,, (3),You ghost the building group chat. The package room notices.,,,temp
+agent,h1-o08,to_house1,," (5,000)",,You tour places you cannot afford. The Uber home is quiet.,,,temp
+agent,h1-o09,to_house1,," 3,000 ",,Sold the extra dresser online. They carried it down.,,,temp
+agent,h1-o10,to_house1,,, 4 ,You bring cookies to the new people on the floor.,,,temp
+agent,h1-o11,to_house1,," (1,000)",,Parking in the city. You knew. You parked anyway.,,,temp
+agent,h1-o12,to_house1,," 10,000 ",,You actually saved the down-payment chunk this month.,,,temp
+agent,h2-o01,to_house2,," (10,000)",,The roof. It is always the roof.,,,temp
+agent,h2-o02,to_house2,," 5,000 ",,You refinance and the payment actually drops.,,,temp
+agent,h2-o03,to_house2,," (2,000)",,HOA letter. You are in trouble for a trash can.,,,temp
+agent,h2-o04,to_house2,,, 3 ,You lend the neighbor your ladder. You get it back.,,,temp
+agent,h2-o05,to_house2,," (5,000)",,Guest room furniture. Nobody has visited. Yet.,,,temp
+agent,h2-o06,to_house2,," 2,000 ",,Energy bill credit. You did not do anything different.,,,temp
+agent,h3-o01,to_house3,," (10,000)",,The inspector finds 'character.' Character is expensive.,,,temp
+agent,h3-o02,to_house3,,, (2),You skip the open house and regret it later.,,,temp
+agent,h3-o03,to_house3,," 5,000 ",,A relative leaves you a little something toward closing.,,,temp
+agent,h3-o04,to_house3,," (3,000)",,Moving quotes. You consider living in the boxes.,,,temp
+agent,h3-o05,to_house3,,, 3 ,You thank the old neighbors. You mean it.,,,temp
+agent,sp-o03,to_house4,," 10,000 ",,A hobby turns into a little extra income.,,,temp
+agent,sp-o04,to_house4,," (10,000)",,You finally replace the thing you have been patching.,,,temp
+agent,sp-o05,to_house4,,, 5 ,You write the recommendation that gets them the job.,,,temp
+agent,sp-o06,to_house4,," (5,000)",,Reunion you said you would skip. You do not skip it.,,,temp
+agent,sp-o08,to_house4,," 5,000 ", 3 ,An old friend repays a loan you had written off.,,,temp
+agent,sp-o09,to_house4,," (25,000)", 5 ,You fund something that will outlast you.,,,temp
+agent,sp-o10,to_house4,,, 4 ,You make the trip. Next spring would have been too late.,,,temp
+agent,tm-o01,to_marriage,," (2,000)",,Another friend's wedding. Another envelope.,,,temp
+agent,tm-o02,to_marriage,," 5,000 ",,You pick up a weekend gig. Your Saturdays notice.,,,temp
+agent,tm-o03,to_marriage,,, 3 ,You meet their parents. It goes fine. You sweat anyway.,,,temp
+agent,tm-o04,to_marriage,," (5,000)",,Nice dinner you cannot really explain. You go anyway.,,,temp
+agent,tm-o05,to_marriage,," 2,000 ",,Joint tax thing actually works in your favor.,,,temp
+agent,tm-o06,to_marriage,,, (2),You forget the reservation. You eat in the car.,,,temp
+agent,tm-o07,to_marriage,," (3,000)",,You fly for someone else's wedding. Middle seat.,,,temp
+agent,tm-o08,to_marriage,,, 4 ,You show up when they had a bad week. That is the date.,,,temp
+agent,tm-o09,to_marriage,," 10,000 ",,Bonus. You start a 'maybe someday' savings pile.,,,temp
+agent,tm-o10,to_marriage,," (1,000)",,You split an appetizer. Then another. Then the check.,,,temp
+agent,tm-o11,to_marriage,,, (3),You cancel last minute. They already left the house.,,,temp
+agent,tm-o12,to_marriage,," 3,000 ",,Sold the extra concert ticket. You were never using it.,,,temp
+agent,tm-o13,to_marriage,," (10,000)",,You look at rings 'just to look.' You looked too long.,,,temp
+agent,tm-o14,to_marriage,,, 2 ,You introduce them to the group. The group behaves. Miracle.,,,temp
+agent,tm-o15,to_marriage,," (2,000)",,Plus-one outfit. You already had clothes. Apparently not.,,,temp
+agent,tm-o16,to_marriage,," 2,000 ",,Their family slips you a card. You do not expect it.,,,temp
+agent,tm-o17,to_marriage,,, 5 ,You say the thing out loud. They say it back.,,,temp
+agent,ml-o01,to_midlife,," (5,000)",,You buy the thing you said you would buy 'when you made it.',,,temp
+agent,ml-o02,to_midlife,,, (3),High school reunion. You leave early and sit in the car.,,,temp
+agent,ml-o03,to_midlife,," 10,000 ",,A project you hated ships. The bonus lands.,,,temp
+agent,ml-o04,to_midlife,," (2,000)",,New glasses. You could read the menu. You could not before.,,health,temp
+agent,ml-o05,to_midlife,,, 4 ,You call the friend you drifted from. They pick up.,,,temp
+agent,sp-o11,to_retire,," 10,000 ",,A hobby turns into a little extra income. Still.,,,temp
+agent,sp-o12,to_retire,," (10,000)",,You replace the thing you have been patching for a decade.,,,temp
+agent,sp-o13,to_retire,,, 8 ,You write the letter that gets someone the job.,,,temp
+agent,sp-o14,to_retire,," 25,000 ",,Downsizing sale. The attic was a gold mine.,,,temp
+agent,sp-o15,to_retire,," (25,000)",,You help with a wedding you are not in. Gladly. Expensive gladly.,,,temp
+agent,sp-o16,to_retire,,, 5 ,You take the grandkids for the weekend. You nap after.,,parent,temp
+agent,sp-o17,to_retire,," (5,000)",,Reunion flights. You said you would skip. You do not.,,,temp
+agent,sp-o18,to_retire,," 5,000 ", 3 ,An old friend repays a loan you had written off.,,,temp
+agent,sp-o19,to_retire,,, (2),You draft the letter you will not send. You delete it.,,,temp
+agent,sp-o20,to_retire,," (2,000)",,You finally do the estate paperwork. The notary is cheerful.,,,temp
+agent,sp-o21,to_retire,," 10,000 ",,Part-time consulting. They still want your brain. Weird.,,,temp
+agent,sp-o22,to_retire,,, 4 ,You tell them you are proud. They already knew. Say it anyway.,,parent,temp
+agent,sp-o23,to_retire,," (40,000)",,Family emergency travel. Last-minute fares. Again.,,,temp
+agent,sp-o24,to_retire,,, 5 ,You show up. That is the whole tile.,,,temp
+agent,sp-o25,to_retire,," 5,000 ",,Insurance actually covers it. You reread the letter.,,health,temp
+agent,sp-o26,to_retire,," (5,000)",,You buy the trip. Next spring would have been a lie.,,no_children,temp
+agent,sp-o27,to_retire,,, 3 ,You forgive the old grudge. You do not send the draft.,,,temp
+agent,ts-o01,to_social,," (2,000)",,You bring wine to the thing. You bring too much wine.,,,temp
+agent,ts-o02,to_social,,, 3 ,You remember someone's kid's name. They light up.,,,temp
+agent,ts-o03,to_social,," (5,000)",,You host. The house survives. The budget does not.,,,temp
+agent,ts-o04,to_social,," 2,000 ",,Potluck leftover economy. You eat well for three days.,,,temp
