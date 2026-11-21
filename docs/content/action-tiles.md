@@ -9,8 +9,11 @@ and `±X`. Money applies immediately if present.
 
 | Column | Meaning |
 | --- | --- |
+| at | First board square of this stretch (1 = Start). Sort by this. |
+| thru | Last board square of this stretch |
+| stretch | Readable name (`Youth`, `Spine to House I`, …) |
 | id | Stable handle, never reuse |
-| region | `region_id` from [board.md](tiles/board.md) |
+| region | `region_id` from [board.md](tiles/board.md) — engine key |
 | slot_id | blank (shuffle in region) or a pinned square |
 | pair | `same` (both options hit one stat) or `split` (good hits A, bad hits B) |
 | good_stat | Stat the good option raises |
@@ -26,9 +29,10 @@ and `±X`. Money applies immediately if present.
 Hidden from the player until after the choice: both stats, both signs, both
 amounts. They can infer from flavor over time. Do not invert good/bad.
 
-Write the card for the life stage of its `region`. Youth sounds like first
-jobs and roommates; `to_retire` sounds like letting go. Seasons are scenery
-on the board, not a deck you author against.
+Write the card for the life stage of its `at`–`thru` stretch. Youth sounds
+like first jobs and roommates; `to_retire` (late 300s) sounds like letting
+go. `at` / `thru` / `stretch` are generated — sort by `at` when writing.
+Seasons are scenery on the board, not a deck you author against.
 
 Target: at least as many action cards as action slots in that region; 2×
 so games don't repeat. Spine strips (`to_marriage`, `to_house1`, …) are

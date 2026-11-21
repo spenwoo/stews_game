@@ -298,35 +298,85 @@ No-school players never see `fork_grad` or the Career stop. They join `early_car
 
 Scripts: [doc 04](../../04-life-events.md).
 
+## How far
+
+`at` / `thru` are the first and last squares of that stretch on the path that walks it. Shared stretches use the typical (no-school) path. College and no-school both start at the same square (right after University). Cards shuffle inside the stretch unless `slot_id` pins one square. Sort `outcomes.csv` by `at` when writing.
+
+| at | thru | region | stretch |
+| --- | --- | --- | --- |
+| 1 | 1 | `start` | Start |
+| 2 | 20 | `youth` | Youth |
+| 21 | 21 | `uni` | University |
+| 22 | 33 | `work` | No-school |
+| 22 | 39 | `college` | College |
+| 34 | 42 | `early_career` | Early career |
+| 40 | 40 | `fork_grad` | Grad school |
+| 41 | 41 | `career` | Career |
+| 41 | 49 | `grad` | Grad |
+| 43 | 78 | `to_marriage` | Spine to marriage |
+| 79 | 79 | `marriage` | Marriage |
+| 80 | 80 | `fork_lone` | Buds -25 |
+| 81 | 96 | `lone` | Lone |
+| 81 | 96 | `open_lone` | Open lone |
+| 97 | 121 | `to_house1` | Spine to House I |
+| 122 | 122 | `house1` | House I |
+| 123 | 130 | `to_brawn` | Spine to Brawn |
+| 131 | 131 | `fork_brawn` | Brawn +25 |
+| 132 | 147 | `brawn` | Brawn |
+| 132 | 147 | `open_brawn` | Open brawn |
+| 148 | 178 | `to_child1` | Spine to Children I |
+| 179 | 179 | `child1` | Children I |
+| 180 | 180 | `fork_scholar` | Brains +75 |
+| 181 | 196 | `open_scholar` | Open scholar |
+| 181 | 196 | `scholar` | Scholar |
+| 197 | 209 | `to_house2` | Spine to House II |
+| 210 | 210 | `house2` | House II |
+| 211 | 225 | `to_child2` | Spine to Children II |
+| 226 | 226 | `child2` | Children II |
+| 227 | 237 | `to_house3` | Spine to House III |
+| 238 | 238 | `house3` | House III |
+| 239 | 247 | `to_social` | Spine to social |
+| 248 | 248 | `fork_social` | Buds +50 |
+| 249 | 262 | `open_social` | Open social |
+| 249 | 262 | `social` | Social |
+| 263 | 288 | `to_child3` | Spine to Children III |
+| 289 | 289 | `child3` | Children III |
+| 290 | 301 | `to_midlife` | Spine to mid-life |
+| 302 | 302 | `midlife` | Mid-life |
+| 303 | 322 | `to_house4` | Spine to House IV |
+| 323 | 323 | `house4` | House IV |
+| 324 | 361 | `to_retire` | Spine to retirement |
+| 362 | 362 | `retire` | Retirement |
+
 ## Region fill order
 
-Each strip wants at least as many action/outcome cards as slots of that type. 2× is better so games don't repeat. Pin a card with `slot_id` if that square should always say the same thing. `py tools/gen_board_slots.py` pads `outcomes.csv` with blank rows up to the outcome-slot count.
+Each strip wants at least as many action/outcome cards as slots of that type. 2× is better so games don't repeat. Pin a card with `slot_id` if that square should always say the same thing. `py tools/gen_board_slots.py` pads `outcomes.csv` with blank rows up to the outcome-slot count, and stamps `at` / `thru` / `stretch` on both `outcomes.csv` and `actions.csv`.
 
-1. Write cards against a `region_id` from the layout table.
-2. `youth` — 19 tiles, **0P** (Youth)
-3. `college` — 18 tiles, **0P** (College)
-4. `work` — 12 tiles, **2P** (No-school)
-5. `grad` — 9 tiles, **0P** (Grad)
-6. `early_career` — 9 tiles, **0P** (Early career)
-7. `to_marriage` — 36 tiles, **2P** (Spine to marriage)
-8. `lone` — 16 tiles, **0P** (Lone)
-9. `open_lone` — 16 tiles, **0P** (Open lone)
-10. `to_house1` — 25 tiles, **1P** (Spine to House I)
-11. `to_brawn` — 8 tiles, **0P** (Spine to Brawn)
-12. `brawn` — 16 tiles, **0P** (Brawn)
-13. `open_brawn` — 16 tiles, **0P** (Open brawn)
-14. `to_child1` — 31 tiles, **2P** (Spine to Children I)
-15. `scholar` — 16 tiles, **0P** (Scholar)
-16. `open_scholar` — 16 tiles, **0P** (Open scholar)
-17. `to_house2` — 13 tiles, **1P** (Spine to House II)
-18. `to_child2` — 15 tiles, **1P** (Spine to Children II)
-19. `to_house3` — 11 tiles, **0P** (Spine to House III)
-20. `to_social` — 9 tiles, **0P** (Spine to social)
-21. `social` — 14 tiles, **0P** (Social)
-22. `open_social` — 14 tiles, **0P** (Open social)
-23. `to_child3` — 26 tiles, **1P** (Spine to Children III)
-24. `to_midlife` — 12 tiles, **1P** (Spine to mid-life)
-25. `to_house4` — 20 tiles, **1P** (Spine to House IV)
-26. `to_retire` — 38 tiles, **2P** (Spine to retirement)
+1. Write cards against a `region_id` from the layout table. Sort `outcomes.csv` by `at` — that is how far along the board the stretch sits.
+2. `youth` — squares **2–20**, 19 tiles, **0P** (Youth)
+3. `college` — squares **22–39**, 18 tiles, **0P** (College)
+4. `work` — squares **22–33**, 12 tiles, **2P** (No-school)
+5. `grad` — squares **41–49**, 9 tiles, **0P** (Grad)
+6. `early_career` — squares **34–42**, 9 tiles, **0P** (Early career)
+7. `to_marriage` — squares **43–78**, 36 tiles, **2P** (Spine to marriage)
+8. `lone` — squares **81–96**, 16 tiles, **0P** (Lone)
+9. `open_lone` — squares **81–96**, 16 tiles, **0P** (Open lone)
+10. `to_house1` — squares **97–121**, 25 tiles, **1P** (Spine to House I)
+11. `to_brawn` — squares **123–130**, 8 tiles, **0P** (Spine to Brawn)
+12. `brawn` — squares **132–147**, 16 tiles, **0P** (Brawn)
+13. `open_brawn` — squares **132–147**, 16 tiles, **0P** (Open brawn)
+14. `to_child1` — squares **148–178**, 31 tiles, **2P** (Spine to Children I)
+15. `scholar` — squares **181–196**, 16 tiles, **0P** (Scholar)
+16. `open_scholar` — squares **181–196**, 16 tiles, **0P** (Open scholar)
+17. `to_house2` — squares **197–209**, 13 tiles, **1P** (Spine to House II)
+18. `to_child2` — squares **211–225**, 15 tiles, **1P** (Spine to Children II)
+19. `to_house3` — squares **227–237**, 11 tiles, **0P** (Spine to House III)
+20. `to_social` — squares **239–247**, 9 tiles, **0P** (Spine to social)
+21. `social` — squares **249–262**, 14 tiles, **0P** (Social)
+22. `open_social` — squares **249–262**, 14 tiles, **0P** (Open social)
+23. `to_child3` — squares **263–288**, 26 tiles, **1P** (Spine to Children III)
+24. `to_midlife` — squares **290–301**, 12 tiles, **1P** (Spine to mid-life)
+25. `to_house4` — squares **303–322**, 20 tiles, **1P** (Spine to House IV)
+26. `to_retire` — squares **324–361**, 38 tiles, **2P** (Spine to retirement)
 
 <!-- END DERIVED -->

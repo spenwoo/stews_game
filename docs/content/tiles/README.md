@@ -24,6 +24,8 @@ They already live in this repo. Edit them in place:
    Google Sheets).
 2. Add a row. Set `region` to a `region_id` from the layout table in
    [board.md](board.md) (`youth`, `college`, `to_marriage`, `lone`, …).
+   In both CSVs, sort by `at` to see how far along the board that stretch
+   sits — `to_child1` is a number, not a name you have to remember.
 3. Leave `slot_id` blank unless this card must always sit on one square
    (`youth-04`). Blank = shuffled inside that region only.
 4. Save the file back over the same path. Excel: **CSV UTF-8**. Keep the
@@ -73,8 +75,11 @@ Two games on the same map can shuffle differently inside a region. The
 
 | column | meaning |
 | --- | --- |
+| at | First board square of this stretch (1 = Start). Sort by this. |
+| thru | Last board square of this stretch |
+| stretch | Readable name (`Youth`, `Spine to House I`, …) |
 | id | Stable handle. Never reuse. |
-| region | `region_id` from [board.md](board.md). Required. |
+| region | `region_id` from [board.md](board.md). Required. The engine key. |
 | slot_id | Blank = shuffle in the region. Or pin to one square (`youth-04`). |
 | pair | `same` or `split` |
 | good_stat / bad_stat | brains / brawn / buds |
@@ -92,8 +97,11 @@ bad always lowers. See [action-tiles.md](../action-tiles.md).
 | column | meaning |
 | --- | --- |
 | author | `user` (yours) or `agent` (temporary fill) |
+| at | First board square of this stretch (1 = Start). Sort by this. |
+| thru | Last board square of this stretch |
+| stretch | Readable name (`Youth`, `Spine to House I`, …) |
 | id | Stable handle |
-| region | `region_id` from [board.md](board.md). Required. |
+| region | `region_id` from [board.md](board.md). Required. The engine key. |
 | slot_id | Blank = shuffle in the region. Or pin to one square. |
 | money | Cash delta |
 | karma | Karma delta |
@@ -101,6 +109,13 @@ bad always lowers. See [action-tiles.md](../action-tiles.md).
 | gates | blank or `married` / `parent` / `no_children` / `grad` |
 | tags | optional `health` |
 | notes | Design intent |
+
+`at` / `thru` / `stretch` on both CSVs are stamped by
+`py tools/gen_board_slots.py` from the layout. Do not hand-edit them —
+change the layout table instead. Shared stretches use the typical
+(no-school) path. College and no-school both start at the same square
+(right after University). Cards shuffle anywhere inside `at`–`thru`
+unless `slot_id` pins one square.
 
 Money ladder: $0 / ±$2k / ±$5k / ±$10k / ±$25k / ±$40k.
 

@@ -10,8 +10,11 @@ relief between decisions.
 | Column | Meaning |
 | --- | --- |
 | author | `user` = you wrote it. `agent` = temporary stand-in to replace |
+| at | First board square of this stretch (1 = Start). Sort by this. |
+| thru | Last board square of this stretch |
+| stretch | Readable name (`Youth`, `Spine to House I`, …) |
 | id | Stable handle |
-| region | `region_id` from [board.md](tiles/board.md) |
+| region | `region_id` from [board.md](tiles/board.md) — engine key |
 | slot_id | blank (shuffle in region) or a pinned square |
 | money | Cash change |
 | karma | Karma change |
@@ -20,10 +23,14 @@ relief between decisions.
 | tags | optional: `health` (ignored while **Roid Rage** is active) |
 | notes | Design intent |
 
+`at` / `thru` / `stretch` are generated. Sort by `at` when writing: a card
+at 148–178 is mid-game (kids / House I neighborhood), not youth. The
+card still shuffles anywhere in that stretch unless you pin `slot_id`.
+
 Use the money ladder: $0 / ±$2k / ±$5k / ±$10k / ±$25k / ±$40k. Karma in
 small integers until Q1 locks a range — examples use ±3 to ±8.
 
-Write the card for the life stage of its `region`. Mix roughly half
+Write the card for the life stage of its `at`–`thru` stretch. Mix roughly half
 money-up, half money-down, with karma riding on about a third of them.
 Target: at least as many outcome cards as outcome slots in that region;
 2× so games don't repeat.

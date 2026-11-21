@@ -5,7 +5,8 @@ Edit the Layout source table in docs/content/tiles/board.md, then:
     py tools/gen_board_slots.py
 
 Also pads outcomes.csv with blank rows so each region has at least as many
-outcome cards as outcome slots.
+outcome cards as outcome slots, and stamps at/thru/stretch on both
+outcomes.csv and actions.csv.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BOARD_MD = ROOT / "docs" / "content" / "tiles" / "board.md"
 OUT = ROOT / "docs" / "content" / "tiles" / "board-slots.csv"
 OUTCOMES = ROOT / "docs" / "content" / "tiles" / "outcomes.csv"
+ACTIONS = ROOT / "docs" / "content" / "tiles" / "actions.csv"
 
 TYPE = {"A": "action", "O": "outcome", "P": "payday"}
 BEGIN = "<!-- BEGIN DERIVED -->"
@@ -232,7 +234,9 @@ def outgoing(layout: list[dict], r: dict, i: int) -> list[tuple[str, str]]:
     return [(resolve(layout, dest), "")] if dest else []
 
 
-def typical_path(layout: list[dict]) -> list[dict]:
+def walk_path(layout: list[dict], picks: dict[str, str] | None = None) -> list[dict]:
+    """Walk one route. picks maps fork group -> 'typical' or 'gated'."""
+    picks = picks or {}
     lookup = by_id(layout)
     path = []
     current = lookup.get("start")
@@ -245,7 +249,11 @@ def typical_path(layout: list[dict]) -> list[dict]:
         i = idx[current["region_id"]]
         if current["kind"] == "fork":
             pair = groups(layout)[current["group"]]
-            side = next((s for s in pair if s["typical"]), pair[-1])
+            want = picks.get(current["group"], "typical")
+            if want == "gated":
+                side = next((s for s in pair if not s["typical"]), pair[0])
+            else:
+                side = next((s for s in pair if s["typical"]), pair[-1])
             if side["tiles"] == 0:
                 rid = resolve(layout, side.get("join") or sequential_next(layout, i))
             else:
@@ -256,6 +264,50 @@ def typical_path(layout: list[dict]) -> list[dict]:
         rid = dests[0][0] if dests else ""
         current = lookup.get(rid)
     return path
+
+
+def typical_path(layout: list[dict]) -> list[dict]:
+    return walk_path(layout)
+
+
+def region_spans(layout: list[dict]) -> dict[str, dict]:
+    """First/last board square for each region. Shared stretches use the typical path."""
+    spans: dict[str, dict] = {}
+
+    def record(path: list[dict]) -> None:
+        pos = 1
+        for r in path:
+            n = r["tiles"] if r["kind"] == "strip" else 1
+            if n <= 0:
+                continue
+            rid = r["region_id"]
+            if rid not in spans:
+                spans[rid] = {
+                    "at": pos,
+                    "thru": pos + n - 1,
+                    "stretch": r.get("label") or rid,
+                }
+            pos += n
+
+    record(walk_path(layout))
+    record(walk_path(layout, {"edu": "gated"}))
+    record(walk_path(layout, {"edu": "gated", "grad_fork": "gated"}))
+    for r in layout:
+        if r["kind"] != "strip" or r["tiles"] <= 0:
+            continue
+        g = r.get("group") or ""
+        if not g:
+            continue
+        pair = groups(layout)[g]
+        other = next((s for s in pair if s["region_id"] != r["region_id"]), None)
+        if other and other["region_id"] in spans and r["region_id"] not in spans:
+            at = spans[other["region_id"]]["at"]
+            spans[r["region_id"]] = {
+                "at": at,
+                "thru": at + r["tiles"] - 1,
+                "stretch": r.get("label") or r["region_id"],
+            }
+    return spans
 
 
 def ptag(r: dict) -> str:
@@ -397,12 +449,31 @@ def derived_markdown(layout: list[dict], slots: list[dict]) -> str:
                 f"| `{r['region_id']}` | {r.get('label') or r['region_id']} | {who} |"
             )
 
-    fill = ["1. Write cards against a `region_id` from the layout table."]
+    spans = region_spans(layout)
+    progress = [
+        "| at | thru | region | stretch |",
+        "| --- | --- | --- | --- |",
+    ]
+    for rid, sp in sorted(
+        spans.items(), key=lambda kv: (kv[1]["at"], kv[1]["thru"], kv[0])
+    ):
+        progress.append(
+            f"| {sp['at']} | {sp['thru']} | `{rid}` | {sp['stretch']} |"
+        )
+
+    fill = ["1. Write cards against a `region_id` from the layout table. "
+            "Sort `outcomes.csv` by `at` — that is how far along the board "
+            "the stretch sits."]
     n = 2
     for r in layout:
         if r["kind"] == "strip" and r["tiles"] > 0:
+            sp = spans.get(r["region_id"], {})
+            rng = (
+                f"squares **{sp['at']}–{sp['thru']}**, "
+                if sp else ""
+            )
             fill.append(
-                f"{n}. `{r['region_id']}` — {r['tiles']} tiles, "
+                f"{n}. `{r['region_id']}` — {rng}{r['tiles']} tiles, "
                 f"**{r['paydays']}P** ({r.get('label') or ''})"
             )
             n += 1
@@ -500,12 +571,24 @@ def derived_markdown(layout: list[dict], slots: list[dict]) -> str:
         "",
         "Scripts: [doc 04](../../04-life-events.md).",
         "",
+        "## How far",
+        "",
+        "`at` / `thru` are the first and last squares of that stretch on the "
+        "path that walks it. Shared stretches use the typical (no-school) path. "
+        "College and no-school both start at the same square (right after "
+        "University). Cards shuffle inside the stretch unless `slot_id` pins "
+        "one square. Sort `outcomes.csv` by `at` when writing.",
+        "",
+        *progress,
+        "",
         "## Region fill order",
         "",
         "Each strip wants at least as many action/outcome cards as slots of that "
         "type. 2× is better so games don't repeat. Pin a card with `slot_id` if "
         "that square should always say the same thing. `py tools/gen_board_slots.py` "
-        "pads `outcomes.csv` with blank rows up to the outcome-slot count.",
+        "pads `outcomes.csv` with blank rows up to the outcome-slot count, and "
+        "stamps `at` / `thru` / `stretch` on both `outcomes.csv` and "
+        "`actions.csv`.",
         "",
         *fill,
     ]
@@ -553,14 +636,19 @@ def prefix_for(region: str, existing_ids: list[str]) -> str:
     return f"{slug}-o"
 
 
-def pad_outcomes(slots: list[dict]) -> None:
-    needed: dict[str, int] = {}
-    for s in slots:
-        if s["type"] == "outcome":
-            needed[s["region"]] = needed.get(s["region"], 0) + 1
-    if not OUTCOMES.exists():
-        return
-    raw = OUTCOMES.read_bytes()
+OUTCOME_FIELDS = [
+    "author", "at", "thru", "stretch", "id", "region", "slot_id",
+    "money", "karma", "text", "gates", "tags", "notes",
+]
+ACTION_FIELDS = [
+    "at", "thru", "stretch", "id", "region", "slot_id",
+    "pair", "good_stat", "bad_stat", "X", "good", "bad",
+    "good_money", "bad_money", "gates", "notes",
+]
+
+
+def read_tile_csv(path: Path) -> list[dict]:
+    raw = path.read_bytes()
     text = None
     for enc in ("utf-8-sig", "utf-8", "cp1252"):
         try:
@@ -569,21 +657,70 @@ def pad_outcomes(slots: list[dict]) -> None:
         except UnicodeDecodeError:
             continue
     if text is None:
-        raise SystemExit(f"could not decode {OUTCOMES}")
-    reader = csv.DictReader(io.StringIO(text))
-    fields = list(reader.fieldnames or [])
+        raise SystemExit(f"could not decode {path}")
     rows = []
-    for row in reader:
+    for row in csv.DictReader(io.StringIO(text)):
         if not (row.get("id") or "").strip() and not (row.get("region") or "").strip():
             continue
         region = (row.get("region") or "").strip()
         row["region"] = REGION_RENAME.get(region, region)
         rows.append(row)
-    if "id" not in fields:
-        fields = [
-            "id", "region", "slot_id", "money", "karma",
-            "text", "gates", "tags", "notes",
-        ]
+    return rows
+
+
+def stamp_progress(row: dict, spans: dict[str, dict]) -> dict:
+    region = row.get("region") or ""
+    sp = spans.get(region, {})
+    row["at"] = sp.get("at", "")
+    row["thru"] = sp.get("thru", "")
+    row["stretch"] = sp.get("stretch", "")
+    if "author" in row:
+        row["author"] = (row.get("author") or "").strip()
+    return row
+
+
+def sort_by_progress(rows: list[dict]) -> None:
+    def as_int(v) -> int:
+        return int(v) if str(v or "").isdigit() else 0
+
+    rows.sort(key=lambda r: (
+        as_int(r.get("at")),
+        as_int(r.get("thru")),
+        r.get("region") or "",
+        r.get("id") or "",
+    ))
+
+
+def write_tile_csv(path: Path, fields: list[str], rows: list[dict]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def stamp_actions(layout: list[dict]) -> None:
+    if not ACTIONS.exists():
+        return
+    spans = region_spans(layout)
+    rows = read_tile_csv(ACTIONS)
+    for row in rows:
+        stamp_progress(row, spans)
+    sort_by_progress(rows)
+    write_tile_csv(ACTIONS, ACTION_FIELDS, rows)
+    print(f"actions.csv {len(rows)} rows; stamped at/thru/stretch")
+
+
+def pad_outcomes(slots: list[dict], layout: list[dict]) -> None:
+    needed: dict[str, int] = {}
+    for s in slots:
+        if s["type"] == "outcome":
+            needed[s["region"]] = needed.get(s["region"], 0) + 1
+    if not OUTCOMES.exists():
+        return
+    spans = region_spans(layout)
+    rows = read_tile_csv(OUTCOMES)
+    for row in rows:
+        stamp_progress(row, spans)
     by_region: dict[str, list[dict]] = {}
     used_ids: set[str] = set()
     for row in rows:
@@ -600,15 +737,14 @@ def pad_outcomes(slots: list[dict]) -> None:
         for _ in range(missing):
             oid = next_id(prefix, used_ids)
             used_ids.add(oid)
-            blank = {k: "" for k in fields}
+            blank = {k: "" for k in OUTCOME_FIELDS}
             blank["id"] = oid
             blank["region"] = region
+            stamp_progress(blank, spans)
             rows.append(blank)
             added.append(oid)
-    with OUTCOMES.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(rows)
+    sort_by_progress(rows)
+    write_tile_csv(OUTCOMES, OUTCOME_FIELDS, rows)
     print(f"outcomes.csv {len(rows)} rows; added {len(added)} blanks")
 
 
@@ -617,7 +753,8 @@ def main() -> None:
     layout = parse_layout(md)
     slots = build_slots(layout)
     write_slots(slots)
-    pad_outcomes(slots)
+    pad_outcomes(slots, layout)
+    stamp_actions(layout)
     body = derived_markdown(layout, slots)
     BOARD_MD.write_text(replace_derived(md, body), encoding="utf-8")
 
