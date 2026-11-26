@@ -1,246 +1,288 @@
 author,at,thru,stretch,id,region,slot_id,money,karma,text,gates,tags,notes
-user,2,20,Youth,su-o01,youth,," 2,000 ", -   ,Birthday present from the grandparents,,,
-user,2,20,Youth,su-o02,youth,," (2,000)", -   ,Scratched your parents car,,,
-user,2,20,Youth,su-o03,youth,," 5,000 ", -   ,Got a part time job at the movie theater,,,
-user,2,20,Youth,su-o04,youth,, -   , 5 ,Returned a lost wallet,,,Pure karma
-user,2,20,Youth,su-o05,youth,," (5,000)", -   ,Crashed your parents car. At least you wore a seatbelt!,,,
-user,2,20,Youth,su-o06,youth,," 2,000 ", 3 ,Parents bought you dinner for good grades,,,
-user,2,20,Youth,su-o07,youth,," (2,000)", (3),You forget to split the bill evenly.,,,
-user,2,20,Youth,su-o08,youth,, -   , (5),Flaked on your school's group project,,,
-user,2,20,Youth,su-o09,youth,,, 4 ,Volunteered at a food drive,,,
-user,2,20,Youth,su-o10,youth,," 1,000 ", (3),Sold weed to a group of middle schoolers,,,
-user,2,20,Youth,su-o11,youth,,, 1 ,Scored beers for your friends party,,,
-user,2,20,Youth,su-o12,youth,,, (1),Skipped school to go to the beach,,,
-user,2,20,Youth,su-o13,youth,,, (3),TP'ed your classmates house,,,
-user,2,20,Youth,su-o14,youth,," 1,000 ", 4 ,Tutored math over the weekend,,,
-user,2,20,Youth,su-o15,youth,,, 2 ,Asked your crush to prom,,,
+user,2,20,Youth,su-o01,youth,,"2,000", -   ,Birthday present from the grandparents,,,
+user,2,20,Youth,su-o02,youth,,"-2,000", -   ,Scratched your parents car,,,
+user,2,20,Youth,su-o03,youth,,"5,000", -   ,Got a part time job at the movie theater,,,
+user,2,20,Youth,su-o04,youth,, -   ,5,Returned a lost wallet,,,
+user,2,20,Youth,su-o05,youth,,"-5,000", -   ,Crashed your parents car. At least you wore a seatbelt!,,,
+user,2,20,Youth,su-o06,youth,,"2,000",3,Parents bought you dinner for good grades,,,
+user,2,20,Youth,su-o07,youth,,"-2,000",-3,You forget to split the bill evenly.,,,
+user,2,20,Youth,su-o08,youth,, -   ,-5,Flaked on your school's group project,,,
+user,2,20,Youth,su-o09,youth,,,4,Volunteered at a food drive,,,
+user,2,20,Youth,su-o10,youth,,"1,000",-3,Sold weed to a group of middle schoolers,,,
+user,2,20,Youth,su-o11,youth,,,1,Scored beers for your friends party,,,
+user,2,20,Youth,su-o12,youth,,,-1,Skipped school to go to the beach,,,
+user,2,20,Youth,su-o13,youth,,,-3,TP'ed your classmates house,,,
+user,2,20,Youth,su-o14,youth,,"1,000",4,Tutored math over the weekend,,,
+user,2,20,Youth,su-o15,youth,,,2,Asked your crush to prom,,,
 user,2,20,Youth,su-o16,youth,,,,Joined the drama club,,,
-user,2,20,Youth,su-o17,youth,," (1,000)",,Tried out for the cheerleading squad,,,
-user,2,20,Youth,su-o18,youth,,, (2),Slept through first period,,,
-user,2,20,Youth,su-o19,youth,,, (4),Dined and dashed at Taco Bell,,,
-user,2,20,Youth,su-o20,youth,,, 5 ,Cooked dinner for your parents and siblings,,,
-user,2,20,Youth,su-o21,youth,,, 3 ,Threw a kegger in your parents basement,,,
-user,2,20,Youth,su-o22,youth,," 3,000 ", (5),Stole cash from your parents dresser,,,
-user,2,20,Youth,su-o23,youth,,, (3),Got too drunk at the homecoming dance,,,
-user,2,20,Youth,su-o24,youth,," 2,000 ", 1 ,Extra allowance for doing more chores,,,
-user,22,33,No-school,wk-o01,work,," 5,000 ", -   ,Pick up some overtime shifts. You feel it in your back.,,,Early cash
-user,22,33,No-school,wk-o02,work,," 2,000 ", -   ,Performance bonus. Nice work!,,,
-user,22,33,No-school,wk-o03,work,," (2,000)", -   ,You need a few new sets of work clothes,,,
-user,22,33,No-school,wk-o04,work,," (1,000)",,Go out for happy hour with coworkers,,,
-user,22,33,No-school,wk-o05,work,," 2,000 ",,Won the raffle at the company picnic,,,
-user,22,33,No-school,wk-o06,work,,, (1),Slept through your alarm and showed up 3 hours late for work,,,
-user,22,33,No-school,wk-o07,work,,, (3),Big night out last night. Threw up during your morning meeting,,,
-user,22,33,No-school,wk-o08,work,," (1,000)", 1 ,Buy coffee and bagels for the whole team,,,
-user,22,33,No-school,wk-o09,work,," (3,000)",,Splurged on a nice dinner for yourself,,,
-user,22,33,No-school,wk-o10,work,," 3,000 ",,Started walking dogs on the weekend for some extra money,,,
-user,22,33,No-school,wk-o11,work,,, 2 ,Run in your companys charity 5k,,,
-user,22,39,College,co-o01,college,," (6,000)", -   ,Broke the microscope in chemistry lab,,,Tuition flavor
-user,22,39,College,co-o02,college,," 5,000 ", 3 ,Qualified for a honors scholarship,,,
-user,22,39,College,co-o03,college,," (2,000)", -   ,The cost of the meal plan went up this year,,,
-user,22,39,College,co-o04,college,,, (2),Threw up in chemistry lab,,,
-user,22,39,College,co-o05,college,," 3,000 ",,Got the work study job at the library,,,
-user,22,39,College,co-o06,college,," 4,000 ", (1),Summer internship at your Dad's company,,,
-user,22,39,College,co-o07,college,,, (3),Slept with your economics TA,,,
-user,22,39,College,co-o08,college,,, (2),Blacked out at Sigma Chi's toga party,,,
-user,22,39,College,co-o09,college,,, 3 ,Tought SAT prep for free at the local high school,,,
-user,22,39,College,co-o10,college,," 2,000 ",,Made the track team as a walk-on,,,
-user,22,39,College,co-o11,college,," (2,000)",,Bought football season tickets. Go team!,,,
-user,22,39,College,co-o12,college,," 1,000 ", (1),Crammed for the finalâ€¦..and passed!,,,
-user,22,39,College,co-o13,college,," 3,000 ", (3),Took your friends final for them,,,
-user,22,39,College,co-o14,college,,, 2 ,Made out with a stranger in the middle of the frat partyâ€¦.again,,,
-user,22,39,College,co-o15,college,," 6,000 ", (2),Sold adderall to the rest of the Greek system,,,
-user,22,39,College,co-o16,college,,, 3 ,Made the deans list,,,
-user,22,39,College,co-o17,college,," (3,000)",,Lost your scholarship for bad grades,,,
-user,22,39,College,co-o18,college,," (2,000)", (2),Got a noise complaint for partying,,,
-user,22,39,College,co-o19,college,," (1,000)",,Caught with beer in your dorm room,,,
-user,22,39,College,co-o20,college,,, 3 ,Streaked across campus,,,
-user,22,39,College,co-o21,college,," (3,000)",,Summer school,,,
-user,34,42,Early career,ct-o01,early_career,," 10,000 ", -   ,Side gig actually pays this month.,,,
-user,34,42,Early career,ct-o02,early_career,," (5,000)", -   ,Work trip you fronted. Reimbursement pending.,,,
-user,34,42,Early career,ct-o03,early_career,," 2,000 ", -   ,Credit-card points you actually redeem.,,,
-agent,34,42,Early career,ct-o04,early_career,," 3,000 ",,The client actually paid on time. You take a screenshot.,,,temp
-user,41,49,Grad,gr-o01,grad,," (8,000)", -   ,Attend a conference out of state,,grad,
-user,41,49,Grad,gr-o02,grad,," 5,000 ", 3 ,Small grant was awarded to you,,grad,
-user,41,49,Grad,gr-o03,grad,, -   , 5 ,Spend the weekend peer-reviewing your colleagues work,,grad,
-user,41,49,Grad,gr-o04,grad,,, 1 ,Babysit for your graduate advisors kids,,,
-user,41,49,Grad,gr-o05,grad,,, (3),Plagerize your labmate in order to get published,,,
-user,41,49,Grad,gr-o06,grad,," 1,000 ",,Win bar trivia with the faculty team,,,
-user,41,49,Grad,gr-o07,grad,," (2,000)",,Car transmission needs another repair,,,
-user,41,49,Grad,gr-o08,grad,," (4,000)",,Need new lab supplies,,,
-user,41,49,Grad,gr-o09,grad,," (3,000)",,Bought yourself a new outfit for your thesis defense,,,
-user,41,49,Grad,gr-o10,grad,,, 1 ,Youre the designated driver for the Dean and her friends,,,
-agent,43,78,Spine to marriage,tm-o01,to_marriage,," (2,000)",,Another friend's wedding. Another envelope.,,,temp
-agent,43,78,Spine to marriage,tm-o02,to_marriage,," 5,000 ",,You pick up a weekend gig. Your Saturdays notice.,,,temp
-agent,43,78,Spine to marriage,tm-o03,to_marriage,,, 3 ,You meet their parents. It goes fine. You sweat anyway.,,,temp
-agent,43,78,Spine to marriage,tm-o04,to_marriage,," (5,000)",,Nice dinner you cannot really explain. You go anyway.,,,temp
-agent,43,78,Spine to marriage,tm-o05,to_marriage,," 2,000 ",,Joint tax thing actually works in your favor.,,,temp
-agent,43,78,Spine to marriage,tm-o06,to_marriage,,, (2),You forget the reservation. You eat in the car.,,,temp
-agent,43,78,Spine to marriage,tm-o07,to_marriage,," (3,000)",,You fly for someone else's wedding. Middle seat.,,,temp
-agent,43,78,Spine to marriage,tm-o08,to_marriage,,, 4 ,You show up when they had a bad week. That is the date.,,,temp
-agent,43,78,Spine to marriage,tm-o09,to_marriage,," 10,000 ",,Bonus. You start a 'maybe someday' savings pile.,,,temp
-agent,43,78,Spine to marriage,tm-o10,to_marriage,," (1,000)",,You split an appetizer. Then another. Then the check.,,,temp
-agent,43,78,Spine to marriage,tm-o11,to_marriage,,, (3),You cancel last minute. They already left the house.,,,temp
-agent,43,78,Spine to marriage,tm-o12,to_marriage,," 3,000 ",,Sold the extra concert ticket. You were never using it.,,,temp
-agent,43,78,Spine to marriage,tm-o13,to_marriage,," (10,000)",,You look at rings 'just to look.' You looked too long.,,,temp
-agent,43,78,Spine to marriage,tm-o14,to_marriage,,, 2 ,You introduce them to the group. The group behaves. Miracle.,,,temp
-agent,43,78,Spine to marriage,tm-o15,to_marriage,," (2,000)",,Plus-one outfit. You already had clothes. Apparently not.,,,temp
-agent,43,78,Spine to marriage,tm-o16,to_marriage,," 2,000 ",,Their family slips you a card. You do not expect it.,,,temp
-agent,43,78,Spine to marriage,tm-o17,to_marriage,,, 5 ,You say the thing out loud. They say it back.,,,temp
-user,81,96,Lone,ln-o01,lone,, -   , (5),You skip the thing. They notice.,,,
-user,81,96,Lone,ln-o02,lone,," 5,000 ", -   ,You didn't go out. The money is still there.,,,Cash for isolation
-agent,81,96,Lone,ln-o03,lone,,, (4),You leave the birthday on read. They notice.,,,temp
-agent,81,96,Lone,ln-o04,lone,," 3,000 ",,You did not go out. The money is still in the account.,,,temp
-agent,81,96,Lone,ln-o05,lone,,, (2),You eat over the sink and call it a night.,,,temp
-agent,81,96,Lone,ln-o06,lone,," (2,000)", (1),Impulse takeout for one. Twice.,,,temp
-agent,81,96,Lone,ln-o07,lone,,, 2 ,You send the one text you have owed for a month.,,,temp
-agent,81,96,Lone,ln-o08,lone,," 5,000 ",,Picked up a quiet night shift. Nobody talks. Perfect.,,,temp
-user,81,96,Open lone,ol-o01,open_lone,," (2,000)", (3),Impulse gadget. In a drawer by Friday.,,,
-user,81,96,Open lone,ol-o02,open_lone,, -   , 5 ,You give a stranger a jump in the rain.,,,
-agent,81,96,Open lone,ol-o03,open_lone,,, 4 ,You show up to the thing you RSVP'd. They are glad.,,,temp
-agent,81,96,Open lone,ol-o04,open_lone,," (1,000)",,You bring a bottle. It is a nicer bottle than you meant.,,,temp
-agent,81,96,Open lone,ol-o05,open_lone,," 2,000 ",,Friends split a vacation rental. You actually go.,,,temp
-agent,81,96,Open lone,ol-o06,open_lone,,, (3),You bail an hour before. The group chat goes quiet.,,,temp
-agent,81,96,Open lone,ol-o07,open_lone,," (3,000)",,Concert tickets. You lose one in the couch.,,,temp
-agent,81,96,Open lone,ol-o08,open_lone,,, 2 ,You make the call instead of the calendar invite.,,,temp
-agent,97,121,Spine to House I,h1-o01,to_house1,," (2,000)",,Application fees. You did not get the place.,,,temp
-agent,97,121,Spine to House I,h1-o02,to_house1,," 5,000 ",,You found a cheaper apartment. The walls are thin. Fine.,,,temp
-agent,97,121,Spine to House I,h1-o03,to_house1,," (10,000)",,First furniture that is not from a hallway.,,,temp
-agent,97,121,Spine to House I,h1-o04,to_house1,,, 2 ,You help a friend move. They owe you pizza forever.,,,temp
-agent,97,121,Spine to House I,h1-o05,to_house1,," (3,000)",,The landlord 'updates' the rent. Surprise.,,,temp
-agent,97,121,Spine to House I,h1-o06,to_house1,," 2,000 ",,Security deposit actually comes back. Shocking.,,,temp
-agent,97,121,Spine to House I,h1-o07,to_house1,,, (3),You ghost the building group chat. The package room notices.,,,temp
-agent,97,121,Spine to House I,h1-o08,to_house1,," (5,000)",,You tour places you cannot afford. The Uber home is quiet.,,,temp
-agent,97,121,Spine to House I,h1-o09,to_house1,," 3,000 ",,Sold the extra dresser online. They carried it down.,,,temp
-agent,97,121,Spine to House I,h1-o10,to_house1,,, 4 ,You bring cookies to the new people on the floor.,,,temp
-agent,97,121,Spine to House I,h1-o11,to_house1,," (1,000)",,Parking in the city. You knew. You parked anyway.,,,temp
-agent,97,121,Spine to House I,h1-o12,to_house1,," 10,000 ",,You actually saved the down-payment chunk this month.,,,temp
-agent,123,130,Spine to Brawn,tb-o01,to_brawn,," (2,000)",,Paint samples. You buy all of them. You use two.,,,temp
-agent,123,130,Spine to Brawn,tb-o02,to_brawn,,, 2 ,You help the new neighbors unload. They owe you pizza.,,,temp
-agent,123,130,Spine to Brawn,tb-o03,to_brawn,," (4,000)",,The lawnmower dies the first Saturday you own a lawn.,,,temp
-agent,123,130,Spine to Brawn,tb-o04,to_brawn,," 2,000 ",,Sold the old couch. It did not survive the move anyway.,,,temp
-user,132,147,Brawn,br-o01,brawn,," (2,000)", -   ,Physical therapy copay. You knew it was coming.,,health,
-user,132,147,Brawn,br-o02,brawn,," 2,000 ", -   ,You sold the old bike for more than it was worth.,,,
-agent,132,147,Brawn,br-o03,brawn,," (1,000)",,New running shoes. The old ones were a liability.,,,temp
-agent,132,147,Brawn,br-o04,brawn,,, (2),You skip leg day. Again.,,,temp
-agent,132,147,Brawn,br-o05,brawn,,, 3 ,You finish the hike you have been talking about for a year.,,,temp
-agent,132,147,Brawn,br-o06,brawn,," (3,000)",,The gym charges you for the year you already forgot.,,,temp
-agent,132,147,Brawn,br-o07,brawn,," 2,000 ",,Sold the old weights. Your floor is grateful.,,,temp
-agent,132,147,Brawn,br-o08,brawn,,, (3),You tweaked something. You ice it and call it a day.,,health,temp
-user,132,147,Open brawn,ob-o01,open_brawn,," (10,000)", -   ,HOA special assessment. Nobody is happy.,,,
-user,132,147,Open brawn,ob-o02,open_brawn,," 5,000 ", 3 ,A relative leaves you a little something.,,,
-agent,132,147,Open brawn,ob-o03,open_brawn,," (2,000)",,The lawn guy quotes you. You pay it. You hate it.,,,temp
-agent,132,147,Open brawn,ob-o04,open_brawn,," 2,000 ",,Neighbor pays you back for the fence. Eventually.,,,temp
-agent,132,147,Open brawn,ob-o05,open_brawn,,, 3 ,You jump a stranger's car in the grocery lot.,,,temp
-agent,132,147,Open brawn,ob-o06,open_brawn,," (5,000)",,The dishwasher gives up. On a Sunday.,,,temp
-agent,132,147,Open brawn,ob-o07,open_brawn,,, (2),You skip the block party and watch from the window.,,,temp
-agent,132,147,Open brawn,ob-o08,open_brawn,," 10,000 ",,Side project actually invoices this month.,,,temp
-agent,148,178,Spine to Children I,k1-o01,to_child1,," (2,000)",,Another wedding. Another envelope.,,,temp
-agent,148,178,Spine to Children I,k1-o02,to_child1,," 5,000 ",,Tax refund. You forgot you were owed this.,,,temp
-agent,148,178,Spine to Children I,k1-o03,to_child1,,, 3 ,You call your parents on a Sunday and actually talk.,,,temp
-agent,148,178,Spine to Children I,k1-o04,to_child1,," (10,000)",,The car needs work. The car always needs work.,,,temp
-agent,148,178,Spine to Children I,k1-o05,to_child1,," 2,000 ",,You actually redeem the credit-card points.,,,temp
-agent,148,178,Spine to Children I,k1-o06,to_child1,,, (2),You forget an anniversary-adjacent date. Flowers overnight.,,married,temp
-agent,148,178,Spine to Children I,k1-o07,to_child1,," (3,000)",,Weekend trip you did not budget. You go anyway.,,,temp
-agent,148,178,Spine to Children I,k1-o08,to_child1,,, 4 ,You show up for a friend in the hospital waiting room.,,,temp
-agent,148,178,Spine to Children I,k1-o09,to_child1,," 10,000 ",,Small raise. It disappears into the budget immediately.,,,temp
-agent,148,178,Spine to Children I,k1-o10,to_child1,," (5,000)",,The vet bill. The dog is fine. Your account is not.,,,temp
-agent,148,178,Spine to Children I,k1-o11,to_child1,,, (3),You skip the baby shower. They notice the empty chair.,,,temp
-agent,148,178,Spine to Children I,k1-o12,to_child1,," 3,000 ",,Sold the extra tickets. You were never going.,,,temp
-agent,148,178,Spine to Children I,k1-o13,to_child1,," (1,000)",,Parking tickets you ignored caught up. Again.,,,temp
-agent,148,178,Spine to Children I,k1-o14,to_child1,,, 2 ,You return a cart that was not yours in the rain.,,,temp
-user,181,196,Open scholar,oh-o01,open_scholar,," (40,000)", -   ,Family emergency travel. Last-minute fares.,,,
-user,181,196,Open scholar,oh-o02,open_scholar,," 5,000 ", -   ,Insurance actually covers it. Shocking.,,,
-agent,181,196,Open scholar,oh-o03,open_scholar,," (5,000)",,Urgent care copay. It was just a cold. Expensive cold.,,health,temp
-agent,181,196,Open scholar,oh-o04,open_scholar,,, 3 ,You visit your parents. You stay for dinner.,,,temp
-agent,181,196,Open scholar,oh-o05,open_scholar,," 2,000 ",,You finally sell the treadmill. It was a coat rack.,,,temp
-agent,181,196,Open scholar,oh-o06,open_scholar,,, (2),You send a check instead of going. They know.,,,temp
-agent,181,196,Open scholar,oh-o07,open_scholar,," (2,000)",,Another gadget. In a drawer by Friday.,,,temp
-agent,181,196,Open scholar,oh-o08,open_scholar,," 5,000 ", 2 ,Old coworker repays a lunch you had written off.,,,temp
-user,181,196,Scholar,sc-o01,scholar,, -   , 8 ,You write the recommendation that gets them the job.,,,
-user,181,196,Scholar,sc-o02,scholar,," (2,000)", -   ,Another book. You already had two copies.,,,
-agent,181,196,Scholar,sc-o03,scholar,," (2,000)",,Night seminar. You already knew half of it. You stay.,,,temp
-agent,181,196,Scholar,sc-o04,scholar,,, 5 ,You finish the draft you have been meaning to finish.,,,temp
-agent,181,196,Scholar,sc-o05,scholar,,, (1),You buy another book. You already had two copies.,,,temp
-agent,181,196,Scholar,sc-o06,scholar,," 3,000 ",,You got paid to guest-lecture. Once.,,,temp
-agent,181,196,Scholar,sc-o07,scholar,,, 3 ,You mentor the kid who reminds you of you.,,,temp
-agent,181,196,Scholar,sc-o08,scholar,," (1,000)",,Conference swag you did not need. You bought the tote.,,,temp
-agent,197,209,Spine to House II,h2-o01,to_house2,," (10,000)",,The roof. It is always the roof.,,,temp
-agent,197,209,Spine to House II,h2-o02,to_house2,," 5,000 ",,You refinance and the payment actually drops.,,,temp
-agent,197,209,Spine to House II,h2-o03,to_house2,," (2,000)",,HOA letter. You are in trouble for a trash can.,,,temp
-agent,197,209,Spine to House II,h2-o04,to_house2,,, 3 ,You lend the neighbor your ladder. You get it back.,,,temp
-agent,197,209,Spine to House II,h2-o05,to_house2,," (5,000)",,Guest room furniture. Nobody has visited. Yet.,,,temp
-agent,197,209,Spine to House II,h2-o06,to_house2,," 2,000 ",,Energy bill credit. You did not do anything different.,,,temp
-agent,211,225,Spine to Children II,wi-o01,to_child2,," (2,000)",,School pictures. The package is bigger than you meant.,,parent,temp
-agent,211,225,Spine to Children II,wi-o02,to_child2,," 5,000 ",,Grandparents send a check 'for the kids.' You deposit it.,,parent,temp
-agent,211,225,Spine to Children II,wi-o03,to_child2,,, 3 ,You make it to bedtime without yelling. Mostly.,,parent,temp
-agent,211,225,Spine to Children II,wi-o04,to_child2,," (5,000)",,Urgent dental. Nobody budgeted for a molar.,,health,temp
-agent,211,225,Spine to Children II,wi-o05,to_child2,,, (2),You hide in the car for ten extra minutes. You earned it.,,parent,temp
-agent,211,225,Spine to Children II,wi-o06,to_child2,," 2,000 ",,The lemonade stand. Minus the sugar. Minus your cash.,,parent,temp
-user,211,225,Spine to Children II,wi-o07,to_child2,," (2,000)", -   ,Field trip money. Again.,parent,,
-agent,227,237,Spine to House III,h3-o01,to_house3,," (10,000)",,The inspector finds 'character.' Character is expensive.,,,temp
-agent,227,237,Spine to House III,h3-o02,to_house3,,, (2),You skip the open house and regret it later.,,,temp
-agent,227,237,Spine to House III,h3-o03,to_house3,," 5,000 ",,A relative leaves you a little something toward closing.,,,temp
-agent,227,237,Spine to House III,h3-o04,to_house3,," (3,000)",,Moving quotes. You consider living in the boxes.,,,temp
-agent,227,237,Spine to House III,h3-o05,to_house3,,, 3 ,You thank the old neighbors. You mean it.,,,temp
-agent,239,247,Spine to social,ts-o01,to_social,," (2,000)",,You bring wine to the thing. You bring too much wine.,,,temp
-agent,239,247,Spine to social,ts-o02,to_social,,, 3 ,You remember someone's kid's name. They light up.,,,temp
-agent,239,247,Spine to social,ts-o03,to_social,," (5,000)",,You host. The house survives. The budget does not.,,,temp
-agent,239,247,Spine to social,ts-o04,to_social,," 2,000 ",,Potluck leftover economy. You eat well for three days.,,,temp
-user,249,262,Open social,os-o01,open_social,," (10,000)", -   ,Dental work nobody budgeted for.,,health,
-user,249,262,Open social,os-o02,open_social,," 25,000 ", -   ,Bonus year. Don't get used to it.,,,
-agent,249,262,Open social,os-o03,open_social,," (3,000)",,The roof guys 'just need to look.' They do not just look.,,,temp
-agent,249,262,Open social,os-o04,open_social,," 10,000 ",,Bonus is real this year. You do not get used to it.,,,temp
-agent,249,262,Open social,os-o05,open_social,,, 4 ,You write the recommendation. They get the job.,,,temp
-agent,249,262,Open social,os-o06,open_social,," (2,000)",,Field trip money. You thought you were done.,,parent,temp
-agent,249,262,Open social,os-o07,open_social,,, (3),You take credit in the meeting. It was not yours.,,,temp
-user,249,262,Social,so-o01,social,," (5,000)", 5 ,You cover a friend's shortfall quietly.,,,Money for karma
-user,249,262,Social,so-o02,social,," 2,000 ", 5 ,"The kid's lemonade stand, minus the sugar.",,parent,
-agent,249,262,Social,so-o03,social,," (1,500)",,You host anyway. The grocery bill notices.,,married,temp
-agent,249,262,Social,so-o04,social,,, 4 ,You sit through the whole school play. Front row.,,parent,temp
-agent,249,262,Social,so-o05,social,, (30),,Casserole for the neighbor. They bring the dish back full.,,,temp
-agent,249,262,Social,so-o06,social,,, 3 ,You dance at the wedding. Your knees file a complaint.,,married,temp
-agent,249,262,Social,so-o07,social,," (5,000)", 5 ,You cover a friend's shortfall and do not mention it.,,,temp
-agent,263,288,Spine to Children III,k3-o01,to_child3,," (10,000)",,Another round of sports fees. The uniforms shrink overnight.,,parent,temp
-agent,263,288,Spine to Children III,k3-o02,to_child3,,, 5 ,You sit through the recital. You clap at the right time.,,parent,temp
-agent,263,288,Spine to Children III,k3-o03,to_child3,," (3,000)",,Teen car insurance. You feel it in your soul.,,parent,temp
-agent,263,288,Spine to Children III,k3-o04,to_child3,," 5,000 ",,They got a summer job. They still eat like they live here.,,parent,temp
-agent,263,288,Spine to Children III,k3-o05,to_child3,,, (3),You miss the game. The recap is a shrug.,,parent,temp
-agent,263,288,Spine to Children III,k3-o06,to_child3,," (2,000)",,Prom. The dress. The limo. The photos. The photos.,,parent,temp
-agent,263,288,Spine to Children III,k3-o07,to_child3,,, 4 ,They tell you about their day without being asked.,,parent,temp
-agent,263,288,Spine to Children III,k3-o08,to_child3,," 10,000 ",,529 contribution you actually made this year.,,parent,temp
-agent,263,288,Spine to Children III,k3-o09,to_child3,," (5,000)",,College visits. Hotels. You 'just look.' You look a lot.,,parent,temp
-agent,263,288,Spine to Children III,k3-o10,to_child3,,, 3 ,You show up. That is the whole tile.,,parent,temp
-agent,263,288,Spine to Children III,k3-o11,to_child3,," (1,000)",,They borrowed the car. The car came back different.,,parent,temp
-agent,263,288,Spine to Children III,k3-o12,to_child3,,, (2),You send a text instead of going downstairs.,,parent,temp
-agent,290,301,Spine to mid-life,ml-o01,to_midlife,," (5,000)",,You buy the thing you said you would buy 'when you made it.',,,temp
-agent,290,301,Spine to mid-life,ml-o02,to_midlife,,, (3),High school reunion. You leave early and sit in the car.,,,temp
-agent,290,301,Spine to mid-life,ml-o03,to_midlife,," 10,000 ",,A project you hated ships. The bonus lands.,,,temp
-agent,290,301,Spine to mid-life,ml-o04,to_midlife,," (2,000)",,New glasses. You could read the menu. You could not before.,,health,temp
-agent,290,301,Spine to mid-life,ml-o05,to_midlife,,, 4 ,You call the friend you drifted from. They pick up.,,,temp
-user,303,322,Spine to House IV,sp-o01,to_house4,," 10,000 ", -   ,A hobby turns into a little extra income.,,,
-user,303,322,Spine to House IV,sp-o02,to_house4,," (10,000)", -   ,You finally replace the thing you've been patching.,,,
-agent,303,322,Spine to House IV,sp-o03,to_house4,," 10,000 ",,A hobby turns into a little extra income.,,,temp
-agent,303,322,Spine to House IV,sp-o04,to_house4,," (10,000)",,You finally replace the thing you have been patching.,,,temp
-agent,303,322,Spine to House IV,sp-o05,to_house4,,, 5 ,You write the recommendation that gets them the job.,,,temp
-agent,303,322,Spine to House IV,sp-o06,to_house4,," (5,000)",,Reunion you said you would skip. You do not skip it.,,,temp
-agent,303,322,Spine to House IV,sp-o08,to_house4,," 5,000 ", 3 ,An old friend repays a loan you had written off.,,,temp
-agent,303,322,Spine to House IV,sp-o09,to_house4,," (25,000)", 5 ,You fund something that will outlast you.,,,temp
-agent,303,322,Spine to House IV,sp-o10,to_house4,,, 4 ,You make the trip. Next spring would have been too late.,,,temp
-user,324,361,Spine to retirement,sp-o07,to_retire,," 25,000 ", -   ,Downsizing sale. The attic was a gold mine.,,,
-agent,324,361,Spine to retirement,sp-o11,to_retire,," 10,000 ",,A hobby turns into a little extra income. Still.,,,temp
-agent,324,361,Spine to retirement,sp-o12,to_retire,," (10,000)",,You replace the thing you have been patching for a decade.,,,temp
-agent,324,361,Spine to retirement,sp-o13,to_retire,,, 8 ,You write the letter that gets someone the job.,,,temp
-agent,324,361,Spine to retirement,sp-o14,to_retire,," 25,000 ",,Downsizing sale. The attic was a gold mine.,,,temp
-agent,324,361,Spine to retirement,sp-o15,to_retire,," (25,000)",,You help with a wedding you are not in. Gladly. Expensive gladly.,,,temp
-agent,324,361,Spine to retirement,sp-o16,to_retire,,, 5 ,You take the grandkids for the weekend. You nap after.,,parent,temp
-agent,324,361,Spine to retirement,sp-o17,to_retire,," (5,000)",,Reunion flights. You said you would skip. You do not.,,,temp
-agent,324,361,Spine to retirement,sp-o18,to_retire,," 5,000 ", 3 ,An old friend repays a loan you had written off.,,,temp
-agent,324,361,Spine to retirement,sp-o19,to_retire,,, (2),You draft the letter you will not send. You delete it.,,,temp
-agent,324,361,Spine to retirement,sp-o20,to_retire,," (2,000)",,You finally do the estate paperwork. The notary is cheerful.,,,temp
-agent,324,361,Spine to retirement,sp-o21,to_retire,," 10,000 ",,Part-time consulting. They still want your brain. Weird.,,,temp
-agent,324,361,Spine to retirement,sp-o22,to_retire,,, 4 ,You tell them you are proud. They already knew. Say it anyway.,,parent,temp
-agent,324,361,Spine to retirement,sp-o23,to_retire,," (40,000)",,Family emergency travel. Last-minute fares. Again.,,,temp
-agent,324,361,Spine to retirement,sp-o24,to_retire,,, 5 ,You show up. That is the whole tile.,,,temp
-agent,324,361,Spine to retirement,sp-o25,to_retire,," 5,000 ",,Insurance actually covers it. You reread the letter.,,health,temp
-agent,324,361,Spine to retirement,sp-o26,to_retire,," (5,000)",,You buy the trip. Next spring would have been a lie.,,no_children,temp
-agent,324,361,Spine to retirement,sp-o27,to_retire,,, 3 ,You forgive the old grudge. You do not send the draft.,,,temp
+user,2,20,Youth,su-o17,youth,,"-1,000",,Tried out for the cheerleading squad,,,
+user,2,20,Youth,su-o18,youth,,,-2,Slept through first period,,,
+user,2,20,Youth,su-o19,youth,,,-4,Dined and dashed at Taco Bell,,,
+user,2,20,Youth,su-o20,youth,,,5,Cooked dinner for your parents and siblings,,,
+user,2,20,Youth,su-o21,youth,,,3,Threw a kegger in your parents basement,,,
+user,2,20,Youth,su-o22,youth,,"3,000",-5,Stole cash from your parents dresser,,,
+user,2,20,Youth,su-o23,youth,,,-3,Got too drunk at the homecoming dance,,,
+user,2,20,Youth,su-o24,youth,,"2,000",1,Extra allowance for doing more chores,,,
+user,22,33,No-school,wk-o01,work,,"5,000", -   ,Pick up some overtime shifts. You feel it in your back.,,,
+user,22,33,No-school,wk-o02,work,,"2,000", -   ,Performance bonus. Nice work!,,,
+user,22,33,No-school,wk-o03,work,,"-2,000", -   ,You need a few new sets of work clothes,,,
+user,22,33,No-school,wk-o04,work,,"-1,000",,Go out for happy hour with coworkers,,,
+user,22,33,No-school,wk-o05,work,,"2,000",,Won the raffle at the company picnic,,,
+user,22,33,No-school,wk-o06,work,,,-1,Slept through your alarm and showed up 3 hours late for work,,,
+user,22,33,No-school,wk-o07,work,,,-3,Big night out last night. Threw up during your morning meeting,,,
+user,22,33,No-school,wk-o08,work,,"-1,000",1,Buy coffee and bagels for the whole team,,,
+user,22,33,No-school,wk-o09,work,,,,Your boss notices your great work ethic and wants to fast track you,,,"Automatically moves the player to the highest range salary of their current job. If they are alreadyh at the highest value, then immediately promotes the player "
+user,22,33,No-school,wk-o10,work,,"-3,000",,Splurged on a nice dinner for yourself,,,
+user,22,33,No-school,wk-o11,work,,"3,000",,Started walking dogs on the weekend for some extra money,,,
+user,22,33,No-school,wk-o12,work,,,2,Run in your companys charity 5k,,,
+user,22,39,College,co-o01,college,,"-6,000", -   ,Broke the microscope in chemistry lab,,,
+user,22,39,College,co-o02,college,,"5,000",3,Qualified for a honors scholarship,,,
+user,22,39,College,co-o03,college,,"-2,000", -   ,The cost of the meal plan went up this year,,,
+user,22,39,College,co-o04,college,,,-2,Threw up in chemistry lab,,,
+user,22,39,College,co-o05,college,,"3,000",,Got the work study job at the library,,,
+user,22,39,College,co-o06,college,,"4,000",-1,Summer internship at your Dad's company,,,
+user,22,39,College,co-o07,college,,,-3,Slept with your economics TA,,,
+user,22,39,College,co-o08,college,,,-2,Blacked out at Sigma Chi's toga party,,,
+user,22,39,College,co-o09,college,,,3,Tought SAT prep for free at the local high school,,,
+user,22,39,College,co-o10,college,,"2,000",,Made the track team as a walk-on,,,
+user,22,39,College,co-o11,college,,"-2,000",,Bought football season tickets. Go team!,,,
+user,22,39,College,co-o12,college,,"1,000",-1,Crammed for the finalâ€¦..and passed!,,,
+user,22,39,College,co-o13,college,,"3,000",-3,Took your friends final for them,,,
+user,22,39,College,co-o14,college,,,2,Made out with a stranger in the middle of the frat partyâ€¦.again,,,
+user,22,39,College,co-o15,college,,"6,000",-2,Sold adderall to the rest of the Greek system,,,
+user,22,39,College,co-o16,college,,,3,Made the deans list,,,
+user,22,39,College,co-o17,college,,"-3,000",,Lost your scholarship for bad grades,,,
+user,22,39,College,co-o18,college,,"-2,000",-2,Got a noise complaint for partying,,,
+user,22,39,College,co-o19,college,,"-1,000",,Caught with beer in your dorm room,,,
+user,22,39,College,co-o20,college,,,3,Streaked across campus,,,
+user,22,39,College,co-o21,college,,"-3,000",,Summer school,,,
+user,34,42,Early career,ct-o01,early_career,,"10,000", -   ,Side gig actually pays this month.,,,
+user,34,42,Early career,ct-o02,early_career,,"-5,000", -   ,Work trip you fronted. Reimbursement pending.,,,
+user,34,42,Early career,ct-o03,early_career,,"2,000", -   ,Credit-card points you actually redeem.,,,
+user,34,42,Early career,ct-o04,early_career,,"3,000",,Met your quota earlier than normal,,,
+user,34,42,Early career,ct-o05,early_career,,"4,000",,Christmas bonus was a little bit bigger this year,,,
+user,34,42,Early career,ct-o06,early_career,,,,Stock market soars on strong corporate earnings,,,Investments get one time 2% increase
+user,34,42,Early career,ct-o07,early_career,,,1,Took a day off to learn how to skateboard,,,
+user,34,42,Early career,ct-o08,early_career,,"-2,000",-2,Showed up drunk to the office and got suspended without pay for one week,,,
+user,34,42,Early career,ct-o09,early_career,,"1,000",3,Helped your neighbor paint their living room,,,
+user,34,42,Early career,ct-o10,early_career,,,4,Hooked up with the office assistant,,,
+user,34,42,Early career,ct-o11,early_career,,"1,000",,Paid for dinner on a Hinge date that went nowhere,,,
+user,41,49,Grad,gr-o01,grad,,"-8,000", -   ,Attend a conference out of state,,grad,
+user,41,49,Grad,gr-o02,grad,,"5,000",3,Small grant was awarded to you,,grad,
+user,41,49,Grad,gr-o03,grad,, -   ,5,Spend the weekend peer-reviewing your colleagues work,,grad,
+user,41,49,Grad,gr-o04,grad,,,1,Babysit for your graduate advisors kids,,,
+user,41,49,Grad,gr-o05,grad,,,-3,Plagerize your labmate in order to get published,,,
+user,41,49,Grad,gr-o06,grad,,"1,000",,Win bar trivia with the faculty team,,,
+user,41,49,Grad,gr-o07,grad,,"-2,000",,Car transmission needs another repair,,,
+user,41,49,Grad,gr-o08,grad,,"-4,000",,Need new lab supplies,,,
+user,41,49,Grad,gr-o09,grad,,"-3,000",,Bought yourself a new outfit for your thesis defense,,,
+user,41,49,Grad,gr-o10,grad,,,1,Youre the designated driver for the Dean and her friends,,,
+user,43,78,Spine to marriage,tm-o01,to_marriage,,"-2,000",,Attended a friends wedding out of state,,,
+user,43,78,Spine to marriage,tm-o02,to_marriage,,"5,000",,Grab some extra shifts over the weekend,,,
+user,43,78,Spine to marriage,tm-o03,to_marriage,,,3,Bail your friend out of the drunk tank,,,
+user,43,78,Spine to marriage,tm-o04,to_marriage,,"-5,000",,Dropped money on suite tickets at the basketball game,,,
+user,43,78,Spine to marriage,tm-o05,to_marriage,,,,The Fed cuts rates and its another good day for the markets,,,Investments get a one time 1% increase
+user,43,78,Spine to marriage,tm-o06,to_marriage,,,-2,Acidentally stole someones latte from the local coffee shop,,,
+user,43,78,Spine to marriage,tm-o07,to_marriage,,"-3,000",,Best friend decides to have a black tie wedding,,,
+user,43,78,Spine to marriage,tm-o08,to_marriage,,,4,Bake cookies for your sister after they got dumped,,,
+user,43,78,Spine to marriage,tm-o09,to_marriage,,,,Stock market enters correction territory,,,All investments get a one time 5% decrease
+user,43,78,Spine to marriage,tm-o10,to_marriage,,,,You bet a little too big on a company that is now getting investigated for fraud,,,The players investments receive a one time 3% decrease
+user,43,78,Spine to marriage,tm-o11,to_marriage,,,,You get a good stock tip and hit it big with stock options ,,,The players investments receive a one time 10% increase
+user,43,78,Spine to marriage,tm-o12,to_marriage,,"15,000",,Company gets bought out and that equity finally pays off,,,
+user,43,78,Spine to marriage,tm-o13,to_marriage,,"-1,000",,Taco Tuesday happy hour with coworkers,,,
+user,43,78,Spine to marriage,tm-o14,to_marriage,,,-3,One too many drinks at happy hour with the head of your division,,,
+user,43,78,Spine to marriage,tm-o15,to_marriage,,"3,000",,Won free concert tickets and immediately sell them,,,
+user,43,78,Spine to marriage,tm-o16,to_marriage,,"-10,000",,Last minute trip to Vegas with your friends ,,,
+user,43,78,Spine to marriage,tm-o17,to_marriage,,,2,Pick your friend up from the airport,,,
+user,43,78,Spine to marriage,tm-o18,to_marriage,,"-2,000",,Invited as a plus one to a wedding after only three dates,,,
+user,43,78,Spine to marriage,tm-o19,to_marriage,,"2,000",,Birthday money from Grandma,,,
+user,43,78,Spine to marriage,tm-o20,to_marriage,,"-3,000",,Found out your partner was cheating on your right after you move in together,,,Lose your next turn
+user,81,96,Lone,ln-o01,lone,, -   ,-5,You skip the thing. They notice.,,,
+user,81,96,Lone,ln-o02,lone,,"5,000", -   ,You didn't go out. The money is still there.,,,Cash for isolation
+user,81,96,Lone,ln-o03,lone,,,-4,Forget to call your mom back for the 5th time in a row,,,
+user,81,96,Lone,ln-o04,lone,,"1,000",,Stayed in for the whole weekend to recharge,,,
+user,81,96,Lone,ln-o05,lone,,,,Stock market takes a big hit this week,,,Investments get a one time 2% decrease
+user,81,96,Lone,ln-o06,lone,,"-2,000",-1,Order was too much McDonalds while hungover,,,
+user,81,96,Lone,ln-o07,lone,,,2,Finally get around to reading that book club book,,,
+user,81,96,Lone,ln-o08,lone,,"5,000",,Helped out at your friends non-profit over the weekend and it paid pretty well,,,
+user,81,96,Open lone,ol-o01,open_lone,,"-2,000",-3,Impulse buy yet another thing you don’t need on black Friday,,,
+user,81,96,Open lone,ol-o02,open_lone,, -   ,5,Give a stranger who is stranded in the rain a ride home,,,
+user,81,96,Open lone,ol-o03,open_lone,,,4,Showed up to your friends party when no one else did,,,
+user,81,96,Open lone,ol-o04,open_lone,,"-1,000",,Order a second bottle of wine at dinner with friends,,,
+user,81,96,Open lone,ol-o05,open_lone,,"-2,000",,Go on a spontaneous beach trip,,,
+user,81,96,Open lone,ol-o06,open_lone,,,-3,Get into a big fight with your friends over weekend plans,,,
+user,81,96,Open lone,ol-o07,open_lone,,"-3,000",,Got scammed on last minute concert tickets,,,
+user,81,96,Open lone,ol-o08,open_lone,,,2,Called your dad on his birthday,,,
+user,97,121,Spine to House I,h1-o01,to_house1,,"-2,000",,Paid application fees for an apartment that you didn’t even get,,,
+user,97,121,Spine to House I,h1-o02,to_house1,,,,A rise in consumer confidence lifts the stock market,,,All investments receive a one time 2% increase
+user,97,121,Spine to House I,h1-o03,to_house1,,,,Flash crash! Computer error tanks the market,,,All investments receive a one time 10% decrease
+user,97,121,Spine to House I,h1-o04,to_house1,,,,Strong fiscal pocily is finally starting to boost markets,,,All investments receive a one time 5% increase
+user,97,121,Spine to House I,h1-o05,to_house1,,,,You time the market perfectly on some recent trades,,,The players investments receive a one time 3% increase
+user,97,121,Spine to House I,h1-o06,to_house1,,,,You margin some stock positions and it turns out well,,,The players investments receive a one time 6% increase
+user,97,121,Spine to House I,h1-o07,to_house1,,"5,000",,Received a bigger than exoected tax return this year,,,
+user,97,121,Spine to House I,h1-o08,to_house1,,"-10,000",,Your laptop finally breaks right as RAM prices are going up,,,
+user,97,121,Spine to House I,h1-o09,to_house1,,,2,Spend all Saturday to help your friend move,,,
+user,97,121,Spine to House I,h1-o10,to_house1,,"-3,000",,Landlord stopped by to tell you rent is going up this year,,,
+user,97,121,Spine to House I,h1-o11,to_house1,,,,Stock market jumps on falling oil prices,,,All investments get a one time 3% increase
+user,97,121,Spine to House I,h1-o12,to_house1,,,-3,You ghost your new coworker who's trying to make new friends,,,
+user,97,121,Spine to House I,h1-o13,to_house1,,"-5,000",,Lock yourself out of your apartment again and spend the night in a hotel,,,
+user,97,121,Spine to House I,h1-o14,to_house1,,"3,000",,Flipped an old antique dresser that you found at Goodwill,,,
+user,97,121,Spine to House I,h1-o15,to_house1,,,4,You bring banana bread to the new people on the floor.,,,
+user,97,121,Spine to House I,h1-o16,to_house1,,"-1,000",,You misread the street signs and get another parking ticket,,,
+user,97,121,Spine to House I,h1-o17,to_house1,,"10,000",,You buy a lotto scratcher and it pays off big!,,,
+user,123,130,Spine to Brawn,tb-o01,to_brawn,,"-2,000",,You need to repaint the kitchen but decide to do it yourself,,,
+user,123,130,Spine to Brawn,tb-o02,to_brawn,,,2,You help your new neighbors carry their groceries in,,,
+user,123,130,Spine to Brawn,tb-o03,to_brawn,,"-4,000",,The lawnmower dies the first Saturday you own a lawn.,,,
+user,123,130,Spine to Brawn,tb-o04,to_brawn,,"2,000",,You sold your old couch to some sucker on Craigslist,,,
+user,132,147,Brawn,br-o01,brawn,,"-2,000", -   ,Physical therapy copay. You knew it was coming.,,health,
+user,132,147,Brawn,br-o02,brawn,,"2,000", -   ,You sold the old bike for more than it was worth.,,,
+user,132,147,Brawn,br-o03,brawn,,"-1,000",,Finally buy yourself new running shoes ,,,
+user,132,147,Brawn,br-o04,brawn,,,-2,Cut in line at the grocery store because youre in a hurry,,,
+user,132,147,Brawn,br-o05,brawn,,,3,You finish the hike you have been talking about for a year.,,,
+user,132,147,Brawn,br-o06,brawn,,"-3,000",,Accidentally get double charged at the gym,,,
+user,132,147,Brawn,br-o07,brawn,,"2,000",,Sold the exercise bike that you havent used in a year,,,
+user,132,147,Brawn,br-o08,brawn,,,-3,Pull a back muscle trying to show off at the gym,,health,
+user,132,147,Open brawn,ob-o01,open_brawn,,"-10,000", -   ,HOA special assessment. Nobody is happy.,,,
+user,132,147,Open brawn,ob-o02,open_brawn,,"5,000",3,A relative leaves you a little something.,,,
+user,132,147,Open brawn,ob-o03,open_brawn,,"-2,000",,Pay the exterminator to deal with the ant problem,,,
+user,132,147,Open brawn,ob-o04,open_brawn,,"2,000",,You win a small claims suit against your annoying neighbor,,,
+user,132,147,Open brawn,ob-o05,open_brawn,,,3,You jump a stranger's car in the grocery lot.,,,
+user,132,147,Open brawn,ob-o06,open_brawn,,"-5,000",,"Your dishwasher finally gives out, and new ones arent cheap",,,
+user,132,147,Open brawn,ob-o07,open_brawn,,,-2,You bail on your friends birthday dinner to watch TV at home,,,
+user,132,147,Open brawn,ob-o08,open_brawn,,,,Gentrification in your area means housing prices are going up,,,House values get a one time 4% increase
+user,148,178,Spine to Children I,k1-o01,to_child1,,"-5,000",,You get invited to yet another wedding out of state,,,
+user,148,178,Spine to Children I,k1-o02,to_child1,,"5,000",,Your boss decides to give you a bonus out of nowhere,,,
+user,148,178,Spine to Children I,k1-o03,to_child1,,,3,Catch up with an old highschool friend over the phone for hours,,,
+user,148,178,Spine to Children I,k1-o04,to_child1,,"-10,000",,Its been a bad year for wheat crops and markets do not like that,,,Investments get a one time 5% decrease
+user,148,178,Spine to Children I,k1-o05,to_child1,,"2,000",,Redeem some forgotten about credit card points,,,
+user,148,178,Spine to Children I,k1-o06,to_child1,,,-2,Forgot your anniversary this year. Oops!,,married,
+user,148,178,Spine to Children I,k1-o07,to_child1,,"-3,000",,You take a last second ski tip,,,
+user,148,178,Spine to Children I,k1-o08,to_child1,,,4,Stayed with your friend in the ER overnight to keep them company,,,
+user,148,178,Spine to Children I,k1-o09,to_child1,,"5,000",,Performance bonus at your job came in unexpectedly ,,,
+user,148,178,Spine to Children I,k1-o10,to_child1,,,,Mercury goes into retrograde and the stock market takes a small hit ,,,All investments get a one time 3% decrease
+user,148,178,Spine to Children I,k1-o11,to_child1,,,,Gold and silver hit all time highs and throw markets into a frenzy,,,All investments get a one time 5% increase
+user,148,178,Spine to Children I,k1-o12,to_child1,,,,Tech stocks outperformed this month ,,,All investments get a one time 2% increase
+user,148,178,Spine to Children I,k1-o13,to_child1,,"-10,000",,Your dog has a broken leg and vet bills are not cheap,,,
+user,148,178,Spine to Children I,k1-o14,to_child1,,,-3,Skip out on your friends baby shower,,,
+user,148,178,Spine to Children I,k1-o15,to_child1,,"3,000",,Bailed on a concert but still made money on selling the tickets,,,
+user,148,178,Spine to Children I,k1-o16,to_child1,,"-1,000",,You got a parking ticket while running errands,,,
+user,148,178,Spine to Children I,k1-o17,to_child1,,,2,Returned a grocery cart that was not yours,,,
+user,181,196,Open scholar,oh-o01,open_scholar,,"-40,000", -   ,Family emergency travel. Last-minute fares.,,,
+user,181,196,Open scholar,oh-o02,open_scholar,,"5,000", -   ,Insurance actually covers it. Shocking.,,,
+user,181,196,Open scholar,oh-o03,open_scholar,,"-5,000",,You took a trip to urgent care for what turned out to be a cold,,health,
+user,181,196,Open scholar,oh-o04,open_scholar,,,3,Go to your parents for dinner and stay to do the dishes,,,
+user,181,196,Open scholar,oh-o05,open_scholar,,"2,000",,Sell some old clothes from out of your closet,,,
+user,181,196,Open scholar,oh-o06,open_scholar,,,-2,Skip your cousins wedding to stay at home and send a gift instead,,,
+user,181,196,Open scholar,oh-o07,open_scholar,,"-4,000",,Spend a day at the outlet malls,,,
+user,181,196,Open scholar,oh-o08,open_scholar,,"5,000",2,Old coworker repays a lunch you had written off,,,
+user,181,196,Scholar,sc-o01,scholar,, -   ,8,You write the recommendation that gets them the job.,,,
+user,181,196,Scholar,sc-o02,scholar,,"-2,000", -   ,Another book. You already had two copies.,,,
+user,181,196,Scholar,sc-o03,scholar,,"-2,000",,Start taking night classes to learn a new language,,,
+user,181,196,Scholar,sc-o04,scholar,,,5,Finally finish writing the short story that you’ve been putting off,,,
+user,181,196,Scholar,sc-o05,scholar,,,-1,Stole a book you’ve been wanting to read from your friends bookshelf,,,
+user,181,196,Scholar,sc-o06,scholar,,"3,000",,You got paid to guest-lecture at the local Community College,,,
+user,181,196,Scholar,sc-o07,scholar,,,3,You mentor a high schooler who reminds you of yourself,,,
+user,181,196,Scholar,sc-o08,scholar,,"-1,000",,Forgot your phone charger at home and had to buy one at the airport,,,
+user,197,209,Spine to House II,h2-o01,to_house2,,"-10,000",,Roof starts leaking unexpectedly,,,
+user,197,209,Spine to House II,h2-o02,to_house2,,"5,000",,A bank offers you an attractive refinance for your mortgage!,,,
+user,197,209,Spine to House II,h2-o03,to_house2,,,,The Fed announces inflation is firmly under control,,,All investments get a one time 3% increase
+user,197,209,Spine to House II,h2-o04,to_house2,,,,Your county announces a repeal of the previous property tax hike,,,Any house assets for the player gets a one time 8% increase
+user,197,209,Spine to House II,h2-o05,to_house2,,,,The bonds you purchased as a safe investment just defaulted,,,The players investments get a one time 4% decrease
+user,197,209,Spine to House II,h2-o06,to_house2,,,,Lower interest rates fuel housing turnover,,,All housing assets get a one time 2% increase
+user,197,209,Spine to House II,h2-o07,to_house2,,,,New breakthrough in CRISPR technology sends biotech stocks soaring,,,All investments get a one time 3% increase
+user,197,209,Spine to House II,h2-o08,to_house2,,"-2,000",,You get fined by the HOA for not trimming your hedges to proper code,,,
+user,197,209,Spine to House II,h2-o09,to_house2,,,3,You lend your neighbor your brand new set of tools ,,,
+user,197,209,Spine to House II,h2-o10,to_house2,,"-5,000",,Decided to furnish the guest room this weekend,,,
+user,197,209,Spine to House II,h2-o11,to_house2,,"2,000",,Rebate from the energy company for lower usage last month,,,
+user,211,225,Spine to Children II,wi-o01,to_child2,,"-2,000",,School pictures for your kid have to get paid out of pocket,,parent,
+user,211,225,Spine to Children II,wi-o02,to_child2,,"5,000",,Grandparents decide to fund a family vacation for everyone,,parent,
+user,211,225,Spine to Children II,wi-o03,to_child2,,,3,Take in the neighborhood stray cat,,parent,
+user,211,225,Spine to Children II,wi-o04,to_child2,,"-5,000",,The dentist recommended braces for your oldest child,,health,
+user,211,225,Spine to Children II,wi-o05,to_child2,,,-2,Call in sick for work before your performance review,,parent,
+user,211,225,Spine to Children II,wi-o06,to_child2,,"6,000",,Work decides to give you a company car for the next year,,parent,
+user,211,225,Spine to Children II,wi-o07,to_child2,,"-2,000", -   ,Field trip money. Again.,parent,,
+user,227,237,Spine to House III,h3-o01,to_house3,,"-10,000",,You decide to completely remodel your kitchen ,,,
+user,227,237,Spine to House III,h3-o02,to_house3,,"3,000",-4,Take credit for your colleagues work at the company Town Hall,,,
+user,227,237,Spine to House III,h3-o03,to_house3,,,,Housing supply shortage boosts existing home prices,,,All house assets receive a one time 7% increase
+user,227,237,Spine to House III,h3-o04,to_house3,,,,Overspeculation and irresponsible spending causes a housing crash that shakes the entire market,,,All house assets receive a one time 20% decrease
+user,227,237,Spine to House III,h3-o05,to_house3,,,,International trade agreements get signed and boost global economic activity,,,All investments receive a one time 4% increase
+user,227,237,Spine to House III,h3-o06,to_house3,,,,A series of large IPOs bring a buzz across markets,,,All investments receive a one time 2% increase
+user,227,237,Spine to House III,h3-o07,to_house3,,,,Futures markets go haywire,,,All investments receive a one time 4% decrease
+user,227,237,Spine to House III,h3-o08,to_house3,,"15,000",,You receive an unexpected inheritence from a distant Aunt,,,
+user,227,237,Spine to House III,h3-o09,to_house3,,"-3,000",,The quote you received from the junk removal company was larger than expected,,,
+user,227,237,Spine to House III,h3-o10,to_house3,,,3,Spend the weekend making a photo album for your grandparents,,,
+user,239,247,Spine to social,ts-o01,to_social,,"-2,000",-2,Big night out with college friends and things got a little out of hand,,,Cost is increased by --2 karma for every child the player has
+user,239,247,Spine to social,ts-o02,to_social,,,3,Run into your childhood best friend at a holiday party,,,
+user,239,247,Spine to social,ts-o03,to_social,,"-5,000",,You host the whole family for Thanksgiving this year,,,
+user,239,247,Spine to social,ts-o04,to_social,,"2,000",,Win a gift card by filling out a random survey,,,
+user,249,262,Open social,os-o01,open_social,,"-10,000", -   ,Dental work nobody budgeted for.,,health,
+user,249,262,Open social,os-o02,open_social,,"25,000", -   ,Bonus year. Don't get used to it.,,,
+user,249,262,Open social,os-o03,open_social,,"-3,000",,The exterminator was able to catch the termites before they did much damage,,,
+user,249,262,Open social,os-o04,open_social,,"10,000",,Company wide bonuses after a banner year for the industry,,,
+user,249,262,Open social,os-o05,open_social,,,4,Write a letter of recommendation for your friend and they get the job!,,,
+user,249,262,Open social,os-o06,open_social,,"-2,000",,Your kids get a field trip to the aquarium ,,parent,Cost is charged per child the player has
+user,249,262,Open social,os-o07,open_social,,,-3,Accept credit at work for the whole team and your boss eats it up,,,
+user,249,262,Social,so-o01,social,,"-5,000",5,You cover a friend's shortfall quietly.,,,Money for karma
+user,249,262,Social,so-o02,social,,"2,000",5,"The kid's lemonade stand, minus the sugar.",,parent,
+user,249,262,Social,so-o03,social,,"-1,500",,You host anyway. The grocery bill notices.,,married,
+user,249,262,Social,so-o04,social,,,4,Got to your kids play early to get a seat in the front row,,parent,
+user,249,262,Social,so-o05,social,,,-5,Skipped your kids baseball game because you are hungover,,,
+user,249,262,Social,so-o06,social,,-6000,,You break your arm trying to teach your kid to ride a bike,,married,
+user,249,262,Social,so-o07,social,,"-5,000",5,You cover a friends lodging for a group trip,,,
+user,263,288,Spine to Children III,k3-o01,to_child3,,"-10,000",,Your oldest kid decides they want to play the cello,,parent,
+user,263,288,Spine to Children III,k3-o02,to_child3,,,5,One too many pina coladas and you should have been more careful. Another baby on the way,,parent,The player automatically adds one child
+user,263,288,Spine to Children III,k3-o03,to_child3,,"-3,000",,Shell out for driving lessons for your oldest,,parent,
+user,263,288,Spine to Children III,k3-o04,to_child3,,"5,000",,You start dogsitting for the rich couple that moved in next door,,parent,
+user,263,288,Spine to Children III,k3-o05,to_child3,,,-3,Completely forgot about your kids piano recital,,parent,
+user,263,288,Spine to Children III,k3-o06,to_child3,,,,Two houses in your neighborhood just sold well above the asking prices,,,The players house assets receive a one time 5% increase
+user,263,288,Spine to Children III,k3-o07,to_child3,,,,The cost of building materials have spiked and slowed new housing construction,,,All housing assets receive a one time 3% increase
+user,263,288,Spine to Children III,k3-o08,to_child3,,,,A poor jobs report brings fears about a weakening economy,,,All investments receive a one time 3% decrease
+user,263,288,Spine to Children III,k3-o09,to_child3,,,,New tariffs are annouced by the White House,,,All investments receive a one time 2% decrease
+user,263,288,Spine to Children III,k3-o10,to_child3,,"-2,000",,Chip in with the other parents for senior prom,,parent,
+user,263,288,Spine to Children III,k3-o11,to_child3,,,4,Enjoy a rare movie night in with just the kids,,parent,
+user,263,288,Spine to Children III,k3-o12,to_child3,,"10,000",,Tax error got you a refund that you did not expect  from last year,,parent,
+user,263,288,Spine to Children III,k3-o13,to_child3,,"-5,000",,5 day roadtrip to go visit colleges,,parent,
+user,263,288,Spine to Children III,k3-o14,to_child3,,,3,You present at your youngest childs Career day,,parent,
+user,263,288,Spine to Children III,k3-o15,to_child3,,"-1,000",,One of the kids got into a fender bender,,parent,
+user,263,288,Spine to Children III,k3-o16,to_child3,,,-2,Your neighbor overhears you badmouthing them,,parent,
+user,290,301,Spine to mid-life,ml-o01,to_midlife,,"-5,000",,"Treat yourself to a ""Me Day""",,,
+user,290,301,Spine to mid-life,ml-o02,to_midlife,,,-3,Attend your high school reunion and bully the nerdy kid again,,,
+user,290,301,Spine to mid-life,ml-o03,to_midlife,,"10,000",,Your car gets hit but insurance pays out big time,,,
+user,290,301,Spine to mid-life,ml-o04,to_midlife,,"-2,000",,Eye doctor says you need glasses now,,health,
+user,290,301,Spine to mid-life,ml-o05,to_midlife,,,4,Volunteer at the local food drive ,,,
+user,303,322,Spine to House IV,sp-o01,to_house4,,"10,000", -   ,A hobby turns into a little extra income.,,,
+user,303,322,Spine to House IV,sp-o02,to_house4,,"-10,000", -   ,You finally replace the thing you've been patching.,,,
+user,303,322,Spine to House IV,sp-o03,to_house4,,"10,000",,You sell a couple of your paintings at a local craft fair,,,
+user,303,322,Spine to House IV,sp-o04,to_house4,,"-10,000",,Turns out the popped tire on your car also damaged the rim,,,
+user,303,322,Spine to House IV,sp-o05,to_house4,,,,Some extra weekend research gives you a few good stock picks,,,The players investments receive a one time 3% increase
+user,303,322,Spine to House IV,sp-o06,to_house4,,,,You experiment with equity derivatives and it doesn’t go well,,,The players investments receive a one time 5% decrease
+user,303,322,Spine to House IV,sp-o07,to_house4,,,,National economists call for a steady decline in housing prices over the next year,,,All housing assets receive a one time 4% decrease
+user,303,322,Spine to House IV,sp-o08,to_house4,,,,The January effect hits the stock market with full force,,,All investment assets receive a one time 4% increase
+user,303,322,Spine to House IV,sp-o09,to_house4,,"-25,000",20,Launch a scholarship for low income scholars in your own name,,,
+user,303,322,Spine to House IV,sp-o10,to_house4,,"10,000",,Hit it big off of a $2 scratcher,,,
+user,303,322,Spine to House IV,sp-o11,to_house4,,"5,000",3,Old friend finally pays you back some money you lent them ages ago,,,
+user,303,322,Spine to House IV,sp-o12,to_house4,,,-4,Flirt with your ex at a work event ,,,
+user,303,322,Spine to House IV,sp-o13,to_house4,,"-10,000",4,Surprise your best friend with a tropical vacation,,,
+user,324,361,Spine to retirement,sp-o14,to_retire,,"25,000", -   ,Downsizing sale. The attic was a gold mine.,,,
+user,324,361,Spine to retirement,sp-o15,to_retire,,"10,000",,Test out selling some foot pics on the internet and it goes pretty well,,,
+user,324,361,Spine to retirement,sp-o16,to_retire,,"-10,000",,Finally replace your car with a fully electric SUV,,,
+user,324,361,Spine to retirement,sp-o17,to_retire,,,8,Give a speech to City Council about how to improve the community,,,
+user,324,361,Spine to retirement,sp-o18,,,,,Corn prices soar after a dry season hurts yields,,,All investments receive a one time 2% decrease
+user,324,361,Spine to retirement,sp-o19,,,,,An El Nino year brings a global distress with unpredicatble weather,,,All investments receive a one time 3% decrease
+user,324,361,Spine to retirement,sp-o20,,,,,Stocks rebound with a huge swing in consumer sentiment,,,All investments receive a one time 4% increase
+user,324,361,Spine to retirement,sp-o21,,,,,High frequency trading algorithms accidentally cause a massive spike in the stock market,,,All investments receive a one time 8% increase
+user,324,361,Spine to retirement,sp-o22,,,,,Corporate defaults hit all time lows as the credit cycle signals a expansion,,,All investments receive a one time 4% increase
+user,324,361,Spine to retirement,sp-o23,to_retire,,"9,000",,Garage sale to finally clean out the garage,,,
+user,324,361,Spine to retirement,sp-o24,to_retire,,"-25,000",,Your kid decides to have a destination wedding,,,
+user,324,361,Spine to retirement,sp-o25,to_retire,,"-5,000",5,Take the grandkids to the waterpark for the day,,parent,
+user,324,361,Spine to retirement,sp-o26,to_retire,,"8,000",,You win suite tickets to your favorite band at the company picnic raffle,,,
+user,324,361,Spine to retirement,sp-o27,to_retire,,"5,000",-3,Pawn your grandfathers watch that he passed down to you,,,
+user,324,361,Spine to retirement,sp-o28,to_retire,,,-2,Leave a negative online review at the local Chinese restaurant,,,
+user,324,361,Spine to retirement,sp-o29,to_retire,,"-2,000",,You finally hire someone to do your estate planning,,,
+user,324,361,Spine to retirement,sp-o30,to_retire,,"10,000",,Pick up a part time consulting role for a rival company,,,
+user,324,361,Spine to retirement,sp-o31,to_retire,,,4,The surprise birthday party that was planned for you reached full capacity,,parent,
+user,324,361,Spine to retirement,sp-o32,to_retire,,"3,000",,You win pub trivia at your local bar for the first time ever,,,
+user,324,361,Spine to retirement,sp-o33,to_retire,,,-3,You choose not to call your least favorite grandkid on their birthday,,,
+user,324,361,Spine to retirement,sp-o34,to_retire,,"5,000",,Score company seats for the playoff football game and theres free popcorn,,health,
+user,324,361,Spine to retirement,sp-o35,to_retire,,"-5,000",3,Book a surprise 3 day cruise for you and some old friends,,no_children,
+user,324,361,Spine to retirement,sp-o36,to_retire,,,-4,Call the police on the neighbors kids who are throwing a party,,,
