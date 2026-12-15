@@ -1,61 +1,102 @@
-at,thru,stretch,id,region,slot_id,pair,good_stat,bad_stat,X,good,bad,good_money,bad_money,gates,notes
-2,20,Youth,su-a01,youth,,same,brawn,brawn,10,Train for a half marathon,Snack time on the couch,-100,0,,Canonical example
-2,20,Youth,su-a02,youth,,same,brains,brains,10,Take the night class,Binge the whole series,-2000,0,,Good costs money
-2,20,Youth,su-a03,youth,,same,buds,buds,10,Show up to your roommate's birthday,Ghost the group chat,-50,0,,"Tiny cost, social"
-2,20,Youth,su-a04,youth,,split,brains,buds,10,Stay in and finish the certification,"Go out, you'll study tomorrow",0,-40,,Split: future vs tonight
-2,20,Youth,su-a05,youth,,split,buds,brawn,10,Help a friend move,"Sleep in, they have other friends",0,0,,
-2,20,Youth,su-a06,youth,,same,brawn,brawn,10,Bike to work all month,Lease the flashy compact,0,-8000,,Bad costs — short-sighted spend
-2,20,Youth,su-a07,youth,,split,brains,brawn,10,Cook actual dinners,Takeout every night,-200,-1500,,Both cost; bad costs more
-2,20,Youth,su-a08,youth,,same,buds,buds,10,Call your parents on Sunday,Let it go to voicemail again,0,0,,
-22,33,No-school,wk-a01,work,,same,brawn,brawn,10,Take the extra closing shift,Call in tired,0,0,,Early cash path
-22,33,No-school,wk-a02,work,,split,brawn,brains,10,Learn the trade from the lifer on nights,Watch tutorials and call it training,0,0,,
-22,33,No-school,wk-a03,work,,same,buds,buds,10,"Cover a coworker's shift, no questions",Let them scramble,0,0,,
-22,33,No-school,wk-a04,work,,split,brains,brawn,10,Put part of the check into a class,Blow it on the weekend,-1500,-1500,,
-22,39,College,co-a01,college,,same,brains,brains,10,Live in the library the week before finals,Cram off a roommate's notes in the hallway,0,0,,Brains focus
-22,39,College,co-a02,college,,split,brains,buds,10,"Skip the party, finish the paper",The paper can be late,0,-20,,
-22,39,College,co-a03,college,,same,brains,brains,10,Office hours even though it's awkward,Email the prof at 2am instead,0,0,,
-22,39,College,co-a04,college,,split,buds,brains,10,Join the club that actually meets,Pay dues and never go,-40,-40,,Same money
-34,42,Early career,ct-a01,early_career,,same,brains,brains,10,Volunteer to lead the messy project,Let someone else take the heat,0,0,,
-34,42,Early career,ct-a02,early_career,,split,brains,buds,10,Work the weekend to make Senior,Protect Saturday for people,0,0,,
-34,42,Early career,ct-a03,early_career,,same,brawn,brawn,10,Join the rec league,"Skip, your knees are fine",-200,0,,
-34,42,Early career,ct-a04,early_career,,split,buds,brains,10,Take the new hire to lunch,"Eat at your desk, you're busy",-40,0,,
-41,49,Grad,gr-a01,grad,,same,brains,brains,10,Rewrite the chapter that isn't working,Submit it and hope the committee skims,0,0,grad,Brains focus
-41,49,Grad,gr-a02,grad,,split,brains,brawn,10,"Sleep after the lab, not in it","Another all-nighter, you're fine",0,0,grad,
-41,49,Grad,gr-a03,grad,,same,brains,brains,10,Go to the visiting lecture,You already know this stuff,0,0,grad,
-41,49,Grad,gr-a04,grad,,split,buds,brains,10,Help a first-year through quals,Guard your notes,0,0,grad,
-43,78,Spine to marriage,fa-a02,to_marriage,,same,buds,buds,10,Host Thanksgiving even though it's a lot,"Make an excuse, order in alone",-1500,-80,,
-81,96,Lone,ln-a01,lone,,same,buds,buds,10,"Mute the group chat for a week, then come back",Leave people on read for a month,0,0,,Negative-Buds route still offers the raise
-81,96,Lone,ln-a02,lone,,split,brains,buds,10,Work from home and actually work,Work from home and disappear,0,0,,
-81,96,Lone,ln-a03,lone,,same,buds,buds,10,Send the one text you owe,Let the birthday pass,0,0,,
-81,96,Lone,ln-a04,lone,,split,brawn,buds,10,Go to the gym nobody talks at,Skip because someone might say hi,0,0,,
-81,96,Open lone,ol-a01,open_lone,,same,buds,buds,10,Show up to the thing you RSVP'd,Bail an hour before,0,0,,
-81,96,Open lone,ol-a02,open_lone,,split,brains,brawn,10,Cook actual dinners,Takeout every night,-200,-1500,,
-81,96,Open lone,ol-a03,open_lone,,same,brains,brains,10,Do the continuing-ed module,Click through on mute,-100,0,,
-81,96,Open lone,ol-a04,open_lone,,split,buds,brains,10,Make the call,Send a calendar invite instead,0,0,,
-97,121,Spine to House I,fa-a07,to_house1,,same,buds,buds,10,Plan a real date night,Fall asleep on the couch together,-120,0,married,Gated
-132,147,Brawn,br-a01,brawn,,same,brawn,brawn,10,Train for the overnight hike,Drive to the viewpoint and call it done,-80,0,,Gate stat focus
-132,147,Brawn,br-a02,brawn,,same,brawn,brawn,10,Spot your friend through the last set,"Skip, they have a machine",0,0,,
-132,147,Brawn,br-a03,brawn,,split,brawn,brains,10,Protect your sleep,Answer email at midnight,0,0,,
-132,147,Brawn,br-a04,brawn,,split,brawn,buds,10,Run the 10k you signed up for,No-show and keep the shirt,-40,0,,
-132,147,Open brawn,ob-a01,open_brawn,,same,buds,buds,10,Host a small dinner anyway,"Make an excuse, order in alone",-1500,-80,,
-132,147,Open brawn,ob-a02,open_brawn,,same,brains,brains,10,Read the whole contract,Initial every page without looking,0,0,,
-132,147,Open brawn,ob-a03,open_brawn,,split,brains,brawn,10,Stay late to understand the tool,Have the intern do it,0,0,,
-132,147,Open brawn,ob-a04,open_brawn,,split,buds,brawn,10,Walk the long way with them,"Drive, you're tired",0,0,,
-181,196,Open scholar,oh-a01,open_scholar,,same,buds,buds,10,Visit your parents this month,Send a check instead,-400,-400,,
-181,196,Open scholar,oh-a02,open_scholar,,split,brawn,brains,10,Start physical therapy,"Push through, it'll loosen up",-1200,0,,
-181,196,Open scholar,oh-a03,open_scholar,,same,buds,buds,10,Make the trip to see them,You'll go next spring,-2000,0,,
-181,196,Open scholar,oh-a04,open_scholar,,split,brains,buds,10,Mentor the kid who reminds you of you,Keep your methods to yourself,0,0,,
-181,196,Scholar,sc-a01,scholar,,same,brains,brains,10,Take the night seminar just to stay sharp,"You already peaked, skip it",-2000,0,,Gate stat focus
-181,196,Scholar,sc-a02,scholar,,same,brains,brains,10,Write the thing you've been meaning to write,Let the draft rot,0,0,,
-181,196,Scholar,sc-a03,scholar,,split,brains,buds,10,Quiet hours in the study,The group wants a game night,0,0,,
-181,196,Scholar,sc-a04,scholar,,split,brains,brawn,10,"Sleep, then the paper",Another all-nighter,0,0,,
-249,262,Open social,os-a01,open_social,,same,brawn,brawn,10,Get the checkup you've been skipping,You'll go next year,-800,0,,
-249,262,Open social,os-a02,open_social,,split,brains,brawn,10,Learn the new tool at work,Have the intern do it,0,0,,
-249,262,Open social,os-a03,open_social,,same,brains,brains,10,Refinance and actually read the terms,Sign whatever they put in front of you,0,0,,
-249,262,Open social,os-a04,open_social,,split,brains,buds,10,Help with homework even though you're fried,Hand them a tablet,0,0,parent,
-249,262,Social,so-a01,social,,same,buds,buds,10,Host the reunion even though it's a lot,Forward a group email and skip,-1500,0,,Gate stat focus
-249,262,Social,so-a02,social,,same,buds,buds,10,Sit through the school play,Catch up on work in the parking lot,0,0,parent,
-249,262,Social,so-a03,social,,split,buds,brains,10,Take a casserole to the neighbor,Close the blinds,-30,0,,
-249,262,Social,so-a04,social,,split,buds,brawn,10,Dance at the wedding,Hold up the wall,0,0,married,
-303,322,Spine to House IV,sp-a03,to_house4,,same,brawn,brawn,10,Keep the morning walk,The chair is right there,0,0,,
-324,361,Spine to retirement,sp-a01,to_retire,,same,buds,buds,10,Make the trip to see them,You'll go next spring,-2000,0,,
+at,thru,stretch,id,region,slot_id,pair,good_stat,bad_stat,good_stat_x,bad_stat_x,good,bad,good_money,bad_money,gates,notes,type
+2,20,Youth,su-a01,youth,,same,brawn,brawn,10,-10,Go out for a long jog,Spend the weekend on the couch,-100,0,,Canonical example,user
+2,20,Youth,su-a02,youth,,same,brains,brains,10,-10,Pay a little extra for a weekend math tutor,Binge an entire TV series in one night,-2000,0,,Good costs money,user
+2,20,Youth,su-a03,youth,,same,buds,buds,10,-15,Get your friend a nice birthday present,Bail on lunch with an old friend,-50,0,,"Tiny cost, social",user
+2,20,Youth,su-a04,youth,,split,brains,buds,10,10,Stay in on a Friday night to study for the test,Go out and party with friends all night,0,-40,,Split: future vs tonight,user
+2,20,Youth,su-a05,youth,,split,buds,brawn,10,-10,Help a friend move into their new apartment,Fake an injury to get out of helping your friend move,0,0,,,user
+2,20,Youth,su-a06,youth,,same,brawn,brawn,10,-5,Bike to work all month,Lease a luxury car to get to work,0,-8000,,Bad costs — short-sighted spend,user
+2,20,Youth,su-a07,youth,,split,brains,brawn,10,-10,Make more of an effort to cook at home,Order takeout every night for a week,-200,-1500,,Both cost; bad costs more,user
+2,20,Youth,su-a08,youth,,same,buds,buds,10,-10,Call your parents on Sunday morning,Let your parents go to voicemail,0,0,,,user
+22,33,No-school,wk-a01,work,,same,brawn,brawn,10,-10,Pick up an extra closing shift this week,Pretend to be sick and call out for work,4000,0,,Early cash path,user
+22,33,No-school,wk-a02,work,,split,brawn,brains,10,-10,Attend an optional training program,Skip the training and figure it out on the job,-5000,0,,,user
+22,33,No-school,wk-a03,work,,same,buds,buds,10,-10,Miss your concert to cover for a colleague ,"Tell your coworker sorry, but you have concert tickets",-2000,0,,,user
+22,33,No-school,wk-a04,work,,split,brains,buds,10,10,Spend your Holiday bonus on new work clothes,Blow your holiday bonus on a big night out,-1500,-1500,,,user
+22,39,College,co-a01,college,,same,brains,brains,10,-10,Live in the library the week before finals,Cram off a roommate's notes in the hallway,0,1000,,Brains focus,user
+22,39,College,co-a02,college,,split,brains,buds,10,10,Skip the party to finish your paper,Skip the paper to make it to the party,0,0,,,user
+22,39,College,co-a03,college,,same,brains,brains,10,-10,"Write your own paper and get an ""A""",Use AI to write papers for yourself and some friends ,0,2000,,,user
+22,39,College,co-a04,college,,same,brawn,brawn,10,0,Start waking up early to hit the gym in the mornings,Set your alarm later to maximize sleeping time,0,0,,,user
+22,39,College,co-a05,college,,same,buds,buds,10,-15,Go on a date with someone from your econ lecture,Become a sugar baby for a tenured professor,0,15000,,,user
+22,39,College,co-a06,college,,same,buds,buds,15,-5,Rush a fraternity/sorority and get a bid!,Start selling drugs to the fraternity kids nearby,0,8000,,Changes depending on player gender,user
+22,39,College,co-a07,college,,same,buds,buds,10,-10,Ask your floormate out on a real dinner date,"Text your floormate ""U up?"" at 2am",-4000,0,,,user
+22,39,College,co-a08,college,,same,brains,brains,10,-10,Buy the supplemental reading materials for your writing class,Steal the answer key for your Chem textbook,-2000,0,,,user
+22,39,College,co-a09,college,,same,buds,buds,10,-10,Join a club on campus to meet new friends,Furnish your dorm room so you never have to leave,-2000,2000,,Same money,user
+34,39,College,co-a10,college,,same,brains,brains,10,-10,Volunteer to take the lead on the big group project,Sit in the back and let your group do all the work for the project,-1000,1000,,,user
+34,42,Early career,ct-a01,early_career,,same,brawn,brawn,15,-10,Start training for a triathalon ,Win an eating challenge at your local burger restaurant ,-5000,2000,,,user
+34,42,Early career,ct-a02,early_career,,same,brains,brains,10,-10,Spend the weekend learning how to code,Spend the weekend making memes with AI,0,0,,,user
+34,42,Early career,ct-a03,early_career,,same,brawn,brawn,10,-10,Show up to your rec league soccer game in the rain,Bail on your soccer game because its cold out,-200,0,,,user
+34,42,Early career,ct-a04,early_career,,same,buds,buds,10,-10,Take the new hire to lunch,Pretend to be busy and eat lunch at your desk,-2000,0,,,user
+41,49,Grad,gr-a01,grad,,same,brains,brains,10,-10,Pay for a tutor to review your paper before submitting,Submit your paper without proofreading and hope for the best,-3000,0,grad,Brains focus,user
+41,49,Grad,gr-a02,grad,,same,brawn,brawn,10,10,Get plenty of sleep the night before the exam,Pull an all nighter the night before your exam,0,0,grad,,user
+41,49,Grad,gr-a03,grad,,same,buds,buds,10,-5,Go to happy hour with your labmates,Invite an undergrad back to your apartment for a glass of wine,-3000,,,,user
+41,49,Grad,gr-a04,grad,,same,brains,brains,10,-10,Take on a part time unpaid internship in addition to your studies,"Attach your name to a colleagues grant that gets accepted, without doing any work",,5000,,,user
+41,49,Grad,gr-a05,grad,,split,brawn,brains,10,5,Volunteer to help cleanup your local park,Skip out on volunteering to do some extra studying,,,,,user
+41,49,Grad,gr-a06,grad,,same,brains,brains,10,-10,Audit a lecture in your free time,Doomscroll for two hours on your couch,-2000,0,grad,,user
+41,49,Grad,gr-a07,grad,,same,buds,buds,10,-10,Share your notes with you lab mates,Sell your notes to the highest bidder,0,4000,grad,,user
+43,78,Spine to marriage,fa-a01,to_marriage,,same,buds,buds,10,-10,Host thanksgiving at your apartment and cook the entire meal,Order thanksgiving dinner for delivery and pretend that you made it,-3000,-1000,,,user
+43,78,Spine to marriage,fa-a02,to_marriage,,same,,,,,,,,,,,
+43,78,Spine to marriage,fa-a03,to_marriage,,same,,,,,,,,,,,
+43,78,Spine to marriage,fa-a04,to_marriage,,same,,,,,,,,,,,
+43,78,Spine to marriage,fa-a05,to_marriage,,same,,,,,,,,,,,
+81,96,Lone,ln-a01,lone,,same,buds,buds,10,,"Mute the group chat for a week, then come back",Leave people on read for a month,0,0,,Negative-Buds route still offers the raise,agent
+81,96,Lone,ln-a02,lone,,split,brains,buds,10,,Work from home and actually work,Work from home and disappear,0,0,,,agent
+81,96,Lone,ln-a03,lone,,same,buds,buds,10,,Send the one text you owe,Let the birthday pass,0,0,,,agent
+81,96,Lone,ln-a04,lone,,split,brawn,buds,10,,Go to the gym nobody talks at,Skip because someone might say hi,0,0,,,agent
+81,96,Open lone,ol-a01,open_lone,,same,buds,buds,10,,Show up to the thing you RSVP'd,Bail an hour before,0,0,,,agent
+81,96,Open lone,ol-a02,open_lone,,split,brains,brawn,10,,Cook actual dinners,Takeout every night,-200,-1500,,,agent
+81,96,Open lone,ol-a03,open_lone,,same,,,,,,,,,,,
+81,96,Open lone,ol-a04,open_lone,,same,,,,,,,,,,,
+81,96,Open lone,ol-a05,open_lone,,same,,,,,,,,,,,
+81,96,Open lone,ol-a03,open_lone,,same,brains,brains,10,,Do the continuing-ed module,Click through on mute,-100,0,,,agent
+81,96,Open lone,ol-a04,open_lone,,split,buds,brains,10,,Make the call,Send a calendar invite instead,0,0,,,agent
+97,121,Spine to House I,fa-a07,to_house1,,same,buds,buds,10,,Plan a real date night,Fall asleep on the couch together,-120,0,married,Gated,agent
+132,147,Brawn,br-a01,brawn,,same,brawn,brawn,10,,Train for the overnight hike,Drive to the viewpoint and call it done,-80,0,,Gate stat focus,agent
+132,147,Brawn,br-a02,brawn,,same,brawn,brawn,10,,Spot your friend through the last set,"Skip, they have a machine",0,0,,,agent
+132,147,Brawn,br-a03,brawn,,same,,,,,,,,,,,
+132,147,Brawn,br-a04,brawn,,same,,,,,,,,,,,
+132,147,Brawn,br-a05,brawn,,split,brawn,brains,10,,Protect your sleep,Answer email at midnight,0,0,,,agent
+132,147,Brawn,br-a06,brawn,,split,brawn,buds,10,,Run the 10k you signed up for,No-show and keep the shirt,-40,0,,,agent
+132,147,Open brawn,ob-a01,open_brawn,,same,buds,buds,10,,Host a small dinner anyway,"Make an excuse, order in alone",-1500,-80,,,agent
+132,147,Open brawn,ob-a02,open_brawn,,same,,,,,,,,,,,
+132,147,Open brawn,ob-a03,open_brawn,,same,,,,,,,,,,,
+132,147,Open brawn,ob-a02,open_brawn,,same,brains,brains,10,,Read the whole contract,Initial every page without looking,0,0,,,agent
+132,147,Open brawn,ob-a03,open_brawn,,split,brains,brawn,10,,Stay late to understand the tool,Have the intern do it,0,0,,,agent
+132,147,Open brawn,ob-a04,open_brawn,,split,buds,brawn,10,,Walk the long way with them,"Drive, you're tired",0,0,,,agent
+181,196,Open scholar,oh-a01,open_scholar,,same,buds,buds,10,,Visit your parents this month,Send a check instead,-400,-400,,,agent
+181,196,Open scholar,oh-a02,open_scholar,,same,,,,,,,,,,,
+181,196,Open scholar,oh-a03,open_scholar,,same,,,,,,,,,,,
+181,196,Open scholar,oh-a02,open_scholar,,split,brawn,brains,10,,Start physical therapy,"Push through, it'll loosen up",-1200,0,,,agent
+181,196,Open scholar,oh-a03,open_scholar,,same,buds,buds,10,,Make the trip to see them,You'll go next spring,-2000,0,,,agent
+181,196,Open scholar,oh-a04,open_scholar,,split,brains,buds,10,,Mentor the kid who reminds you of you,Keep your methods to yourself,0,0,,,agent
+181,196,Scholar,sc-a01,scholar,,same,brains,brains,10,,Take the night seminar just to stay sharp,"You already peaked, skip it",-2000,0,,Gate stat focus,agent
+181,196,Scholar,sc-a02,scholar,,same,brains,brains,10,,Write the thing you've been meaning to write,Let the draft rot,0,0,,,agent
+181,196,Scholar,sc-a03,scholar,,same,,,,,,,,,,,
+181,196,Scholar,sc-a04,scholar,,same,,,,,,,,,,,
+181,196,Scholar,sc-a05,scholar,,same,,,,,,,,,,,
+181,196,Scholar,sc-a06,scholar,,same,,,,,,,,,,,
+181,196,Scholar,sc-a07,scholar,,same,,,,,,,,,,,
+181,196,Scholar,sc-a08,scholar,,same,,,,,,,,,,,
+181,196,Scholar,sc-a09,scholar,,split,brains,buds,10,,Quiet hours in the study,The group wants a game night,0,0,,,agent
+181,196,Scholar,sc-a10,scholar,,split,brains,brawn,10,,"Sleep, then the paper",Another all-nighter,0,0,,,agent
+249,262,Open social,os-a01,open_social,,same,brawn,brawn,10,,Get the checkup you've been skipping,You'll go next year,-800,0,,,agent
+249,262,Open social,os-a02,open_social,,same,,,,,,,,,,,
+249,262,Open social,os-a03,open_social,,same,,,,,,,,,,,
+249,262,Open social,os-a04,open_social,,split,brains,brawn,10,,Learn the new tool at work,Have the intern do it,0,0,,,agent
+249,262,Open social,os-a05,open_social,,same,brains,brains,10,,Refinance and actually read the terms,Sign whatever they put in front of you,0,0,,,agent
+249,262,Open social,os-a06,open_social,,split,brains,buds,10,,Help with homework even though you're fried,Hand them a tablet,0,0,parent,,agent
+249,262,Social,so-a01,social,,same,buds,buds,10,,Host the reunion even though it's a lot,Forward a group email and skip,-1500,0,,Gate stat focus,agent
+249,262,Social,so-a02,social,,same,buds,buds,10,,Sit through the school play,Catch up on work in the parking lot,0,0,parent,,agent
+249,262,Social,so-a03,social,,split,buds,brains,10,,Take a casserole to the neighbor,Close the blinds,-30,0,,,agent
+249,262,Social,so-a04,social,,split,buds,brawn,10,,Dance at the wedding,Hold up the wall,0,0,married,,agent
+303,322,Spine to House IV,sp-a01,to_house4,,same,brawn,brawn,10,,Keep the morning walk,The chair is right there,0,0,,,agent
+303,322,Spine to House IV,sp-a02,to_house4,,same,,,,,,,,,,,
+303,322,Spine to House IV,sp-a03,to_house4,,same,,,,,,,,,,,
+303,322,Spine to House IV,sp-a04,to_house4,,same,,,,,,,,,,,
+303,322,Spine to House IV,sp-a05,to_house4,,same,,,,,,,,,,,
+303,322,Spine to House IV,sp-a06,to_house4,,same,,,,,,,,,,,
+303,322,Spine to House IV,sp-a07,to_house4,,same,,,,,,,,,,,
+324,361,Spine to retirement,sp-a01,to_retire,,same,buds,buds,10,,Make the trip to see them,You'll go next spring,-2000,0,,,agent
+324,361,Spine to retirement,sp-a02,to_retire,,same,,,,,,,,,,,
+324,361,Spine to retirement,sp-a03,to_retire,,same,,,,,,,,,,,
+324,361,Spine to retirement,sp-a04,to_retire,,same,,,,,,,,,,,
+324,361,Spine to retirement,sp-a05,to_retire,,same,,,,,,,,,,,
+324,361,Spine to retirement,sp-a06,to_retire,,same,,,,,,,,,,,

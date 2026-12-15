@@ -748,7 +748,30 @@ def pad_outcomes(slots: list[dict], layout: list[dict]) -> None:
     print(f"outcomes.csv {len(rows)} rows; added {len(added)} blanks")
 
 
+def assert_actions_roundtrip() -> None:
+    """Refuse to run if actions.csv has columns this script would drop.
+
+    write_tile_csv uses extrasaction=ignore, so a new column disappears
+    the moment stamp_actions rewrites the file. See docs/00-agent-handoff.md.
+    """
+    if not ACTIONS.exists():
+        return
+    rows = read_tile_csv(ACTIONS)
+    if not rows:
+        return
+    extras = sorted(k for k in rows[0] if k and k not in ACTION_FIELDS)
+    if extras:
+        raise SystemExit(
+            "Refusing to run. actions.csv has columns ACTION_FIELDS does not "
+            "round-trip, and stamp_actions() would delete them: "
+            + ", ".join(extras)
+            + ". Update ACTION_FIELDS in tools/gen_board_slots.py first. "
+            "See docs/00-agent-handoff.md."
+        )
+
+
 def main() -> None:
+    assert_actions_roundtrip()
     md = BOARD_MD.read_text(encoding="utf-8")
     layout = parse_layout(md)
     slots = build_slots(layout)

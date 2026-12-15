@@ -11,13 +11,16 @@ shot clock.
 **Status: design phase.** No gameplay code yet. The goal right now is to pin down
 mechanics and balance before anything gets built.
 
-**Coming back later?** Open [docs/11-pickup-checklist.md](docs/11-pickup-checklist.md).
-Next job: fill the tile CSVs strip by strip, starting with youth then college / work.
+**Coming back later, including another agent?** Read
+[docs/00-agent-handoff.md](docs/00-agent-handoff.md) first. It is the current
+status, the next task, and the list of docs that have gone stale.
+[docs/11-pickup-checklist.md](docs/11-pickup-checklist.md) is an older checklist.
 
 ## Design docs
 
 | Doc | Covers |
 | --- | --- |
+| [00 — Agent handoff](docs/00-agent-handoff.md) | Where the work stopped, what to do next, which docs to trust |
 | [01 — Design Overview](docs/01-design-overview.md) | Pitch, design pillars, what's different from the original |
 | [02 — Character & Stats](docs/02-character-and-stats.md) | Creation screen, the stat system, perk tiers |
 | [03 — Board & Tiles](docs/03-board-and-tiles.md) | Board layout, tile types, movement, seasons |

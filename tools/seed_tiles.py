@@ -141,9 +141,11 @@ def write(name, fields, rows):
 
 
 def main():
-    TILES.mkdir(parents=True, exist_ok=True)
-    write("actions.csv", ACTION_FIELDS, ACTIONS)
-    write("outcomes.csv", OUTCOME_FIELDS, OUTCOMES)
+    raise SystemExit(
+        "seed_tiles.py is retired. Running it overwrites actions.csv and "
+        "outcomes.csv with the October 2026 seed and the old column layout. "
+        "Edit the CSVs in place. See docs/00-agent-handoff.md."
+    )
 
 
 if __name__ == "__main__":

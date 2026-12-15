@@ -1,7 +1,12 @@
 # Pickup checklist
 
-Start here when you come back. Design phase only — **no game code yet**.
-Perk names are the next content job you said you'd take.
+> **Do not start here.** This file is an older checklist (opened 2026-10-29,
+> partly updated after that). Its "where you left off" section still describes
+> perks as the next job and the tile CSVs as seeds. Both are wrong.
+> Read [00-agent-handoff.md](00-agent-handoff.md) for current fill counts,
+> the action-CSV schema, and the next task.
+
+Design phase only — **no game code yet**.
 
 Legend: `[x]` settled in the docs · `[ ]` still open or unwritten.
 
